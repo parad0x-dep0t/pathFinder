@@ -14,6 +14,9 @@ import {
   Compass,
   Eye,
   EyeOff,
+  PanelLeftOpen,
+  FileSpreadsheet,
+  Layers,
 } from 'lucide-react';
 import { Target, Credential, ActiveView } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
@@ -42,6 +45,8 @@ export const Header: React.FC<HeaderProps> = ({
     toggleStreamerMode,
     experienceLevel,
     setExperienceLevel,
+    isSidebarOpen,
+    toggleSidebar,
   } = useTargetStore();
 
   const getShellBadge = () => {
@@ -92,8 +97,19 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="border-b border-slate-800 bg-[#080d1a]/80 backdrop-blur sticky top-0 z-30 px-4 py-3 flex flex-wrap items-center justify-between gap-4 font-mono">
-      {/* Left Target Info */}
+      {/* Left Target Info & Sidebar Toggle */}
       <div className="flex items-center gap-3">
+        {!isSidebarOpen && activeView !== 'methodology' && (
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            title="Expand Sidebar"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-cyber-sm"
+          >
+            <PanelLeftOpen className="w-5 h-5" />
+          </button>
+        )}
+
         <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 shadow-cyber-sm">
           <Server className="w-5 h-5" />
         </div>
@@ -122,6 +138,51 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Quick View Switcher Navigation */}
+      <div className="bg-slate-950/90 border border-slate-800 p-0.5 rounded-xl flex items-center shadow-inner text-xs font-mono">
+        <button
+          type="button"
+          onClick={() => setActiveView('roadmap')}
+          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
+            activeView === 'roadmap'
+              ? 'bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold shadow-cyber-sm'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+          title="Switch to Target Roadmap view"
+        >
+          <Compass className="w-3.5 h-3.5 text-emerald-400" />
+          <span>Roadmap</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView('methodology')}
+          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
+            activeView === 'methodology'
+              ? 'bg-cyan-950 text-cyan-300 border border-cyan-700 font-bold shadow-cyber-sm'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+          title="Switch to 15-Phase Field Methodology Cheatsheet"
+        >
+          <FileSpreadsheet className="w-3.5 h-3.5 text-cyan-400" />
+          <span>Methodology Cheatsheet</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView('playbook')}
+          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
+            activeView === 'playbook'
+              ? 'bg-blue-950 text-blue-300 border border-blue-700 font-bold shadow-cyber-sm'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+          title="Switch to Service & Exploit Playbooks"
+        >
+          <Layers className="w-3.5 h-3.5 text-blue-400" />
+          <span>Playbooks</span>
+        </button>
       </div>
 
       {/* Center & Right Controls */}

@@ -14,11 +14,11 @@ import { NotesEditor } from '@/components/notes/NotesEditor';
 import { TargetModal } from '@/components/targets/TargetModal';
 import { NmapImportModal } from '@/components/nmap/NmapImportModal';
 import { TargetRoadmapView } from '@/components/roadmap/TargetRoadmapView';
-// import { AttackGraphView } from '@/components/graph/AttackGraphView';
 import { KnowledgeBaseHub } from '@/components/knowledge/KnowledgeBaseHub';
+import { MethodologyView } from '@/components/methodology/MethodologyView';
 import { ResetConfirmModal } from '@/components/common/ResetConfirmModal';
 // import { WelcomeModeModal } from '@/components/layout/WelcomeModeModal';
-import { Crosshair, ShieldCheck, Terminal, Compass, Network, Sparkles, BookOpen } from 'lucide-react';
+import { Crosshair, ShieldCheck, Terminal, Compass, Network, Sparkles, BookOpen, FileSpreadsheet } from 'lucide-react';
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -36,6 +36,8 @@ export default function Home() {
     setActivePlaybookId,
     setActiveView,
     resetAllData,
+    isSidebarOpen,
+    toggleSidebar,
   } = useTargetStore();
 
   useEffect(() => {
@@ -65,15 +67,20 @@ export default function Home() {
     setIsTargetModalOpen(true);
   };
 
+  // Hide the global full sidebar when user collapses it OR when viewing Methodology Cheatsheet
+  const shouldShowSidebar = isSidebarOpen && activeView !== 'methodology';
+
   return (
     <div className="flex flex-col lg:flex-row min-h-screen bg-[#050811] text-slate-200">
-      {/* Sidebar */}
-      <Sidebar
-        target={activeTarget}
-        onOpenTargetModal={handleOpenTargetModal}
-        onOpenNmapModal={() => setIsNmapModalOpen(true)}
-        onOpenResetModal={() => setIsResetModalOpen(true)}
-      />
+      {/* Sidebar - Disappearable and hidden in Methodology Cheatsheet */}
+      {shouldShowSidebar && (
+        <Sidebar
+          target={activeTarget}
+          onOpenTargetModal={handleOpenTargetModal}
+          onOpenNmapModal={() => setIsNmapModalOpen(true)}
+          onOpenResetModal={() => setIsResetModalOpen(true)}
+        />
+      )}
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
@@ -135,6 +142,13 @@ export default function Home() {
                 )
               )}
 
+              {activeView === 'methodology' && (
+                <MethodologyView
+                  target={activeTarget}
+                  activeCredential={activeCredential}
+                />
+              )}
+
               {activeView === 'knowledge' && (
                 <KnowledgeBaseHub
                   target={activeTarget}
@@ -153,6 +167,10 @@ export default function Home() {
               {activeView === 'notes' && <NotesEditor target={activeTarget} />}
             </main>
           </>
+        ) : activeView === 'methodology' ? (
+          <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
+            <MethodologyView target={null} activeCredential={null} />
+          </main>
         ) : activeView === 'knowledge' ? (
           <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
             <KnowledgeBaseHub target={null} activeCredential={null} />
@@ -203,6 +221,14 @@ export default function Home() {
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
                   type="button"
+                  onClick={() => setActiveView('methodology')}
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-emerald-300 bg-slate-900 hover:bg-slate-800 border border-emerald-800/80 hover:border-emerald-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                >
+                  <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                  <span>📋 Browse Methodology</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setIsNmapModalOpen(true)}
                   className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-cyan-800/80 hover:border-cyan-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
@@ -215,7 +241,7 @@ export default function Home() {
                   className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-cyber-md transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
                   <Crosshair className="w-4 h-4" />
-                  <span>+ Create Target Manually</span>
+                  <span>+ Create Target</span>
                 </button>
               </div>
             </div>

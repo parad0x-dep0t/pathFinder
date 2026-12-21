@@ -19,6 +19,8 @@ import {
   CheckCircle2,
   BookOpen,
   RotateCcw,
+  FileSpreadsheet,
+  PanelLeftClose,
 } from 'lucide-react';
 import { Target, ActiveView } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
@@ -79,6 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     setActiveView,
     togglePort,
     updateTarget,
+    toggleSidebar,
   } = useTargetStore();
 
   const [showTargetSelect, setShowTargetSelect] = useState(false);
@@ -123,6 +126,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </span>
           </div>
         </div>
+
+        {/* Sidebar Collapse Button */}
+        <button
+          type="button"
+          onClick={toggleSidebar}
+          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors"
+          title="Collapse Sidebar"
+        >
+          <PanelLeftClose className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Target Selector Widget */}
@@ -423,6 +436,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           <div className="space-y-1 font-mono text-xs">
+            {/* Methodology / Cheatsheet */}
+            <button
+              type="button"
+              onClick={() => setActiveView('methodology')}
+              className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
+                activeView === 'methodology'
+                  ? 'bg-slate-800 text-emerald-300 border-emerald-500 shadow-sm font-semibold'
+                  : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800/60'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <span>Methodology Cheatsheet</span>
+              </div>
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">
+                15 Phases
+              </span>
+            </button>
+
             {/* Field Manual & Knowledge Hub */}
             <button
               type="button"

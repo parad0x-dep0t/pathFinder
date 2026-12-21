@@ -9,6 +9,9 @@ import {
   TargetOS,
   PrivilegeLevel,
   ExperienceLevel,
+  Finding,
+  MethodologyItemStatus,
+  MethodologyPhase,
 } from '@/types';
 
 interface TargetStoreState {
@@ -20,10 +23,19 @@ interface TargetStoreState {
   searchFilter: string;
   isStreamerMode: boolean;
   experienceLevel: ExperienceLevel;
+  isSidebarOpen: boolean;
+
+  // Workspace-level fallback state for standalone cheatsheet mode
+  workspaceMethodologyProgress: Record<string, MethodologyItemStatus>;
+  workspaceMethodologyNotes: Record<string, string>;
+  workspaceFindings: Finding[];
+  customMethodologyData: MethodologyPhase[] | null;
 
   // Actions
   setExperienceLevel: (level: ExperienceLevel) => void;
   toggleStreamerMode: () => void;
+  toggleSidebar: () => void;
+  setSidebarOpen: (isOpen: boolean) => void;
   createTarget: (data: {
     name: string;
     ipOrHostname: string;
@@ -40,8 +52,20 @@ interface TargetStoreState {
   setOpenPorts: (ports: number[]) => void;
   setStepStatus: (stepId: string, status: StepStatus) => void;
 
+  // Findings Actions
+  addFinding: (finding: Omit<Finding, 'id' | 'createdAt'>) => string;
+  removeFinding: (id: string) => void;
+  toggleFinding: (type: string, title: string) => void;
+
+  // Methodology Actions
+  setMethodologyStatus: (itemId: string, status: MethodologyItemStatus) => void;
+  setMethodologyNote: (itemId: string, note: string) => void;
+  resetMethodologyProgress: () => void;
+  setCustomMethodology: (data: MethodologyPhase[] | null) => void;
+
   addCredential: (cred: Omit<Credential, 'id'>) => string;
   updateCredential: (id: string, cred: Partial<Credential>) => void;
+  updateCredentialValidation: (id: string, service: string, isValid: boolean) => void;
   deleteCredential: (id: string) => void;
   setActiveCredentialId: (id: string | null) => void;
 
@@ -65,9 +89,17 @@ export const useTargetStore = create<TargetStoreState>()(
       searchFilter: '',
       isStreamerMode: false,
       experienceLevel: 'beginner',
+      isSidebarOpen: true,
+
+      workspaceMethodologyProgress: {},
+      workspaceMethodologyNotes: {},
+      workspaceFindings: [],
+      customMethodologyData: null,
 
       setExperienceLevel: (experienceLevel) => set({ experienceLevel }),
       toggleStreamerMode: () => set((state) => ({ isStreamerMode: !state.isStreamerMode })),
+      toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),
+      setSidebarOpen: (isSidebarOpen) => set({ isSidebarOpen }),
 
       createTarget: ({ name, ipOrHostname, os, domain = '', openPorts = [], portServices = {} }) => {
         const id = `target-${Date.now()}`;
@@ -80,6 +112,10 @@ export const useTargetStore = create<TargetStoreState>()(
           openPorts,
           portServices,
           credentials: [],
+          findings: [],
+          methodologyProgress: {},
+          methodologyNotes: {},
+          reRunRecommended: [],
           shellState: {
             hasShell: false,
             user: '',
@@ -196,6 +232,106 @@ export const useTargetStore = create<TargetStoreState>()(
         });
       },
 
+      addFinding: (finding) => {
+        const id = `finding-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const newFinding: Finding = {
+          ...finding,
+          id,
+          createdAt: new Date().toISOString(),
+        };
+
+        const { activeTargetId, targets, workspaceFindings } = get();
+        if (activeTargetId && targets[activeTargetId]) {
+          const current = targets[activeTargetId].findings || [];
+          get().updateTarget(activeTargetId, {
+            findings: [...current, newFinding],
+          });
+        } else {
+          set({ workspaceFindings: [...workspaceFindings, newFinding] });
+        }
+        return id;
+      },
+
+      removeFinding: (id) => {
+        const { activeTargetId, targets, workspaceFindings } = get();
+        if (activeTargetId && targets[activeTargetId]) {
+          const current = targets[activeTargetId].findings || [];
+          get().updateTarget(activeTargetId, {
+            findings: current.filter((f) => f.id !== id),
+          });
+        } else {
+          set({ workspaceFindings: workspaceFindings.filter((f) => f.id !== id) });
+        }
+      },
+
+      toggleFinding: (type, title) => {
+        const { activeTargetId, targets, workspaceFindings } = get();
+        const activeFindings = activeTargetId && targets[activeTargetId]
+          ? targets[activeTargetId].findings || []
+          : workspaceFindings;
+
+        const existing = activeFindings.find((f) => f.type.toLowerCase() === type.toLowerCase());
+        if (existing) {
+          get().removeFinding(existing.id);
+        } else {
+          get().addFinding({
+            type,
+            title,
+            status: 'confirmed',
+            hostId: activeTargetId || undefined,
+          });
+        }
+      },
+
+      setMethodologyStatus: (itemId, status) => {
+        const { activeTargetId, targets, workspaceMethodologyProgress } = get();
+        if (activeTargetId && targets[activeTargetId]) {
+          const current = targets[activeTargetId].methodologyProgress || {};
+          get().updateTarget(activeTargetId, {
+            methodologyProgress: { ...current, [itemId]: status },
+          });
+        } else {
+          set({
+            workspaceMethodologyProgress: {
+              ...workspaceMethodologyProgress,
+              [itemId]: status,
+            },
+          });
+        }
+      },
+
+      setMethodologyNote: (itemId, note) => {
+        const { activeTargetId, targets, workspaceMethodologyNotes } = get();
+        if (activeTargetId && targets[activeTargetId]) {
+          const current = targets[activeTargetId].methodologyNotes || {};
+          get().updateTarget(activeTargetId, {
+            methodologyNotes: { ...current, [itemId]: note },
+          });
+        } else {
+          set({
+            workspaceMethodologyNotes: {
+              ...workspaceMethodologyNotes,
+              [itemId]: note,
+            },
+          });
+        }
+      },
+
+      resetMethodologyProgress: () => {
+        const { activeTargetId, targets } = get();
+        if (activeTargetId && targets[activeTargetId]) {
+          get().updateTarget(activeTargetId, {
+            methodologyProgress: {},
+            reRunRecommended: [],
+          });
+        }
+        set({ workspaceMethodologyProgress: {} });
+      },
+
+      setCustomMethodology: (data) => {
+        set({ customMethodologyData: data });
+      },
+
       addCredential: (cred) => {
         const { activeTargetId, targets } = get();
         if (!activeTargetId || !targets[activeTargetId]) return '';
@@ -224,6 +360,23 @@ export const useTargetStore = create<TargetStoreState>()(
         const newCreds = currentCreds.map((c) =>
           c.id === id ? { ...c, ...updates } : c
         );
+
+        get().updateTarget(activeTargetId, { credentials: newCreds });
+      },
+
+      updateCredentialValidation: (id, service, isValid) => {
+        const { activeTargetId, targets } = get();
+        if (!activeTargetId || !targets[activeTargetId]) return;
+
+        const currentCreds = targets[activeTargetId].credentials || [];
+        const newCreds = currentCreds.map((c) => {
+          if (c.id !== id) return c;
+          const currentValidated = c.validatedAgainst || [];
+          const newValidated = isValid
+            ? Array.from(new Set([...currentValidated, service.toLowerCase()]))
+            : currentValidated.filter((s) => s.toLowerCase() !== service.toLowerCase());
+          return { ...c, validatedAgainst: newValidated };
+        });
 
         get().updateTarget(activeTargetId, { credentials: newCreds });
       },
@@ -288,6 +441,10 @@ export const useTargetStore = create<TargetStoreState>()(
           activeView: 'roadmap',
           isStreamerMode: false,
           experienceLevel: 'beginner',
+          workspaceMethodologyProgress: {},
+          workspaceMethodologyNotes: {},
+          workspaceFindings: [],
+          customMethodologyData: null,
         });
       },
     }),

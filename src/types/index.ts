@@ -1,8 +1,21 @@
+export * from './methodology';
+
 export type TargetOS = 'windows' | 'linux' | 'other';
 export type PrivilegeLevel = 'unprivileged' | 'root' | 'system';
 export type StepStatus = 'not-started' | 'in-progress' | 'completed' | 'skipped';
 export type StepPhase = 'reconnaissance' | 'enumeration' | 'exploitation' | 'privesc' | 'post-exploitation';
 export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
+
+export interface Finding {
+  id: string;
+  type: string; // e.g. 'writable-smb-share', 'spn-discovered', 'se-impersonate', 'asrep-roastable'
+  title: string;
+  hostId?: string;
+  status: 'confirmed' | 'unconfirmed' | 'resolved';
+  notes?: string;
+  tags?: string[];
+  createdAt: string;
+}
 
 export interface Credential {
   id: string;
@@ -12,6 +25,8 @@ export interface Credential {
   domain?: string;
   service?: string;
   notes?: string;
+  validatedAgainst?: string[];
+  isDomainAccount?: boolean;
 }
 
 export interface ShellState {
@@ -32,6 +47,10 @@ export interface Target {
   credentials: Credential[];
   shellState: ShellState;
   completedSteps: Record<string, StepStatus>;
+  findings?: Finding[];
+  methodologyProgress?: Record<string, import('./methodology').MethodologyItemStatus>;
+  methodologyNotes?: Record<string, string>;
+  reRunRecommended?: string[];
   notes: string;
   createdAt: string;
   updatedAt: string;
@@ -84,7 +103,7 @@ export interface VariableContext {
   isStreamerMode?: boolean;
 }
 
-export type ActiveView = 'roadmap' | 'graph' | 'playbook' | 'knowledge' | 'credentials' | 'shell' | 'notes';
+export type ActiveView = 'roadmap' | 'graph' | 'playbook' | 'knowledge' | 'credentials' | 'shell' | 'notes' | 'methodology';
 
 // ==========================================
 // Attack Graph Types
