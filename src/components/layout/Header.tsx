@@ -17,6 +17,7 @@ import {
   PanelLeftOpen,
   FileSpreadsheet,
   Layers,
+  GraduationCap,
 } from 'lucide-react';
 import { Target, Credential, ActiveView } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
@@ -43,6 +44,8 @@ export const Header: React.FC<HeaderProps> = ({
     setActiveView,
     isStreamerMode,
     toggleStreamerMode,
+    learnMode,
+    toggleLearnMode,
     experienceLevel,
     setExperienceLevel,
     isSidebarOpen,
@@ -62,8 +65,8 @@ export const Header: React.FC<HeaderProps> = ({
     if (shell.privilegeLevel === 'root' || shell.privilegeLevel === 'system') {
       return {
         label: `${shell.privilegeLevel === 'root' ? 'ROOT' : 'SYSTEM'} ACCESS`,
-        color: 'bg-emerald-950 text-emerald-300 border-emerald-700 shadow-cyber-sm',
-        dot: 'bg-emerald-400 animate-pulse',
+        color: 'bg-gold-950 text-gold-300 border-gold-700 shadow-cyber-sm',
+        dot: 'bg-gold-400 animate-pulse',
         icon: ShieldCheck,
       };
     }
@@ -104,13 +107,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={toggleSidebar}
             title="Expand Sidebar"
-            className="p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-cyber-sm"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-gold-400 hover:border-gold-500/50 transition-all shadow-cyber-sm"
           >
             <PanelLeftOpen className="w-5 h-5" />
           </button>
         )}
 
-        <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 shadow-cyber-sm">
+        <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-gold-400 shadow-cyber-sm">
           <Server className="w-5 h-5" />
         </div>
 
@@ -119,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
             <h1 className="font-bold text-sm text-slate-100 font-mono tracking-wide">
               {target.name}
             </h1>
-            <span className="text-xs text-emerald-400 font-mono">
+            <span className="text-xs text-gold-400 font-mono">
               ({target.ipOrHostname})
             </span>
           </div>
@@ -147,12 +150,12 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => setActiveView('roadmap')}
           className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
             activeView === 'roadmap'
-              ? 'bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold shadow-cyber-sm'
+              ? 'bg-gold-950 text-gold-300 border border-gold-700 font-bold shadow-cyber-sm'
               : 'text-slate-400 hover:text-slate-200'
           }`}
           title="Switch to Target Roadmap view"
         >
-          <Compass className="w-3.5 h-3.5 text-emerald-400" />
+          <Compass className="w-3.5 h-3.5 text-gold-400" />
           <span>Roadmap</span>
         </button>
 
@@ -194,12 +197,12 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setExperienceLevel('beginner')}
             className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 ${
               experienceLevel === 'beginner'
-                ? 'bg-emerald-950 text-emerald-300 border border-emerald-700 shadow-cyber-sm font-bold'
+                ? 'bg-gold-950 text-gold-300 border border-gold-700 shadow-cyber-sm font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
             title="Beginner Mode: Full explanations, if-success/if-failure guidance, expected output, and pitfalls"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
             <span>Beginner</span>
           </button>
 
@@ -234,6 +237,21 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Shell Status, Active Cred, Streamer Mode, Progress, Actions */}
         <div className="flex items-center gap-2.5 flex-wrap justify-between lg:justify-end">
+          {/* Learn Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleLearnMode}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border transition-all ${
+              learnMode
+                ? 'bg-gold-500/15 text-gold-300 border-gold-500/50 font-bold'
+                : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+            }`}
+            title={learnMode ? 'Learn mode ON: showing why each step works and what defenders see' : 'Learn mode OFF: click to show teaching notes on steps'}
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{learnMode ? 'Learn: ON' : 'Learn'}</span>
+          </button>
+
           {/* Streamer / Censor Mode Toggle */}
           <button
             type="button"
@@ -271,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Target Progress Pill */}
           <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-lg text-xs font-mono">
             <span className="text-slate-400">Progress:</span>
-            <span className="text-emerald-400 font-bold">
+            <span className="text-gold-400 font-bold">
               {completedStepsCount}/{totalSteps} ({progressPercentage}%)
             </span>
           </div>
@@ -290,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenNewTargetModal}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono text-slate-950 bg-emerald-400 hover:bg-emerald-300 font-bold transition-all shadow-cyber-sm"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono text-slate-950 bg-gold-400 hover:bg-gold-300 font-bold transition-all shadow-cyber-sm"
               title="Create new target engagement"
             >
               <Plus className="w-3.5 h-3.5" />

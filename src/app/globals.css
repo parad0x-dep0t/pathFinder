@@ -31,12 +31,16 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #b4893a;
 }
 
 /* Cyber Glow Utilities */
 .glow-emerald {
-  box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 14px -4px rgba(212, 169, 78, 0.22);
+}
+
+.glow-gold {
+  box-shadow: 0 0 14px -4px rgba(212, 169, 78, 0.22);
 }
 
 .glow-cyan {

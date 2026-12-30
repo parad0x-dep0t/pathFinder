@@ -36,6 +36,32 @@ export interface ShellState {
   privilegeLevel: PrivilegeLevel;
 }
 
+// ==========================================
+// CTF Mode metadata (box tracking)
+// ==========================================
+export type CtfPlatform = 'HTB' | 'THM' | 'PG' | 'Vulnhub' | 'Other' | '';
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'insane' | '';
+
+export interface FlagState {
+  captured: boolean;
+  value?: string;
+  capturedAt?: string;
+}
+
+export interface CtfTimer {
+  running: boolean;
+  startedAt?: number | null; // epoch ms when the current run started
+  accumulatedMs: number; // total banked time from previous runs
+}
+
+export interface CtfMeta {
+  platform?: CtfPlatform;
+  difficulty?: Difficulty;
+  userFlag?: FlagState;
+  rootFlag?: FlagState;
+  timer?: CtfTimer;
+}
+
 export interface Target {
   id: string;
   name: string;
@@ -51,6 +77,7 @@ export interface Target {
   methodologyProgress?: Record<string, import('./methodology').MethodologyItemStatus>;
   methodologyNotes?: Record<string, string>;
   reRunRecommended?: string[];
+  ctf?: CtfMeta;
   notes: string;
   createdAt: string;
   updatedAt: string;

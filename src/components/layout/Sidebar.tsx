@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Brand Header */}
       <div className="p-4 border-b border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 text-emerald-400">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-gold-500/20 to-cyan-500/20 border border-gold-500/40 text-gold-400">
             <Compass className="w-5 h-5" />
           </div>
           <div>
@@ -117,7 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="font-bold text-slate-100 font-mono tracking-wider text-sm">
                 PATHFINDER
               </span>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-gold-950 text-gold-400 border border-gold-800 font-semibold">
                 v1.0
               </span>
             </div>
@@ -142,7 +142,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="p-3 border-b border-slate-800 bg-slate-900/40 space-y-2">
         <div className="flex items-center justify-between text-xs font-mono text-slate-400">
           <span className="flex items-center gap-1">
-            <Crosshair className="w-3.5 h-3.5 text-emerald-400" />
+            <Crosshair className="w-3.5 h-3.5 text-gold-400" />
             <span>Target Engagement</span>
           </span>
           <div className="flex items-center gap-1.5">
@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               onClick={() => onOpenTargetModal()}
-              className="text-[11px] text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5"
+              className="text-[11px] text-gold-400 hover:text-gold-300 flex items-center gap-0.5"
             >
               <Plus className="w-3 h-3" />
               <span>New</span>
@@ -208,7 +208,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               onClick={() => onOpenTargetModal()}
-              className="w-full py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-emerald-500 text-xs font-mono text-slate-400 hover:text-emerald-300 text-center block transition-colors"
+              className="w-full py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-gold-500 text-xs font-mono text-slate-400 hover:text-gold-300 text-center block transition-colors"
             >
               + Create First Target
             </button>
@@ -268,7 +268,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         isOpen
                           ? isCustom
                             ? 'bg-cyan-950/70 text-cyan-300 border-cyan-700/80 font-bold shadow-cyber-cyan'
-                            : 'bg-emerald-950/70 text-emerald-300 border-emerald-700/80 font-bold shadow-cyber-sm'
+                            : 'bg-gold-950/70 text-gold-300 border-gold-700/80 font-bold shadow-cyber-sm'
                           : 'bg-slate-900/60 text-slate-400 border-slate-800/80 hover:border-slate-700 hover:text-slate-200'
                       }`}
                       title={
@@ -285,7 +285,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           isOpen
                             ? isCustom
                               ? 'bg-cyan-400'
-                              : 'bg-emerald-400'
+                              : 'bg-gold-400'
                             : 'bg-slate-700'
                         }`}
                       />
@@ -331,12 +331,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => setActiveView('roadmap')}
                 className={`p-2.5 rounded-xl border text-left flex flex-col gap-1 transition-all ${
                   activeView === 'roadmap'
-                    ? 'bg-emerald-950 text-emerald-300 border-emerald-500 shadow-cyber-sm font-bold'
-                    : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-emerald-800/80 hover:bg-slate-800/80'
+                    ? 'bg-gold-950 text-gold-300 border-gold-500 shadow-cyber-sm font-bold'
+                    : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-gold-800/80 hover:bg-slate-800/80'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-emerald-400" />
+                  <Compass className="w-3.5 h-3.5 text-gold-400" />
                   <span className="font-bold text-xs">Roadmap</span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-normal">5-Phase Order</span>
@@ -361,7 +361,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
 
           <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5 pt-2 mb-1">
-            <Layers className="w-3.5 h-3.5 text-emerald-400" />
+            <Layers className="w-3.5 h-3.5 text-gold-400" />
             <span>Service Playbooks</span>
           </div>
 
@@ -393,7 +393,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   onClick={() => setActivePlaybookId(playbook.id)}
                   className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                     isSelected
-                      ? 'bg-slate-800 text-slate-100 border-emerald-500 shadow-cyber-sm font-semibold'
+                      ? 'bg-slate-800 text-slate-100 border-gold-500 shadow-cyber-sm font-semibold'
                       : isApplicable
                       ? 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-800/60'
                       : 'bg-slate-950/40 text-slate-500 border-slate-800/40 hover:text-slate-400 hover:border-slate-800'
@@ -403,7 +403,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
                         isApplicable
-                          ? 'bg-emerald-400 shadow-cyber-sm'
+                          ? 'bg-gold-400 shadow-cyber-sm'
                           : 'bg-slate-700'
                       }`}
                     />
@@ -414,7 +414,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded border ${
                         completedCount === totalSteps && totalSteps > 0
-                          ? 'bg-emerald-950 text-emerald-300 border-emerald-800 font-bold'
+                          ? 'bg-gold-950 text-gold-300 border-gold-800 font-bold'
                           : 'bg-slate-900 text-slate-400 border-slate-800'
                       }`}
                     >
@@ -442,15 +442,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => setActiveView('methodology')}
               className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
                 activeView === 'methodology'
-                  ? 'bg-slate-800 text-emerald-300 border-emerald-500 shadow-sm font-semibold'
+                  ? 'bg-slate-800 text-gold-300 border-gold-500 shadow-sm font-semibold'
                   : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4 text-gold-400" />
                 <span>Methodology Cheatsheet</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-gold-950 text-gold-400 border border-gold-800 font-bold">
                 15 Phases
               </span>
             </button>
@@ -461,15 +461,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => setActiveView('knowledge')}
               className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
                 activeView === 'knowledge'
-                  ? 'bg-slate-800 text-emerald-300 border-emerald-500 shadow-sm font-semibold'
+                  ? 'bg-slate-800 text-gold-300 border-gold-500 shadow-sm font-semibold'
                   : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-400" />
+                <BookOpen className="w-4 h-4 text-gold-400" />
                 <span>Field Manual & Notes</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-gold-950 text-gold-400 border border-gold-800 font-bold">
                 65 Guides
               </span>
             </button>
@@ -509,7 +509,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  target?.shellState?.hasShell ? 'bg-emerald-400' : 'bg-rose-500'
+                  target?.shellState?.hasShell ? 'bg-gold-400' : 'bg-rose-500'
                 }`}
               />
             </button>
@@ -520,12 +520,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => setActiveView('notes')}
               className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
                 activeView === 'notes'
-                  ? 'bg-slate-800 text-emerald-300 border-emerald-500 shadow-sm font-semibold'
+                  ? 'bg-slate-800 text-gold-300 border-gold-500 shadow-sm font-semibold'
                   : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800/60'
               }`}
             >
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-emerald-400" />
+                <FileText className="w-4 h-4 text-gold-400" />
                 <span>Engagement Notes</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
@@ -558,7 +558,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
         <div className="flex items-center justify-between">
           <span>Offline Playbook Guide</span>
-          <span className="text-emerald-500/80">LocalStorage Active</span>
+          <span className="text-gold-500/80">LocalStorage Active</span>
         </div>
       </div>
     </aside>

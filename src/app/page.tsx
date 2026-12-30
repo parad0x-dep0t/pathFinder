@@ -16,6 +16,7 @@ import { NmapImportModal } from '@/components/nmap/NmapImportModal';
 import { TargetRoadmapView } from '@/components/roadmap/TargetRoadmapView';
 import { KnowledgeBaseHub } from '@/components/knowledge/KnowledgeBaseHub';
 import { MethodologyView } from '@/components/methodology/MethodologyView';
+import { CtfHud } from '@/components/ctf/CtfHud';
 import { ResetConfirmModal } from '@/components/common/ResetConfirmModal';
 // import { WelcomeModeModal } from '@/components/layout/WelcomeModeModal';
 import { Crosshair, ShieldCheck, Terminal, Compass, Network, Sparkles, BookOpen, FileSpreadsheet } from 'lucide-react';
@@ -48,7 +49,7 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-[#050811] flex items-center justify-center text-slate-400 font-mono text-xs">
         <div className="flex items-center gap-2">
-          <Compass className="w-5 h-5 text-emerald-400 animate-spin" />
+          <Compass className="w-5 h-5 text-gold-400 animate-spin" />
           <span>Initializing Pathfinder Environment...</span>
         </div>
       </div>
@@ -97,6 +98,9 @@ export default function Home() {
 
             {/* Scrollable Viewport */}
             <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
+              {/* CTF HUD: box identity, timer, flags, progress */}
+              <CtfHud target={activeTarget} />
+
               {/* Dynamic Recommendation Banner */}
               <RecommendationBanner
                 target={activeTarget}
@@ -178,10 +182,10 @@ export default function Home() {
         ) : (
           <div className="flex-1 flex items-center justify-center p-6 text-center">
             <div className="max-w-xl w-full space-y-6 rounded-2xl border border-slate-800 bg-[#0b1120] p-8 shadow-cyber-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-48 h-48 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800 w-14 h-14 mx-auto flex items-center justify-center text-emerald-400 shadow-cyber-sm">
+              <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800 w-14 h-14 mx-auto flex items-center justify-center text-gold-400 shadow-cyber-sm">
                 <Compass className="w-7 h-7" />
               </div>
 
@@ -197,7 +201,7 @@ export default function Home() {
               {/* 3-Step Guide */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left font-mono text-[11px]">
                 <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-1">
-                  <span className="text-emerald-400 font-bold block">01. Add Target</span>
+                  <span className="text-gold-400 font-bold block">01. Add Target</span>
                   <span className="text-slate-400 leading-relaxed block">
                     Enter target IP <span className="text-slate-500">(e.g. 10.10.11.45)</span> or import Nmap scan.
                   </span>
@@ -222,9 +226,9 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setActiveView('methodology')}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-emerald-300 bg-slate-900 hover:bg-slate-800 border border-emerald-800/80 hover:border-emerald-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-gold-300 bg-slate-900 hover:bg-slate-800 border border-gold-800/80 hover:border-gold-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                  <FileSpreadsheet className="w-4 h-4 text-gold-400" />
                   <span>📋 Browse Methodology</span>
                 </button>
                 <button
@@ -238,7 +242,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => handleOpenTargetModal()}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-cyber-md transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-md transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
                   <Crosshair className="w-4 h-4" />
                   <span>+ Create Target</span>

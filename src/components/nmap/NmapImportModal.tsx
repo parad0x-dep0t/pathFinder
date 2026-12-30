@@ -130,7 +130,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-400">
+            <div className="p-2 rounded-xl bg-gold-950/80 border border-gold-800 text-gold-400">
               <Network className="w-5 h-5" />
             </div>
             <div>
@@ -138,7 +138,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
                 Import Nmap Scan Output
               </h3>
               <p className="text-xs text-slate-400">
-                Upload or paste <code className="text-emerald-400 font-mono">nmap -sC -sV</code>, <code className="text-emerald-400 font-mono">-oG</code>, or XML scan results.
+                Upload or paste <code className="text-gold-400 font-mono">nmap -sC -sV</code>, <code className="text-gold-400 font-mono">-oG</code>, or XML scan results.
               </p>
             </div>
           </div>
@@ -178,7 +178,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
             onDrop={handleDrop}
             className={`relative rounded-xl border transition-colors ${
               dragActive
-                ? 'border-emerald-500 bg-emerald-950/20'
+                ? 'border-gold-500 bg-gold-950/20'
                 : 'border-slate-800 bg-[#070d19]'
             }`}
           >
@@ -187,13 +187,13 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
               placeholder="Paste nmap scan results here... (e.g. Nmap scan report for 10.10.11.45 ... 80/tcp open http ...)"
               value={rawContent}
               onChange={(e) => setRawContent(e.target.value)}
-              className="w-full bg-transparent p-3 text-xs font-mono text-slate-200 focus:outline-none placeholder:text-slate-600 resize-y selection:bg-emerald-500/40"
+              className="w-full bg-transparent p-3 text-xs font-mono text-slate-200 focus:outline-none placeholder:text-slate-600 resize-y selection:bg-gold-500/40"
             />
 
             {/* File upload trigger bar */}
             <div className="px-3 py-2 border-t border-slate-800/80 bg-slate-900/60 flex items-center justify-between text-[11px] text-slate-400">
-              <label className="flex items-center gap-1.5 cursor-pointer hover:text-emerald-300 transition-colors">
-                <Upload className="w-3.5 h-3.5 text-emerald-400" />
+              <label className="flex items-center gap-1.5 cursor-pointer hover:text-gold-300 transition-colors">
+                <Upload className="w-3.5 h-3.5 text-gold-400" />
                 <span>Upload file (.nmap, .txt, .gnmap, .xml)</span>
                 <input
                   type="file"
@@ -217,13 +217,13 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
 
         {/* Live Parsed Preview */}
         {parsedResult && (
-          <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/15 p-4 space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between text-emerald-300 font-semibold border-b border-emerald-800/40 pb-2">
+          <div className="rounded-xl border border-gold-800/60 bg-gold-950/15 p-4 space-y-3 font-mono text-xs">
+            <div className="flex items-center justify-between text-gold-300 font-semibold border-b border-gold-800/40 pb-2">
               <div className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-gold-400" />
                 <span>Live Parser Extraction</span>
               </div>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-emerald-900/60 border border-emerald-700">
+              <span className="text-[11px] px-2 py-0.5 rounded bg-gold-900/60 border border-gold-700">
                 {parsedResult.openPorts.length} Open Port(s) Detected
               </span>
             </div>
@@ -268,7 +268,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
                     ? parsedResult.portsDetail.map((p, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-emerald-300 border border-emerald-800/60 font-semibold"
+                          className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-gold-300 border border-gold-800/60 font-semibold"
                           title={p.version || p.service}
                         >
                           {p.port}/{p.protocol} ({p.service})
@@ -277,7 +277,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
                     : parsedResult.openPorts.map((port) => (
                         <span
                           key={port}
-                          className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-emerald-300 border border-emerald-800/60"
+                          className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-gold-300 border border-gold-800/60"
                         >
                           Port {port}
                         </span>
@@ -298,7 +298,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
                 onClick={() => setImportMode('update')}
                 className={`p-2.5 rounded-xl border text-left transition-colors ${
                   importMode === 'update'
-                    ? 'bg-emerald-950 text-emerald-300 border-emerald-600 font-bold'
+                    ? 'bg-gold-950 text-gold-300 border-gold-600 font-bold'
                     : 'bg-slate-900 text-slate-400 border-slate-800'
                 }`}
               >
@@ -313,7 +313,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
                 onClick={() => setImportMode('new')}
                 className={`p-2.5 rounded-xl border text-left transition-colors ${
                   importMode === 'new'
-                    ? 'bg-emerald-950 text-emerald-300 border-emerald-600 font-bold'
+                    ? 'bg-gold-950 text-gold-300 border-gold-600 font-bold'
                     : 'bg-slate-900 text-slate-400 border-slate-800'
                 }`}
               >
@@ -339,7 +339,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
             type="button"
             disabled={!parsedResult}
             onClick={handleApply}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 disabled:pointer-events-none shadow-cyber-sm"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 disabled:opacity-40 disabled:pointer-events-none shadow-cyber-sm"
           >
             <span>{importMode === 'update' ? 'Update Target Ports' : 'Create Target from Scan'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

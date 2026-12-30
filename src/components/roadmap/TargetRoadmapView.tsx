@@ -61,9 +61,9 @@ const PHASES_CONFIG: {
     label: 'Deep Enumeration',
     shortDesc: 'Discover user accounts, shares, web directories, vhosts, and naming contexts.',
     icon: Zap,
-    color: 'text-emerald-400',
-    activeBg: 'bg-emerald-950/40 border-emerald-500/60',
-    badgeBg: 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60',
+    color: 'text-gold-400',
+    activeBg: 'bg-gold-950/40 border-gold-500/60',
+    badgeBg: 'bg-gold-950/80 text-gold-300 border-gold-800/60',
   },
   {
     id: 'exploitation',
@@ -190,8 +190,8 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="space-y-2 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-950/90 text-emerald-300 border border-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-emerald-400" />
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-gold-950/90 text-gold-300 border border-gold-700 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-gold-400" />
                 Target Attack Roadmap
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -213,19 +213,19 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
           <div className="bg-slate-900/90 rounded-xl border border-slate-800 p-4 min-w-[210px] shrink-0 space-y-2.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-slate-400">Roadmap Progress</span>
-              <span className="text-emerald-400 font-bold text-sm">
+              <span className="text-gold-400 font-bold text-sm">
                 {totalCompletedSteps}/{totalAllSteps} ({totalProgressPercent}%)
               </span>
             </div>
             <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-gold-500 via-cyan-400 to-gold-400 rounded-full transition-all duration-300"
                 style={{ width: `${totalProgressPercent}%` }}
               />
             </div>
             <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono pt-0.5">
               <span>Target OS: <strong className="text-slate-200 capitalize">{target.os}</strong></span>
-              <span>Shell: <strong className={hasShell ? 'text-emerald-400' : 'text-slate-400'}>{hasShell ? 'Acquired' : 'None'}</strong></span>
+              <span>Shell: <strong className={hasShell ? 'text-gold-400' : 'text-slate-400'}>{hasShell ? 'Acquired' : 'None'}</strong></span>
             </div>
           </div>
         </div>
@@ -251,7 +251,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
                     <div className="flex items-center gap-1.5">
                       <span className={`w-5 h-5 rounded-full text-[11px] font-mono flex items-center justify-center font-bold ${
                         p.isDone
-                          ? 'bg-emerald-500 text-slate-950'
+                          ? 'bg-gold-500 text-slate-950'
                           : isActive
                           ? 'bg-slate-100 text-slate-900'
                           : 'bg-slate-800 text-slate-400'
@@ -271,7 +271,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
                       {p.completed}/{p.total} done
                     </span>
                     {p.isDone ? (
-                      <span className="text-emerald-400 font-bold">Passed</span>
+                      <span className="text-gold-400 font-bold">Passed</span>
                     ) : p.total === 0 ? (
                       <span className="text-slate-500">N/A</span>
                     ) : (
@@ -289,14 +289,14 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
 
       {/* Immediate Focus Recommendation Box (Highlights the Next Single Action) */}
       {currentFocusItem && (
-        <div className="rounded-xl border border-emerald-500/50 bg-gradient-to-r from-emerald-950/30 via-slate-900 to-[#0b1120] p-4 shadow-cyber-sm space-y-3 relative overflow-hidden">
+        <div className="rounded-xl border border-gold-500/50 bg-gradient-to-r from-gold-950/30 via-slate-900 to-[#0b1120] p-4 shadow-cyber-sm space-y-3 relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-gold-500" />
               </span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-gold-300">
                 Recommended Next Action (Phase {PHASES_CONFIG.find(p => p.id === currentFocusItem.phase)?.num}: {currentFocusItem.phase})
               </span>
             </div>
@@ -322,7 +322,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
                 const targetIdx = PHASES_CONFIG.findIndex(p => p.id === currentFocusItem.phase);
                 if (targetIdx >= 0) setActivePhaseIndex(targetIdx);
               }}
-              className="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-semibold"
+              className="text-xs font-mono text-gold-400 hover:text-gold-300 flex items-center gap-1 font-semibold"
             >
               <span>Jump to this step in Phase {PHASES_CONFIG.find(p => p.id === currentFocusItem.phase)?.num}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
             <button
               type="button"
               onClick={() => setStepStatus(currentFocusItem.step.id, 'completed')}
-              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+              className="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-slate-950 text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-sm"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Mark Done & Advance</span>
@@ -364,7 +364,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
               onClick={() => setViewMode('focused')}
               className={`px-3 py-1 rounded-md transition-colors ${
                 viewMode === 'focused'
-                  ? 'bg-slate-800 text-emerald-300 font-semibold shadow-sm'
+                  ? 'bg-slate-800 text-gold-300 font-semibold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -375,7 +375,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
               onClick={() => setViewMode('all')}
               className={`px-3 py-1 rounded-md transition-colors ${
                 viewMode === 'all'
-                  ? 'bg-slate-800 text-emerald-300 font-semibold shadow-sm'
+                  ? 'bg-slate-800 text-gold-300 font-semibold shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -499,7 +499,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
             type="button"
             disabled={activePhaseIndex === PHASES_CONFIG.length - 1}
             onClick={() => setActivePhaseIndex((prev) => Math.min(PHASES_CONFIG.length - 1, prev + 1))}
-            className="px-4 py-2 rounded-xl border border-emerald-800/80 bg-emerald-950/60 text-xs font-mono font-bold text-emerald-300 hover:bg-emerald-900/60 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl border border-gold-800/80 bg-gold-950/60 text-xs font-mono font-bold text-gold-300 hover:bg-gold-900/60 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5"
           >
             <span>Next Phase</span>
             <ArrowRight className="w-3.5 h-3.5" />

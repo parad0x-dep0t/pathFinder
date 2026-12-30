@@ -39,7 +39,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
       <div className="max-w-4xl w-full rounded-3xl border border-slate-800 bg-[#080d1a] p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden text-slate-200 font-mono">
         {/* Ambient Glows */}
-        <div className="absolute -top-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Close button if user already had a session */}
@@ -55,7 +55,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
         {/* Brand Header */}
         <div className="text-center space-y-2 mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
             <span className="font-bold text-slate-300">PATHFINDER v2.0</span>
             <span>•</span>
             <span className="text-cyan-400">CTF & PENTEST METHODOLOGY</span>
@@ -77,20 +77,20 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               onSelectMode('roadmap');
               onClose();
             }}
-            className="group relative rounded-2xl border border-slate-800 hover:border-emerald-500/80 bg-gradient-to-b from-[#0b1120] to-emerald-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
+            className="group relative rounded-2xl border border-slate-800 hover:border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 group-hover:scale-110 transition-transform">
+                <div className="p-3 rounded-2xl bg-gold-500/10 border border-gold-500/30 text-gold-400 group-hover:scale-110 transition-transform">
                   <Compass className="w-7 h-7" />
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gold-950 text-gold-300 border border-gold-800">
                   STRUCTURED
                 </span>
               </div>
 
               <div>
-                <h3 className="text-lg font-bold text-slate-100 group-hover:text-emerald-300 transition-colors">
+                <h3 className="text-lg font-bold text-slate-100 group-hover:text-gold-300 transition-colors">
                   5-Phase Methodology Roadmap
                 </h3>
                 <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -101,21 +101,21 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               {/* Feature bullets */}
               <div className="space-y-2 pt-2 text-[11px] text-slate-300">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                   <span>Phase-by-phase execution checklist</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                   <span>Adaptive Beginner / Inter / Pro modes</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                   <span>40 Modular Service Playbooks</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-emerald-400 group-hover:text-emerald-300">
+            <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-gold-400 group-hover:text-gold-300">
               <span>Launch Roadmap Mode</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -199,7 +199,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
                   onClose();
                   onOpenTargetModal();
                 }}
-                className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+                className="text-gold-400 hover:text-gold-300 font-bold transition-colors"
               >
                 + Create Target
               </button>

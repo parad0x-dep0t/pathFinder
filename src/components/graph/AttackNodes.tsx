@@ -45,7 +45,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
         selected
           ? 'border-cyan-400 ring-2 ring-cyan-500/50 shadow-cyber-cyan'
           : host.hasShell
-          ? 'border-emerald-500/80 bg-gradient-to-b from-[#0b1120] to-emerald-950/30'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/30'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
@@ -61,7 +61,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
           <div
             className={`p-1.5 rounded-xl border ${
               host.hasShell
-                ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                ? 'bg-gold-500/20 text-gold-400 border-gold-500/40'
                 : 'bg-slate-900 text-slate-400 border-slate-800'
             }`}
           >
@@ -78,7 +78,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
         </div>
 
         {host.hasShell ? (
-          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-700 animate-pulse">
+          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-gold-950 text-gold-300 border border-gold-700 animate-pulse">
             PWNED
           </span>
         ) : (
@@ -125,7 +125,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
       <Handle
         type="source"
         position={Position.Right}
-        className="!w-3 !h-3 !bg-emerald-400 !border-2 !border-slate-950 !-right-1.5"
+        className="!w-3 !h-3 !bg-gold-400 !border-2 !border-slate-950 !-right-1.5"
       />
     </div>
   );
@@ -149,7 +149,7 @@ export const ServiceNode = memo(({ data, selected }: NodeProps<ServiceNodeType>)
           : isExpanded
           ? 'border-cyan-500/70 bg-gradient-to-b from-[#080d1a] to-cyan-950/30'
           : isDone
-          ? 'border-emerald-600/60 bg-gradient-to-b from-[#080d1a] to-emerald-950/30'
+          ? 'border-gold-600/60 bg-gradient-to-b from-[#080d1a] to-gold-950/30'
           : 'border-slate-800 hover:border-slate-700 bg-gradient-to-b from-[#080d1a] to-slate-900/40'
       }`}
     >
@@ -205,7 +205,7 @@ export const ServiceNode = memo(({ data, selected }: NodeProps<ServiceNodeType>)
         type="source"
         position={Position.Right}
         className={`!w-3 !h-3 !border-2 !border-slate-950 !-right-1.5 ${
-          isExpanded ? '!bg-emerald-400' : '!bg-cyan-400'
+          isExpanded ? '!bg-gold-400' : '!bg-cyan-400'
         }`}
       />
     </div>
@@ -225,7 +225,7 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
     enumeration: { bg: 'bg-blue-950/80', text: 'text-blue-400', border: 'border-blue-700/80' },
     exploitation: { bg: 'bg-amber-950/80', text: 'text-amber-400', border: 'border-amber-700/80' },
     privesc: { bg: 'bg-purple-950/80', text: 'text-purple-400', border: 'border-purple-700/80' },
-    'post-exploitation': { bg: 'bg-emerald-950/80', text: 'text-emerald-400', border: 'border-emerald-700/80' },
+    'post-exploitation': { bg: 'bg-gold-950/80', text: 'text-gold-400', border: 'border-gold-700/80' },
   };
 
   const style = phaseColors[step.phase] || phaseColors.enumeration;
@@ -234,16 +234,16 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
     <div
       className={`min-w-[210px] max-w-[250px] rounded-2xl border bg-[#0b1120] p-3 shadow-cyber-sm transition-all cursor-pointer ${
         selected
-          ? 'border-emerald-400 ring-2 ring-emerald-500/50 shadow-cyber-sm'
+          ? 'border-gold-400 ring-2 ring-gold-500/50 shadow-cyber-sm'
           : step.isCompleted
-          ? 'border-emerald-500/80 bg-gradient-to-b from-[#0b1120] to-emerald-950/30'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/30'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!w-3 !h-3 !bg-emerald-400 !border-2 !border-slate-950 !-left-1.5"
+        className="!w-3 !h-3 !bg-gold-400 !border-2 !border-slate-950 !-left-1.5"
       />
 
       <div className="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800/80">
@@ -254,8 +254,8 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
         </span>
 
         {step.isCompleted ? (
-          <span className="flex items-center gap-1 text-[9px] font-mono text-emerald-400 font-bold">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+          <span className="flex items-center gap-1 text-[9px] font-mono text-gold-400 font-bold">
+            <CheckCircle2 className="w-3 h-3 text-gold-400" />
             <span>DONE</span>
           </span>
         ) : (
@@ -274,13 +274,13 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
 
       <div className="pt-1.5 border-t border-slate-800/60 flex items-center justify-between text-[10px] font-mono text-slate-500">
         <span>Click for command</span>
-        <span className="text-emerald-400 font-bold">⚡</span>
+        <span className="text-gold-400 font-bold">⚡</span>
       </div>
 
       <Handle
         type="source"
         position={Position.Right}
-        className="!w-3 !h-3 !bg-emerald-400 !border-2 !border-slate-950 !-right-1.5"
+        className="!w-3 !h-3 !bg-gold-400 !border-2 !border-slate-950 !-right-1.5"
       />
     </div>
   );
@@ -351,23 +351,23 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
     <div
       className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#0b1120] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
         selected
-          ? 'border-emerald-400 ring-2 ring-emerald-500/50'
+          ? 'border-gold-400 ring-2 ring-gold-500/50'
           : isRoot
-          ? 'border-emerald-500/80 bg-gradient-to-b from-[#0b1120] to-emerald-950/40'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/40'
           : 'border-cyan-800/60 bg-gradient-to-b from-[#0b1120] to-cyan-950/20'
       }`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!w-3 !h-3 !bg-emerald-400 !border-2 !border-slate-950 !-left-1.5"
+        className="!w-3 !h-3 !bg-gold-400 !border-2 !border-slate-950 !-left-1.5"
       />
 
       <div className="flex items-center gap-2 pb-2 border-b border-slate-800/80">
         <div
           className={`p-1.5 rounded-xl border ${
             isRoot
-              ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+              ? 'bg-gold-500/20 text-gold-400 border-gold-500/40'
               : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
           }`}
         >
@@ -377,7 +377,7 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
           <div className="font-bold text-xs text-slate-100 font-mono truncate">
             {session.user || 'Interactive Shell'}
           </div>
-          <div className="text-[10px] text-emerald-400 font-mono uppercase font-bold">
+          <div className="text-[10px] text-gold-400 font-mono uppercase font-bold">
             {session.privilegeLevel}
           </div>
         </div>
@@ -385,13 +385,13 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
 
       <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-slate-400">
         <span>Active Shell</span>
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+        <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
       </div>
 
       <Handle
         type="source"
         position={Position.Right}
-        className="!w-3 !h-3 !bg-emerald-400 !border-2 !border-slate-950 !-right-1.5"
+        className="!w-3 !h-3 !bg-gold-400 !border-2 !border-slate-950 !-right-1.5"
       />
     </div>
   );

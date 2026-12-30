@@ -10,6 +10,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Muted gold accent ramp (CTF Mode). Softer / less neon than amber.
+        gold: {
+          50: "#faf6ea",
+          100: "#f1e7c6",
+          200: "#e8d9a8",
+          300: "#e0c67e",
+          400: "#d4a94e",
+          500: "#b4893a",
+          600: "#8f6b2e",
+          700: "#6b4f22",
+          800: "#4a3717",
+          900: "#2e2210",
+          950: "#1c1509",
+        },
         cyber: {
           dark: "#050811",
           card: "#0b1120",
@@ -17,6 +31,7 @@ const config: Config = {
           border: "#1e293b",
           borderGlow: "#334155",
           emerald: "#10b981",
+          gold: "#d4a94e",
           cyan: "#06b6d4",
           violet: "#8b5cf6",
           amber: "#f59e0b",
@@ -45,8 +60,8 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        "cyber-sm": "0 0 10px -2px rgba(16, 185, 129, 0.15)",
-        "cyber-md": "0 0 20px -3px rgba(16, 185, 129, 0.25)",
+        "cyber-sm": "0 0 10px -3px rgba(212, 169, 78, 0.12)",
+        "cyber-md": "0 0 18px -4px rgba(212, 169, 78, 0.18)",
         "cyber-cyan": "0 0 20px -3px rgba(6, 182, 212, 0.25)",
         "cyber-rose": "0 0 20px -3px rgba(244, 63, 94, 0.25)",
       },
@@ -56,8 +71,8 @@ const config: Config = {
       },
       keyframes: {
         glow: {
-          "0%": { borderColor: "rgba(16, 185, 129, 0.3)" },
-          "100%": { borderColor: "rgba(16, 185, 129, 0.8)" },
+          "0%": { borderColor: "rgba(212, 169, 78, 0.25)" },
+          "100%": { borderColor: "rgba(212, 169, 78, 0.65)" },
         },
       },
     },

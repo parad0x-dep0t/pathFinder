@@ -199,15 +199,15 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveView('roadmap')}
-                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-300 text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm group mr-1"
+                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500 text-slate-300 hover:text-gold-300 text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm group mr-1"
                 title="Return to target overview roadmap"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:-translate-x-0.5 group-hover:text-emerald-400 transition-transform" />
+                <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:-translate-x-0.5 group-hover:text-gold-400 transition-transform" />
                 <span>Roadmap</span>
               </button>
 
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-gold-950 text-gold-300 border border-gold-700 uppercase tracking-wider flex items-center gap-1.5">
+                <FileSpreadsheet className="w-3.5 h-3.5 text-gold-400" />
                 <span>Methodology Field Cheatsheet</span>
               </span>
               <span className="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950/80 text-cyan-400 border border-cyan-800">
@@ -239,7 +239,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             <button
               type="button"
               onClick={() => setIsImportModalOpen(true)}
-              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-700 text-slate-300 hover:text-emerald-300 text-xs font-mono flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-gold-700 text-slate-300 hover:text-gold-300 text-xs font-mono flex items-center gap-1.5 transition-all"
               title="Import or customize methodology"
             >
               <Upload className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
         <div className="space-y-1.5 pt-2 border-t border-slate-800/80 font-mono text-xs">
           <div className="flex items-center justify-between text-slate-400">
             <span className="flex items-center gap-2">
-              <span className="text-emerald-400 font-bold">Overall Progress:</span>
+              <span className="text-gold-400 font-bold">Overall Progress:</span>
               <span>
                 {totalCompletedAll} of {totalAllItems} items completed
               </span>
@@ -272,7 +272,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
 
           <div className="w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-gold-500 to-cyan-500 transition-all duration-300"
               style={{ width: `${overallPercentage}%` }}
             />
           </div>
@@ -320,7 +320,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                   }}
                   className={`w-full p-3 rounded-xl border text-left flex flex-col gap-1.5 transition-all ${
                     isSelected
-                      ? 'bg-slate-800 text-slate-100 border-emerald-500 shadow-cyber-sm font-bold'
+                      ? 'bg-slate-800 text-slate-100 border-gold-500 shadow-cyber-sm font-bold'
                       : 'bg-slate-900/70 text-slate-300 border-slate-800/80 hover:border-slate-700 hover:bg-slate-800/60'
                   }`}
                 >
@@ -329,7 +329,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                       <span
                         className={`px-1.5 py-0.2 rounded text-[10px] font-bold border ${
                           isSelected
-                            ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
+                            ? 'bg-gold-950 text-gold-300 border-gold-700'
                             : 'bg-slate-950 text-slate-400 border-slate-800'
                         }`}
                       >
@@ -343,7 +343,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded border shrink-0 ${
                         stat && stat.pct === 100
-                          ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
+                          ? 'bg-gold-950 text-gold-300 border-gold-700'
                           : 'bg-slate-950 text-slate-400 border-slate-800'
                       }`}
                     >
@@ -356,9 +356,9 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                     <div
                       className={`h-full transition-all ${
                         stat && stat.pct === 100
-                          ? 'bg-emerald-400'
+                          ? 'bg-gold-400'
                           : isSelected
-                          ? 'bg-emerald-500'
+                          ? 'bg-gold-500'
                           : 'bg-slate-700'
                       }`}
                       style={{ width: `${stat?.pct || 0}%` }}
@@ -382,7 +382,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search methodology (e.g. kerberoast, winrm, privesc, smb)..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-gold-500"
               />
               {searchQuery && (
                 <button
@@ -471,7 +471,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                             title={`Status: ${status}. Click to cycle.`}
                           >
                             {status === 'completed' && (
-                              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                              <CheckCircle2 className="w-5 h-5 text-gold-400" />
                             )}
                             {status === 'in-progress' && (
                               <Clock className="w-5 h-5 text-amber-400" />
@@ -486,7 +486,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
 
                           <div className="space-y-1 overflow-hidden">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[10px] text-emerald-400 font-bold">
+                              <span className="text-[10px] text-gold-400 font-bold">
                                 {phase.numberStr} {phase.shortTitle}
                               </span>
                               <span className="text-slate-600">•</span>
@@ -501,7 +501,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                             </div>
                             <span
                               onClick={() => setSelectedItemDetail({ item, phase, category })}
-                              className="text-xs font-bold text-slate-200 hover:text-emerald-300 cursor-pointer block truncate"
+                              className="text-xs font-bold text-slate-200 hover:text-gold-300 cursor-pointer block truncate"
                             >
                               {item.title}
                             </span>
@@ -511,7 +511,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setSelectedItemDetail({ item, phase, category })}
-                          className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-emerald-300 shrink-0 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-gold-300 shrink-0 transition-colors"
                         >
                           View Details
                         </button>
@@ -528,7 +528,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               <div className="p-4 rounded-xl border border-slate-800 bg-[#080d1a] flex items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
+                    <span className="px-2 py-0.5 rounded bg-gold-950 text-gold-400 border border-gold-800 text-xs font-bold">
                       PHASE {currentPhase.numberStr}
                     </span>
                     <h2 className="text-base font-bold text-slate-100">
@@ -541,7 +541,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-lg font-bold text-emerald-400">
+                  <span className="text-lg font-bold text-gold-400">
                     {currentPhaseStat?.pct || 0}%
                   </span>
                   <span className="text-[11px] text-slate-500 block">
@@ -583,7 +583,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                           {isCollapsed ? (
                             <ChevronRight className="w-4 h-4 text-slate-400" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-emerald-400" />
+                            <ChevronDown className="w-4 h-4 text-gold-400" />
                           )}
                           <span className="text-xs font-bold text-slate-200">
                             {category.title}
@@ -625,7 +625,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                                     title={`Status: ${status}. Click to cycle (Not Started -> In Progress -> Completed -> N/A).`}
                                   >
                                     {status === 'completed' && (
-                                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                                      <CheckCircle2 className="w-4 h-4 text-gold-400" />
                                     )}
                                     {status === 'in-progress' && (
                                       <Clock className="w-4 h-4 text-amber-400" />
@@ -648,7 +648,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                                             category,
                                           })
                                         }
-                                        className={`font-semibold hover:text-emerald-300 cursor-pointer truncate ${
+                                        className={`font-semibold hover:text-gold-300 cursor-pointer truncate ${
                                           status === 'completed' ? 'line-through text-slate-500' : 'text-slate-200'
                                         }`}
                                       >
@@ -680,7 +680,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                                         category,
                                       })
                                     }
-                                    className="p-1.5 rounded text-slate-400 hover:text-emerald-300 hover:bg-slate-800 transition-colors"
+                                    className="p-1.5 rounded text-slate-400 hover:text-gold-300 hover:bg-slate-800 transition-colors"
                                     title="Open technique details"
                                   >
                                     <ChevronRight className="w-4 h-4" />

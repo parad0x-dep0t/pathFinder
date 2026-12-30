@@ -78,21 +78,21 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
       <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Key className="w-5 h-5 text-emerald-400" />
+            <Key className="w-5 h-5 text-gold-400" />
             <h2 className="text-xl font-bold text-slate-100">Credentials Vault</h2>
             <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
               {target.credentials.length} stored
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Manage discovered target usernames, passwords, and hashes. Select an active credential to automatically resolve <code className="text-emerald-400 font-mono">{"{{USERNAME}}"}</code> and <code className="text-emerald-400 font-mono">{"{{PASSWORD}}"}</code> across all playbooks.
+            Manage discovered target usernames, passwords, and hashes. Select an active credential to automatically resolve <code className="text-gold-400 font-mono">{"{{USERNAME}}"}</code> and <code className="text-gold-400 font-mono">{"{{PASSWORD}}"}</code> across all playbooks.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-cyber-sm transition-transform hover:scale-105 shrink-0 self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105 shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Credential</span>
@@ -110,7 +110,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="mt-4 px-3.5 py-1.5 rounded-lg text-xs font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-800 hover:bg-emerald-900/80 transition-colors"
+            className="mt-4 px-3.5 py-1.5 rounded-lg text-xs font-mono text-gold-300 bg-gold-950/60 border border-gold-800 hover:bg-gold-900/80 transition-colors"
           >
             + Add First Credential
           </button>
@@ -138,7 +138,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                       key={cred.id}
                       className={`transition-colors ${
                         isActive
-                          ? 'bg-emerald-950/20 text-slate-100'
+                          ? 'bg-gold-950/20 text-slate-100'
                           : 'hover:bg-slate-900/40 text-slate-300'
                       }`}
                     >
@@ -149,13 +149,13 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                           name="activeCredential"
                           checked={isActive}
                           onChange={() => setActiveCredentialId(cred.id)}
-                          className="accent-emerald-500 cursor-pointer w-4 h-4"
+                          className="accent-gold-500 cursor-pointer w-4 h-4"
                           title="Select as active credential for command resolution"
                         />
                       </td>
 
                       {/* Username */}
-                      <td className="py-3 px-4 font-semibold text-emerald-300">
+                      <td className="py-3 px-4 font-semibold text-gold-300">
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 text-slate-400" />
                           <span>{cred.username}</span>
@@ -172,11 +172,11 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                             <button
                               type="button"
                               onClick={() => handleCopy(cred.password!, `pass-${cred.id}`)}
-                              className="text-slate-400 hover:text-emerald-300"
+                              className="text-slate-400 hover:text-gold-300"
                               title="Copy password"
                             >
                               {copiedId === `pass-${cred.id}` ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-gold-400" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -200,11 +200,11 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                             <button
                               type="button"
                               onClick={() => handleCopy(cred.hash!, `hash-${cred.id}`)}
-                              className="text-slate-400 hover:text-emerald-300"
+                              className="text-slate-400 hover:text-gold-300"
                               title="Copy hash"
                             >
                               {copiedId === `hash-${cred.id}` ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-gold-400" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -256,7 +256,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
           <div className="bg-[#0b1120] border border-slate-800 rounded-xl max-w-md w-full p-5 shadow-cyber-md space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <Key className="w-5 h-5 text-emerald-400" />
+                <Key className="w-5 h-5 text-gold-400" />
                 <h3 className="text-base font-bold text-slate-100">Add Discovered Credential</h3>
               </div>
               <button
@@ -279,7 +279,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                   placeholder="e.g. administrator or svc-sql"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
                 />
               </div>
 
@@ -293,7 +293,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                     placeholder="e.g. Password123!"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
                   />
                 </div>
                 <div>
@@ -305,7 +305,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                     placeholder="e.g. corp.local"
                     value={domain}
                     onChange={(e) => setDomain(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
                   />
                 </div>
               </div>
@@ -319,7 +319,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                   placeholder="e.g. aad3b435b51404eeaad3b435b51404ee:..."
                   value={hash}
                   onChange={(e) => setHash(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
                 />
               </div>
 
@@ -332,7 +332,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                   placeholder="e.g. SMB / WinRM / SSH / MSSQL"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
                 />
               </div>
 
@@ -345,7 +345,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                   placeholder="e.g. Extracted from memory or config backup"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500 font-sans"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500 font-sans"
                 />
               </div>
 
@@ -359,7 +359,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-slate-950 font-bold bg-emerald-400 hover:bg-emerald-300 shadow-cyber-sm"
+                  className="px-4 py-2 rounded-lg text-slate-950 font-bold bg-gold-400 hover:bg-gold-300 shadow-cyber-sm"
                 >
                   Save Credential
                 </button>

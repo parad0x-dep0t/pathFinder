@@ -71,7 +71,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
       {/* Header */}
       <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm space-y-1">
         <div className="flex items-center gap-2">
-          <Terminal className="w-5 h-5 text-emerald-400" />
+          <Terminal className="w-5 h-5 text-gold-400" />
           <h2 className="text-xl font-bold text-slate-100">Shell & Foothold State</h2>
         </div>
         <p className="text-xs text-slate-400 leading-relaxed">
@@ -102,7 +102,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
               onClick={() => handleToggleShell(!shell.hasShell)}
               className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
                 shell.hasShell
-                  ? 'bg-emerald-500 text-slate-950 shadow-cyber-sm'
+                  ? 'bg-gold-500 text-slate-950 shadow-cyber-sm'
                   : 'bg-slate-800 text-slate-400 border border-slate-700'
               }`}
             >
@@ -123,7 +123,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                   onClick={() => updateTarget(target.id, { os: osType })}
                   className={`py-2 rounded-lg border capitalize transition-colors ${
                     target.os === osType
-                      ? 'bg-emerald-950 text-emerald-300 border-emerald-700 font-bold'
+                      ? 'bg-gold-950 text-gold-300 border-gold-700 font-bold'
                       : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
                   }`}
                 >
@@ -146,7 +146,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                 placeholder="e.g. www-data or developer"
                 value={shell.user}
                 onChange={(e) => updateShellState({ user: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500 disabled:opacity-40"
+                className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
               />
             </div>
           </div>
@@ -155,7 +155,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
         {/* Privilege Level & Groups */}
         <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-5">
           <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider font-mono flex items-center gap-2">
-            <Shield className="w-4 h-4 text-emerald-400" />
+            <Shield className="w-4 h-4 text-gold-400" />
             <span>Privileges & Groups</span>
           </h3>
 
@@ -181,7 +181,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                   }
                   className={`py-2 px-1 rounded-lg border text-center transition-colors disabled:opacity-40 ${
                     shell.privilegeLevel === lvl.id
-                      ? 'bg-slate-800 text-emerald-300 border-emerald-600 font-bold shadow-sm'
+                      ? 'bg-slate-800 text-gold-300 border-gold-600 font-bold shadow-sm'
                       : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
                   }`}
                 >
@@ -195,7 +195,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-mono text-slate-400">
-                User Groups (<code className="text-emerald-400 font-mono">id / groups</code>)
+                User Groups (<code className="text-gold-400 font-mono">id / groups</code>)
               </label>
               <span className="text-[10px] text-slate-500 font-mono">
                 Trigger privesc vectors
@@ -245,7 +245,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                     handleAddGroup(newGroupInput);
                   }
                 }}
-                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500 disabled:opacity-40"
+                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
               />
               <button
                 type="button"

@@ -12,6 +12,8 @@ import {
   Finding,
   MethodologyItemStatus,
   MethodologyPhase,
+  CtfPlatform,
+  Difficulty,
 } from '@/types';
 
 interface TargetStoreState {
@@ -24,6 +26,7 @@ interface TargetStoreState {
   isStreamerMode: boolean;
   experienceLevel: ExperienceLevel;
   isSidebarOpen: boolean;
+  learnMode: boolean;
 
   // Workspace-level fallback state for standalone cheatsheet mode
   workspaceMethodologyProgress: Record<string, MethodologyItemStatus>;
@@ -34,8 +37,15 @@ interface TargetStoreState {
   // Actions
   setExperienceLevel: (level: ExperienceLevel) => void;
   toggleStreamerMode: () => void;
+  toggleLearnMode: () => void;
   toggleSidebar: () => void;
   setSidebarOpen: (isOpen: boolean) => void;
+
+  // CTF Mode actions
+  setBoxMeta: (updates: { platform?: CtfPlatform; difficulty?: Difficulty }) => void;
+  toggleTimer: () => void;
+  resetTimer: () => void;
+  setFlag: (which: 'user' | 'root', captured: boolean, value?: string) => void;
   createTarget: (data: {
     name: string;
     ipOrHostname: string;
@@ -90,6 +100,7 @@ export const useTargetStore = create<TargetStoreState>()(
       isStreamerMode: false,
       experienceLevel: 'beginner',
       isSidebarOpen: true,
+      learnMode: false,
 
       workspaceMethodologyProgress: {},
       workspaceMethodologyNotes: {},
@@ -98,8 +109,64 @@ export const useTargetStore = create<TargetStoreState>()(
 
       setExperienceLevel: (experienceLevel) => set({ experienceLevel }),
       toggleStreamerMode: () => set((state) => ({ isStreamerMode: !state.isStreamerMode })),
+      toggleLearnMode: () => set((state) => ({ learnMode: !state.learnMode })),
       toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),
       setSidebarOpen: (isSidebarOpen) => set({ isSidebarOpen }),
+
+      setBoxMeta: (updates) => {
+        const { activeTargetId, targets } = get();
+        if (!activeTargetId || !targets[activeTargetId]) return;
+        const current = targets[activeTargetId].ctf || {};
+        get().updateTarget(activeTargetId, { ctf: { ...current, ...updates } });
+      },
+
+      toggleTimer: () => {
+        const { activeTargetId, targets } = get();
+        if (!activeTargetId || !targets[activeTargetId]) return;
+        const ctf = targets[activeTargetId].ctf || {};
+        const timer = ctf.timer || { running: false, startedAt: null, accumulatedMs: 0 };
+        let nextTimer;
+        if (timer.running && timer.startedAt) {
+          // Pause: bank the elapsed time
+          const elapsed = Date.now() - timer.startedAt;
+          nextTimer = {
+            running: false,
+            startedAt: null,
+            accumulatedMs: timer.accumulatedMs + elapsed,
+          };
+        } else {
+          // Start
+          nextTimer = {
+            running: true,
+            startedAt: Date.now(),
+            accumulatedMs: timer.accumulatedMs || 0,
+          };
+        }
+        get().updateTarget(activeTargetId, { ctf: { ...ctf, timer: nextTimer } });
+      },
+
+      resetTimer: () => {
+        const { activeTargetId, targets } = get();
+        if (!activeTargetId || !targets[activeTargetId]) return;
+        const ctf = targets[activeTargetId].ctf || {};
+        get().updateTarget(activeTargetId, {
+          ctf: { ...ctf, timer: { running: false, startedAt: null, accumulatedMs: 0 } },
+        });
+      },
+
+      setFlag: (which, captured, value) => {
+        const { activeTargetId, targets } = get();
+        if (!activeTargetId || !targets[activeTargetId]) return;
+        const ctf = targets[activeTargetId].ctf || {};
+        const flag = {
+          captured,
+          value: value !== undefined ? value : which === 'user' ? ctf.userFlag?.value : ctf.rootFlag?.value,
+          capturedAt: captured ? new Date().toISOString() : undefined,
+        };
+        get().updateTarget(activeTargetId, {
+          ctf: { ...ctf, [which === 'user' ? 'userFlag' : 'rootFlag']: flag },
+        });
+      },
 
       createTarget: ({ name, ipOrHostname, os, domain = '', openPorts = [], portServices = {} }) => {
         const id = `target-${Date.now()}`;
@@ -116,6 +183,13 @@ export const useTargetStore = create<TargetStoreState>()(
           methodologyProgress: {},
           methodologyNotes: {},
           reRunRecommended: [],
+          ctf: {
+            platform: '',
+            difficulty: '',
+            userFlag: { captured: false },
+            rootFlag: { captured: false },
+            timer: { running: false, startedAt: null, accumulatedMs: 0 },
+          },
           shellState: {
             hasShell: false,
             user: '',
@@ -441,6 +515,7 @@ export const useTargetStore = create<TargetStoreState>()(
           activeView: 'roadmap',
           isStreamerMode: false,
           experienceLevel: 'beginner',
+          learnMode: false,
           workspaceMethodologyProgress: {},
           workspaceMethodologyNotes: {},
           workspaceFindings: [],

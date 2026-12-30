@@ -81,7 +81,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
       <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-emerald-400" />
+            <FileText className="w-5 h-5 text-gold-400" />
             <h2 className="text-xl font-bold text-slate-100">Target Notes & Findings</h2>
             <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">
               {target.name}
@@ -100,7 +100,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               onClick={() => setMode('edit')}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
                 mode === 'edit'
-                  ? 'bg-slate-800 text-emerald-300 font-bold'
+                  ? 'bg-slate-800 text-gold-300 font-bold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -112,7 +112,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               onClick={() => setMode('split')}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors hidden md:flex ${
                 mode === 'split'
-                  ? 'bg-slate-800 text-emerald-300 font-bold'
+                  ? 'bg-slate-800 text-gold-300 font-bold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -124,7 +124,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               onClick={() => setMode('preview')}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
                 mode === 'preview'
-                  ? 'bg-slate-800 text-emerald-300 font-bold'
+                  ? 'bg-slate-800 text-gold-300 font-bold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -138,8 +138,8 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
             onClick={handleSave}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
               savedFeedback
-                ? 'bg-emerald-600 text-white'
-                : 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-cyber-sm'
+                ? 'bg-gold-600 text-white'
+                : 'bg-gold-400 hover:bg-gold-300 text-slate-950 shadow-cyber-sm'
             }`}
           >
             {savedFeedback ? (
@@ -163,7 +163,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
         <button
           type="button"
           onClick={() => insertTemplate('vuln')}
-          className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-300 hover:border-slate-700 whitespace-nowrap transition-colors"
+          className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:text-gold-300 hover:border-slate-700 whitespace-nowrap transition-colors"
         >
           + Vulnerability Finding
         </button>
@@ -203,7 +203,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               }}
               rows={22}
               placeholder="Type markdown notes here... Supports GitHub Flavored Markdown (tables, checklists, code fences, etc.)"
-              className="w-full bg-[#070d19] border border-slate-800 rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:border-emerald-500 leading-relaxed resize-y selection:bg-emerald-500/40"
+              className="w-full bg-[#070d19] border border-slate-800 rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:border-gold-500 leading-relaxed resize-y selection:bg-gold-500/40"
             />
           </div>
         )}
@@ -217,7 +217,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
           >
             <div className="text-[11px] font-mono uppercase text-slate-500 mb-3 pb-1 border-b border-slate-800 flex items-center justify-between">
               <span>GitHub-Flavored Markdown Preview</span>
-              <span className="text-emerald-400">● Live GFM</span>
+              <span className="text-gold-400">● Live GFM</span>
             </div>
 
             {content.trim() === '' ? (
@@ -228,7 +228,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
                   remarkPlugins={[remarkGfm]}
                   components={{
                     h1: ({ node, ...props }) => (
-                      <h1 className="text-lg font-bold text-emerald-400 mt-4 mb-2 pb-1 border-b border-slate-800 font-mono" {...props} />
+                      <h1 className="text-lg font-bold text-gold-400 mt-4 mb-2 pb-1 border-b border-slate-800 font-mono" {...props} />
                     ),
                     h2: ({ node, ...props }) => (
                       <h2 className="text-base font-bold text-cyan-300 mt-3 mb-1.5 pb-1 border-b border-slate-800/80 font-mono" {...props} />
@@ -251,7 +251,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
                       const isInline = !className;
                       if (isInline) {
                         return (
-                          <code className="px-1.5 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-800 font-mono text-[11px]" {...props}>
+                          <code className="px-1.5 py-0.5 rounded bg-slate-900 text-gold-300 border border-slate-800 font-mono text-[11px]" {...props}>
                             {children}
                           </code>
                         );
@@ -263,7 +263,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
                       );
                     },
                     blockquote: ({ node, ...props }) => (
-                      <blockquote className="border-l-2 border-emerald-500 pl-3 italic text-slate-400 my-2" {...props} />
+                      <blockquote className="border-l-2 border-gold-500 pl-3 italic text-slate-400 my-2" {...props} />
                     ),
                     ul: ({ node, ...props }) => (
                       <ul className="list-disc list-inside space-y-1 my-1 text-slate-300" {...props} />

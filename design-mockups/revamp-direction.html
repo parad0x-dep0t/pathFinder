@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pathfinder — Revamp Direction (Amber)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { mono: ['JetBrains Mono','monospace'], sans: ['Inter','sans-serif'] },
+      colors: {
+        ink: '#0a0b10', panel: '#121420', panel2: '#0e0f18', line: '#262a38',
+        gold: { 300:'#e8c877', 400:'#d4a94e', 500:'#b4893a' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { background: #0a0b10; }
+  /* softer, muted progress ring */
+  .ring-prog { background: conic-gradient(#d4a94e 0 61%, #262a38 61% 100%); }
+  /* very faint scanline, low contrast */
+  .scanline { background-image: linear-gradient(transparent 50%, rgba(212,169,78,.012) 50%); background-size: 100% 5px; }
+</style>
+</head>
+<body class="font-sans text-slate-300 scanline">
+
+<!-- ===== Top command bar ===== -->
+<div class="h-12 border-b border-line bg-panel2/90 backdrop-blur flex items-center gap-3 px-4 text-xs font-mono sticky top-0 z-30">
+  <div class="flex items-center gap-2">
+    <div class="w-6 h-6 rounded-lg bg-slate-900 border border-gold-500/50 grid place-items-center text-gold-300">◎</div>
+    <span class="font-bold tracking-wide text-slate-200">PATHFINDER</span>
+    <span class="px-1.5 py-0.5 rounded bg-gold-500/10 text-gold-300 border border-gold-500/30 text-[10px]">CTF MODE</span>
+  </div>
+  <button class="ml-2 flex-1 max-w-md flex items-center gap-2 h-7 px-3 rounded-lg bg-slate-950/70 border border-line text-slate-500 hover:border-slate-600">
+    <span>⌕</span><span>Jump to box, port, playbook…</span><span class="ml-auto px-1.5 rounded bg-slate-900 border border-line text-[10px]">⌘K</span>
+  </button>
+  <div class="ml-auto flex items-center gap-2">
+    <button class="flex items-center gap-1.5 h-7 px-3 rounded-lg bg-gold-500/12 border border-gold-500/40 text-gold-300 font-bold">
+      <span>🎓</span> Learn mode: ON
+    </button>
+    <button class="flex items-center gap-1.5 h-7 px-3 rounded-lg bg-slate-900 border border-line text-slate-400 hover:text-slate-200">👁 Censor</button>
+  </div>
+</div>
+
+<div class="flex min-h-[calc(100vh-3rem)]">
+
+  <!-- ===== Slim icon rail ===== -->
+  <nav class="w-16 border-r border-line bg-panel2/50 flex flex-col items-center py-4 gap-1 text-[10px] font-mono text-slate-500">
+    <div class="flex flex-col items-center gap-1 w-full py-2 text-gold-300 bg-gold-500/8 border-l-2 border-gold-400"><span class="text-base">▦</span>Board</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">⚡</span>Services</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">▤</span>Plays</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">◆</span>Method</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">🔑</span>Creds</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">💎</span>Loot</div>
+    <div class="flex flex-col items-center gap-1 w-full py-2 hover:text-slate-300"><span class="text-base">✎</span>Notes</div>
+    <div class="mt-auto flex flex-col items-center gap-1 w-full py-2 hover:text-rose-400/80"><span class="text-base">⟲</span>Reset</div>
+  </nav>
+
+  <main class="flex-1 min-w-0">
+
+    <!-- ===== CTF HUD strip ===== -->
+    <div class="border-b border-line bg-panel/60 px-5 py-3 flex items-center gap-5 flex-wrap font-mono">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 border border-line grid place-items-center text-gold-300">▣</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-200">Authority</span>
+            <span class="text-xs text-gold-300/90">10.10.11.222</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] bg-rose-500/10 text-rose-300/90 border border-rose-500/25">HARD</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-900 text-slate-400 border border-line">HTB · Windows</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-0.5">authority.htb — Active Directory</div>
+        </div>
+      </div>
+
+      <!-- Live timer -->
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-line">
+        <span class="text-slate-500 text-[11px]">⏱ ENGAGEMENT</span>
+        <span class="text-gold-300 font-bold text-sm tabular-nums">01:24:07</span>
+        <button class="ml-1 w-6 h-6 grid place-items-center rounded-lg bg-slate-900 border border-line text-slate-300">❚❚</button>
+      </div>
+
+      <!-- Flags -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/8 border border-emerald-600/30">
+          <span class="text-emerald-400/80">🚩</span>
+          <span class="text-[11px] text-emerald-300/90 font-bold">USER</span>
+          <span class="text-[11px] text-emerald-400/80">✓ captured</span>
+        </div>
+        <button class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-dashed border-line text-slate-400 hover:border-gold-500/50 hover:text-gold-300">
+          <span>🏴</span><span class="text-[11px] font-bold">ROOT</span><span class="text-[11px]">+ capture</span>
+        </button>
+      </div>
+
+      <!-- Progress ring -->
+      <div class="ml-auto flex items-center gap-3">
+        <div class="relative w-11 h-11 rounded-full ring-prog grid place-items-center">
+          <div class="w-8 h-8 rounded-full bg-panel grid place-items-center text-[11px] font-bold text-gold-300">61%</div>
+        </div>
+        <div class="text-[11px] text-slate-500 leading-tight">24/39 steps<br/>5 phases</div>
+      </div>
+    </div>
+
+    <!-- ===== Dashboard body ===== -->
+    <div class="p-5 space-y-5 max-w-6xl">
+
+      <!-- Recommended next step hero (soft amber tint, no bright gradient) -->
+      <div class="rounded-2xl border border-gold-500/25 bg-gold-500/[0.04] p-5">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 border border-gold-500/30 grid place-items-center text-gold-300 text-lg">➤</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/10 text-rose-300/90 border border-rose-500/25">CRITICAL</span>
+              <span class="text-[11px] font-mono text-slate-500">recommended next step</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Kerberoasting — extract service-account TGS hashes</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono">You hold valid creds and port 88 is open. Request SPN tickets and crack offline for lateral movement.</p>
+            <div class="mt-3 flex items-center gap-2 font-mono text-xs">
+              <code class="px-3 py-2 rounded-lg bg-slate-950/80 border border-line text-gold-300/90 flex-1 truncate">impacket-GetUserSPNs authority.htb/svc_user:••••••• -request</code>
+              <button class="px-3 py-2 rounded-lg bg-gold-400 text-slate-950 font-bold">Copy</button>
+              <button class="px-3 py-2 rounded-lg bg-slate-900 border border-gold-500/40 text-gold-300 font-bold">Open →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- services -->
+        <div class="lg:col-span-2 rounded-2xl border border-line bg-panel p-4">
+          <div class="flex items-center justify-between mb-3 font-mono">
+            <span class="text-xs font-bold text-slate-300">◉ OPEN SERVICES</span>
+            <span class="text-[11px] text-slate-500">7 active · tap to open playbook</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-xs">
+            <div class="px-3 py-2.5 rounded-lg bg-gold-500/8 border border-gold-500/25 text-gold-300/90 flex items-center justify-between"><span>53 DNS</span><span class="text-gold-400/70">●</span></div>
+            <div class="px-3 py-2.5 rounded-lg bg-gold-500/8 border border-gold-500/25 text-gold-300/90 flex items-center justify-between"><span>80 HTTP</span><span class="text-gold-400/70">●</span></div>
+            <div class="px-3 py-2.5 rounded-lg bg-gold-500/8 border border-gold-500/25 text-gold-300/90 flex items-center justify-between"><span>88 Kerberos</span><span class="text-amber-500/70">◐</span></div>
+            <div class="px-3 py-2.5 rounded-lg bg-slate-900 border border-line text-slate-300 flex items-center justify-between"><span>135 RPC</span><span class="text-slate-600">○</span></div>
+            <div class="px-3 py-2.5 rounded-lg bg-gold-500/8 border border-gold-500/25 text-gold-300/90 flex items-center justify-between"><span>389 LDAP</span><span class="text-gold-400/70">●</span></div>
+            <div class="px-3 py-2.5 rounded-lg bg-slate-900 border border-line text-slate-300 flex items-center justify-between"><span>445 SMB</span><span class="text-slate-600">○</span></div>
+          </div>
+
+          <!-- Learn-mode step card preview -->
+          <div class="mt-4 rounded-xl border border-line bg-slate-950/50 p-4 font-mono">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-line">RECON</span>
+              <span class="text-sm font-bold text-slate-200">SMB Null Session &amp; Share Discovery</span>
+            </div>
+            <code class="block px-3 py-2 rounded-lg bg-slate-950 border border-line text-gold-300/90 text-xs mb-3">netexec smb 10.10.11.222 -u '' -p '' --shares</code>
+
+            <!-- Learn layers, muted -->
+            <div class="space-y-2 text-xs">
+              <div class="rounded-lg border-l-2 border-gold-500/50 bg-gold-500/[0.05] pl-3 py-2">
+                <div class="text-gold-300/90 font-bold mb-0.5">🎓 Why it works</div>
+                <div class="text-slate-400">Anonymous (null) binds are allowed by default on many Windows hosts, letting you enumerate shares and users before authenticating.</div>
+              </div>
+              <div class="rounded-lg border-l-2 border-slate-600 bg-slate-800/30 pl-3 py-2">
+                <div class="text-slate-300 font-bold mb-0.5">🛡 What the defender sees</div>
+                <div class="text-slate-400">Event ID 5140/5145 (share access) from an anonymous logon. Noisy — monitored in mature SOCs.</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-line text-slate-400 text-[10px]">#smb</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-line text-slate-400 text-[10px]">#enumeration</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-line text-slate-400 text-[10px]">#pre-auth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- activity / loot -->
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-line bg-panel p-4 font-mono">
+            <div class="text-xs font-bold text-slate-300 mb-3">💎 LOOT LOCKER</div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-line">
+                <span class="text-slate-300">svc_user : NTLM</span><span class="text-gold-300/80">••••••</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/80 border border-line">
+                <span class="text-slate-300">user.txt flag</span><span class="text-emerald-400/80">✓</span>
+              </div>
+              <button class="w-full py-2 rounded-lg bg-slate-900 border border-dashed border-line text-slate-500 hover:text-gold-300">+ stash hash / flag / token</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-panel p-4 font-mono">
+            <div class="text-xs font-bold text-slate-300 mb-3">◷ RECENT ACTIVITY</div>
+            <ul class="space-y-2 text-[11px] text-slate-400">
+              <li><span class="text-emerald-400/80">✓</span> Completed <span class="text-slate-300">LDAP anonymous bind</span> · 3m ago</li>
+              <li><span class="text-amber-500/80">◐</span> Added credential <span class="text-slate-300">svc_user</span> · 12m ago</li>
+              <li><span class="text-gold-300/80">🚩</span> Captured <span class="text-slate-300">user flag</span> · 20m ago</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -473,7 +473,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                   }}
                   className={`px-2 py-0.5 rounded-lg transition-all text-[10px] flex items-center gap-1 ${
                     isSelected
-                      ? 'bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold'
+                      ? 'bg-gold-950 text-gold-300 border border-gold-700 font-bold'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                   }`}
                 >
@@ -625,8 +625,8 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                       onClick={() => handleToggleStepStatus(selectedNode.data.stepId)}
                       className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all ${
                         activeTarget?.completedSteps?.[selectedNode.data.stepId] === 'completed'
-                          ? 'bg-emerald-950 text-emerald-300 border-emerald-600 shadow-cyber-sm'
-                          : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-emerald-600 hover:text-emerald-300'
+                          ? 'bg-gold-950 text-gold-300 border-gold-600 shadow-cyber-sm'
+                          : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-gold-600 hover:text-gold-300'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -651,18 +651,18 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                   {/* Resolved Terminal Command */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] text-slate-400">
-                      <span className="flex items-center gap-1 font-semibold text-emerald-400">
+                      <span className="flex items-center gap-1 font-semibold text-gold-400">
                         <Terminal className="w-3.5 h-3.5" />
                         <span>Ready-to-Execute Terminal Command:</span>
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopyCommand(inspectedResolvedCommand)}
-                        className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-bold transition-colors"
+                        className="text-gold-400 hover:text-gold-300 flex items-center gap-1 font-bold transition-colors"
                       >
                         {copiedCmd ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3 h-3 text-gold-400" />
                             <span>Copied!</span>
                           </>
                         ) : (
@@ -674,7 +674,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-300 font-mono text-xs break-all select-all shadow-inner leading-relaxed">
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-gold-300 font-mono text-xs break-all select-all shadow-inner leading-relaxed">
                       {inspectedResolvedCommand}
                     </div>
                   </div>
@@ -689,7 +689,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                         {selectedNode.data.rawStep.expected_output.map((out: string, idx: number) => (
                           <div
                             key={idx}
-                            className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-[11px] text-emerald-400/90 font-mono"
+                            className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-[11px] text-gold-400/90 font-mono"
                           >
                             ✓ {out}
                           </div>
@@ -726,7 +726,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                     }}
                     className="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 flex items-center justify-center gap-2 font-bold transition-colors"
                   >
-                    <Compass className="w-4 h-4 text-emerald-400" />
+                    <Compass className="w-4 h-4 text-gold-400" />
                     <span>View in Full 5-Phase Roadmap</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                   </button>
@@ -782,7 +782,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                       className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold transition-colors"
                       title="Open in Roadmap"
                     >
-                      <Compass className="w-4 h-4 text-emerald-400" />
+                      <Compass className="w-4 h-4 text-gold-400" />
                     </button>
                   </div>
                 </div>
@@ -851,13 +851,13 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
               {/* 5. SESSION / SHELL NODE INSPECTOR */}
               {selectedNode.type === 'session' && (
                 <div className="space-y-4">
-                  <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-700/60 space-y-2">
-                    <span className="text-emerald-300 font-bold text-sm block">
+                  <div className="p-3 rounded-xl bg-gold-950/30 border border-gold-700/60 space-y-2">
+                    <span className="text-gold-300 font-bold text-sm block">
                       Active Shell Session
                     </span>
                     <div className="text-slate-300 text-xs space-y-1">
-                      <div>User: <strong className="text-emerald-400">{selectedNode.data.user}</strong></div>
-                      <div>Privilege Level: <strong className="uppercase text-emerald-400">{selectedNode.data.privilegeLevel}</strong></div>
+                      <div>User: <strong className="text-gold-400">{selectedNode.data.user}</strong></div>
+                      <div>Privilege Level: <strong className="uppercase text-gold-400">{selectedNode.data.privilegeLevel}</strong></div>
                       <div>Shell Environment: <strong>{selectedNode.data.shellType}</strong></div>
                     </div>
                   </div>
@@ -865,7 +865,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveView('shell')}
-                    className="w-full py-2.5 px-3 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-600 hover:bg-emerald-900 flex items-center justify-center gap-2 font-bold transition-colors shadow-cyber-sm"
+                    className="w-full py-2.5 px-3 rounded-xl bg-gold-950 text-gold-300 border border-gold-600 hover:bg-gold-900 flex items-center justify-center gap-2 font-bold transition-colors shadow-cyber-sm"
                   >
                     <span>Open Shell State Manager</span>
                     <ArrowRight className="w-3.5 h-3.5" />

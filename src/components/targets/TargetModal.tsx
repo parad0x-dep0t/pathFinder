@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Target, TargetOS } from '@/types';
+import { Target, TargetOS, Difficulty, CtfPlatform } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
 import { parseNmapOutput } from '@/lib/nmapParser';
 import { Crosshair, Server, Globe, Network, Upload, Sparkles, ClipboardPaste } from 'lucide-react';
@@ -56,6 +56,12 @@ export const TargetModal: React.FC<TargetModalProps> = ({
   const [domain, setDomain] = useState(targetToEdit ? targetToEdit.domain : '');
   const [os, setOs] = useState<TargetOS>(
     targetToEdit ? targetToEdit.os : 'linux'
+  );
+  const [difficulty, setDifficulty] = useState<Difficulty>(
+    targetToEdit?.ctf?.difficulty ?? ''
+  );
+  const [platform, setPlatform] = useState<CtfPlatform>(
+    targetToEdit?.ctf?.platform ?? ''
   );
   const [selectedPorts, setSelectedPorts] = useState<number[]>(
     targetToEdit ? targetToEdit.openPorts : [80, 445]
@@ -138,15 +144,25 @@ export const TargetModal: React.FC<TargetModalProps> = ({
         os,
         openPorts: selectedPorts,
         portServices,
+        ctf: { ...(targetToEdit.ctf || {}), difficulty, platform },
       });
     } else {
-      createTarget({
+      const newId = createTarget({
         name: name.trim(),
         ipOrHostname: ipOrHostname.trim(),
         domain: domain.trim(),
         os,
         openPorts: selectedPorts,
         portServices,
+      });
+      updateTarget(newId, {
+        ctf: {
+          platform,
+          difficulty,
+          userFlag: { captured: false },
+          rootFlag: { captured: false },
+          timer: { running: false, startedAt: null, accumulatedMs: 0 },
+        },
       });
     }
 
@@ -158,7 +174,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
       <div className="bg-[#0b1120] border border-slate-800 rounded-xl max-w-lg w-full p-5 shadow-cyber-md space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Crosshair className="w-5 h-5 text-emerald-400" />
+            <Crosshair className="w-5 h-5 text-gold-400" />
             <h3 className="text-base font-bold text-slate-100">
               {targetToEdit ? 'Edit Target Machine' : 'Create New Target Machine'}
             </h3>
@@ -232,7 +248,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
               placeholder="e.g. HTB: Authority or DC01"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
             />
           </div>
 
@@ -248,7 +264,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
                 placeholder="e.g. 10.10.11.45"
                 value={ipOrHostname}
                 onChange={(e) => setIpOrHostname(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
               />
             </div>
 
@@ -262,7 +278,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
                 placeholder="e.g. corp.local"
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
               />
             </div>
           </div>
@@ -280,13 +296,55 @@ export const TargetModal: React.FC<TargetModalProps> = ({
                   onClick={() => setOs(osType)}
                   className={`py-2 rounded-lg border capitalize transition-colors ${
                     os === osType
-                      ? 'bg-emerald-950 text-emerald-300 border-emerald-700 font-bold'
+                      ? 'bg-gold-950 text-gold-300 border-gold-700 font-bold'
                       : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
                   }`}
                 >
                   {osType}
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* CTF box meta: difficulty + platform */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-slate-300 font-semibold mb-1">
+                Difficulty
+              </label>
+              <div className="grid grid-cols-4 gap-1">
+                {(['easy', 'medium', 'hard', 'insane'] as Difficulty[]).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setDifficulty(difficulty === d ? '' : d)}
+                    className={`py-1.5 rounded-md border text-[10px] uppercase transition-colors ${
+                      difficulty === d
+                        ? 'bg-gold-950 text-gold-300 border-gold-700 font-bold'
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
+                    }`}
+                  >
+                    {d.slice(0, 4)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="block text-slate-300 font-semibold mb-1">
+                Platform
+              </label>
+              <select
+                value={platform}
+                onChange={(e) => setPlatform(e.target.value as CtfPlatform)}
+                className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-gold-500"
+              >
+                <option value="">— none —</option>
+                <option value="HTB">HackTheBox</option>
+                <option value="THM">TryHackMe</option>
+                <option value="PG">Proving Grounds</option>
+                <option value="Vulnhub">Vulnhub</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
           </div>
 
@@ -305,7 +363,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
                     onClick={() => togglePort(item.port)}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-mono border transition-colors ${
                       isSelected
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-700 font-bold'
+                        ? 'bg-gold-950 text-gold-300 border-gold-700 font-bold'
                         : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -328,7 +386,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
                     handleAddCustomPort();
                   }
                 }}
-                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-gold-500"
               />
               <button
                 type="button"
@@ -394,7 +452,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg text-slate-950 font-bold bg-emerald-400 hover:bg-emerald-300 shadow-cyber-sm"
+              className="px-4 py-2 rounded-lg text-slate-950 font-bold bg-gold-400 hover:bg-gold-300 shadow-cyber-sm"
             >
               {targetToEdit ? 'Update Target' : 'Create Target'}
             </button>

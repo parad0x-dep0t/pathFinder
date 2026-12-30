@@ -55,10 +55,10 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
         };
       default:
         return {
-          badge: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-          border: 'border-emerald-900/60 bg-gradient-to-r from-emerald-950/20 via-slate-900/80 to-slate-900/80',
+          badge: 'bg-gold-950 text-gold-300 border-gold-800',
+          border: 'border-gold-900/60 bg-gradient-to-r from-gold-950/20 via-slate-900/80 to-slate-900/80',
           icon: Compass,
-          iconColor: 'text-emerald-400',
+          iconColor: 'text-gold-400',
         };
     }
   };
@@ -67,7 +67,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
     return (
       <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-center justify-between gap-3 text-xs text-slate-400 font-mono">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 text-gold-400" />
           <span>No matching methodology rule found. Record additional ports, credentials, or findings to evaluate next steps.</span>
         </div>
       </div>
@@ -89,8 +89,8 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 flex-1 font-mono">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                <Sparkles className="w-3.5 h-3.5 animate-spin text-emerald-400" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-400">
+                <Sparkles className="w-3.5 h-3.5 animate-spin text-gold-400" />
                 <span>Deterministic Next Action</span>
               </div>
               <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
@@ -114,10 +114,10 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
               {/* Conditions Satisfied Breakdown */}
               {primaryMethodologyAction.satisfiedConditions.length > 0 && (
                 <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px]">
-                  <span className="text-emerald-400 font-semibold">Conditions Satisfied:</span>
+                  <span className="text-gold-400 font-semibold">Conditions Satisfied:</span>
                   {primaryMethodologyAction.satisfiedConditions.map((cond, idx) => (
                     <span key={idx} className="bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded border border-slate-700/80 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-emerald-400" />
+                      <Check className="w-3 h-3 text-gold-400" />
                       <span>{cond}</span>
                     </span>
                   ))}
@@ -130,7 +130,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
             <button
               type="button"
               onClick={() => setMethodologyStatus(item.id, 'completed')}
-              className="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 border border-slate-700 transition-colors"
+              className="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-gold-300 border border-slate-700 transition-colors"
               title="Mark this methodology action as completed"
             >
               Mark Done
@@ -138,7 +138,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
             <button
               type="button"
               onClick={() => setActiveView('methodology')}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-cyber-sm transition-transform hover:scale-105"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Open in Methodology</span>
@@ -159,8 +159,8 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
         {/* Left info */}
         <div className="space-y-1.5 flex-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">
-              <Sparkles className="w-3.5 h-3.5 animate-spin text-emerald-400" />
+            <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-gold-400">
+              <Sparkles className="w-3.5 h-3.5 animate-spin text-gold-400" />
               <span>Recommended Next Tactical Action</span>
             </div>
             <span
@@ -194,7 +194,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
           <button
             type="button"
             onClick={() => setStepStatus(primaryRec.stepId, 'completed')}
-            className="px-3 py-2 rounded-lg text-xs font-mono font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 border border-slate-700 transition-colors"
+            className="px-3 py-2 rounded-lg text-xs font-mono font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-gold-300 border border-slate-700 transition-colors"
             title="Mark this recommended step as completed"
           >
             Mark Done
@@ -202,7 +202,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
           <button
             type="button"
             onClick={handleJumpToStep}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-cyber-sm transition-transform hover:scale-105"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105"
           >
             <span>Jump to Step</span>
             <ArrowRight className="w-3.5 h-3.5" />

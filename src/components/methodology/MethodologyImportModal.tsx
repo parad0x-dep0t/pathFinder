@@ -59,7 +59,7 @@ export const MethodologyImportModal: React.FC<MethodologyImportModalProps> = ({
         {/* Header */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-950/80 border border-emerald-700/80 text-emerald-400">
+            <div className="p-2 rounded-xl bg-gold-950/80 border border-gold-700/80 text-gold-400">
               <Upload className="w-5 h-5" />
             </div>
             <div>
@@ -98,7 +98,7 @@ export const MethodologyImportModal: React.FC<MethodologyImportModalProps> = ({
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder={`# 00 Preparation\n## Scope\n- [ ] Verify Scope Boundaries\n\n# 01 Host Discovery\n## TCP Scanning\n- [ ] Top 1000 Ports Sweep\n\n# 08 Windows PrivEsc\n## Token Privileges\n- [ ] SeImpersonatePrivilege`}
-              className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 text-xs font-mono text-slate-200 focus:outline-none leading-relaxed"
+              className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-gold-500 text-xs font-mono text-slate-200 focus:outline-none leading-relaxed"
             />
           </div>
 
@@ -106,7 +106,7 @@ export const MethodologyImportModal: React.FC<MethodologyImportModalProps> = ({
           {inputText.trim() && (
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-slate-200">
-                <span className="flex items-center gap-1.5 text-emerald-400">
+                <span className="flex items-center gap-1.5 text-gold-400">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Parsed Preview:</span>
                 </span>
@@ -175,9 +175,9 @@ export const MethodologyImportModal: React.FC<MethodologyImportModalProps> = ({
               onClick={handleApply}
               className={`px-5 py-2 rounded-xl font-bold transition-all flex items-center gap-2 ${
                 applySuccess
-                  ? 'bg-emerald-500 text-slate-950'
+                  ? 'bg-gold-500 text-slate-950'
                   : parseResult.phases.length > 0
-                  ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-cyber-sm'
+                  ? 'bg-gold-400 hover:bg-gold-300 text-slate-950 shadow-cyber-sm'
                   : 'bg-slate-800 text-slate-600 cursor-not-allowed'
               }`}
             >
