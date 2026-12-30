@@ -5,6 +5,7 @@ import {
   Compass,
   Crosshair,
   Key,
+  Gem,
   Terminal,
   Package,
   FileText,
@@ -490,6 +491,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-900 text-slate-400 border border-slate-800">
                 {target?.credentials?.length || 0}
+              </span>
+            </button>
+
+            {/* Loot Locker */}
+            <button
+              type="button"
+              onClick={() => setActiveView('loot')}
+              className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
+                activeView === 'loot'
+                  ? 'bg-slate-800 text-gold-300 border-gold-500 shadow-sm font-semibold'
+                  : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800/60'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Gem className="w-4 h-4 text-gold-400" />
+                <span>Loot Locker</span>
+              </div>
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-900 text-slate-400 border border-slate-800">
+                {(target?.credentials?.length || 0) +
+                  (target?.ctf?.userFlag?.captured ? 1 : 0) +
+                  (target?.ctf?.rootFlag?.captured ? 1 : 0)}
               </span>
             </button>
 

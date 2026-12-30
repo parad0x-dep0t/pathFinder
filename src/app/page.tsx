@@ -17,6 +17,7 @@ import { TargetRoadmapView } from '@/components/roadmap/TargetRoadmapView';
 import { KnowledgeBaseHub } from '@/components/knowledge/KnowledgeBaseHub';
 import { MethodologyView } from '@/components/methodology/MethodologyView';
 import { CtfHud } from '@/components/ctf/CtfHud';
+import { LootLocker } from '@/components/loot/LootLocker';
 import { ResetConfirmModal } from '@/components/common/ResetConfirmModal';
 // import { WelcomeModeModal } from '@/components/layout/WelcomeModeModal';
 import { Crosshair, ShieldCheck, Terminal, Compass, Network, Sparkles, BookOpen, FileSpreadsheet } from 'lucide-react';
@@ -163,6 +164,8 @@ export default function Home() {
               {activeView === 'credentials' && (
                 <CredentialsVault target={activeTarget} />
               )}
+
+              {activeView === 'loot' && <LootLocker target={activeTarget} />}
 
               {activeView === 'shell' && (
                 <ShellStateView target={activeTarget} />
