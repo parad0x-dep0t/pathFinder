@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useTargetStore } from '@/store/useTargetStore';
 import { getPlaybookById } from '@/lib/playbooks';
 import { Target } from '@/types';
-import { Sidebar } from '@/components/layout/Sidebar';
+import { IconRail } from '@/components/layout/IconRail';
 import { Header } from '@/components/layout/Header';
 import { RecommendationBanner } from '@/components/recommendations/RecommendationBanner';
 import { PlaybookView } from '@/components/playbooks/PlaybookView';
@@ -38,8 +38,6 @@ export default function Home() {
     setActivePlaybookId,
     setActiveView,
     resetAllData,
-    isSidebarOpen,
-    toggleSidebar,
   } = useTargetStore();
 
   useEffect(() => {
@@ -69,20 +67,15 @@ export default function Home() {
     setIsTargetModalOpen(true);
   };
 
-  // Hide the global full sidebar when user collapses it OR when viewing Methodology Cheatsheet
-  const shouldShowSidebar = isSidebarOpen && activeView !== 'methodology';
-
   return (
     <div className="flex flex-col lg:flex-row min-h-screen bg-[#050811] text-slate-200">
-      {/* Sidebar - Disappearable and hidden in Methodology Cheatsheet */}
-      {shouldShowSidebar && (
-        <Sidebar
-          target={activeTarget}
-          onOpenTargetModal={handleOpenTargetModal}
-          onOpenNmapModal={() => setIsNmapModalOpen(true)}
-          onOpenResetModal={() => setIsResetModalOpen(true)}
-        />
-      )}
+      {/* Slim icon rail nav (with contextual Services / Playbooks drawer) */}
+      <IconRail
+        target={activeTarget}
+        onOpenTargetModal={handleOpenTargetModal}
+        onOpenNmapModal={() => setIsNmapModalOpen(true)}
+        onOpenResetModal={() => setIsResetModalOpen(true)}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
