@@ -42,21 +42,21 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
       case 'critical':
         return {
           badge: 'bg-[#f85149]/10 text-[#f85149] border-[#f85149]/30',
-          border: 'border-[#242a33] border-l-2 border-l-[#f85149] bg-[#14171d]',
+          border: '[#242a33] bg-[#14171d]',
           icon: ShieldAlert,
           iconColor: 'text-[#f85149]',
         };
       case 'high':
         return {
           badge: 'bg-[#d29922]/10 text-[#d29922] border-[#d29922]/30',
-          border: 'border-[#242a33] border-l-2 border-l-[#d29922] bg-[#14171d]',
+          border: '[#242a33] bg-[#14171d]',
           icon: Zap,
           iconColor: 'text-[#d29922]',
         };
       default:
         return {
           badge: 'bg-[#d4a94e]/10 text-[#e0c67e] border-[#d4a94e]/30',
-          border: 'border-[#242a33] border-l-2 border-l-[#d4a94e] bg-[#14171d]',
+          border: '[#242a33] bg-[#14171d]',
           icon: Compass,
           iconColor: 'text-[#d4a94e]',
         };
@@ -81,9 +81,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
     const isImmediate = primaryMethodologyAction.tier === 'immediate';
 
     return (
-      <div className={`rounded-xl border border-[#242a33] border-l-2 bg-[#14171d] p-4 ${
-        isImmediate ? 'border-l-[#f85149]' : 'border-l-[#d4a94e]'
-      }`}>
+      <div className="rounded-xl border border-[#242a33] bg-[#14171d] p-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 flex-1">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -140,7 +138,6 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Open in Methodology</span>
-              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -200,7 +197,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
           <button
             type="button"
             onClick={handleJumpToStep}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs  font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-colors"
           >
             <span>Jump to Step</span>
             <ArrowRight className="w-3.5 h-3.5" />

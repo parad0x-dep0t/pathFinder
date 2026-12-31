@@ -289,7 +289,7 @@ export const TargetRoadmapView: React.FC<TargetRoadmapViewProps> = ({
 
       {/* Immediate Focus Recommendation Box (Highlights the Next Single Action) */}
       {currentFocusItem && (
-        <div className="rounded-xl border border-[#242a33] border-l-2 border-l-[#d4a94e] bg-[#14171d] p-4 space-y-3">
+        <div className="rounded-xl border border-[#242a33] bg-[#14171d] p-4 space-y-3">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2">
               <span className="inline-flex rounded-full h-2 w-2 bg-[#d4a94e]" />

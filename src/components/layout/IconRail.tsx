@@ -126,7 +126,7 @@ export const IconRail: React.FC<IconRailProps> = ({
   return (
     <div className="flex shrink-0 border-r border-[#242a33]">
       {/* Icon Rail */}
-      <nav className="w-16 bg-[#0c0f14] flex flex-col items-stretch py-2 h-auto lg:h-screen gap-0.5">
+      <nav className="w-16 bg-[#0c0f14] flex flex-col items-stretch py-2 h-auto lg:h-[100svh] gap-0.5">
         {/* Brand */}
         <button
           type="button"
@@ -160,7 +160,7 @@ export const IconRail: React.FC<IconRailProps> = ({
 
       {/* Contextual Drawer */}
       {drawer && (
-        <aside className="w-64 bg-[#101319] border-l border-slate-800 flex flex-col h-auto lg:h-screen">
+        <aside className="w-64 bg-[#101319] border-l border-slate-800 flex flex-col h-auto lg:h-[100svh]">
           {/* Drawer header + target selector */}
           <div className="p-3 border-b border-slate-800 space-y-2">
             <div className="flex items-center justify-between">

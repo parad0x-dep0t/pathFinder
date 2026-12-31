@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
       return {
         label: `${shell.privilegeLevel === 'root' ? 'ROOT' : 'SYSTEM'} ACCESS`,
         color: 'bg-gold-950 text-gold-300 border-gold-700 shadow-cyber-sm',
-        dot: 'bg-gold-400 animate-pulse',
+        dot: 'bg-gold-400',
         icon: ShieldCheck,
       };
     }
@@ -99,7 +99,8 @@ export const Header: React.FC<HeaderProps> = ({
     totalSteps > 0 ? Math.min(100, Math.round((completedStepsCount / totalSteps) * 100)) : 0;
 
   return (
-    <header className="border-b border-[#242a33] bg-[#0c0f14]/85 backdrop-blur sticky top-0 z-30 px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+    <header className="border-b border-[#242a33] bg-[#0c0f14]/85 backdrop-blur sticky top-0 z-30">
+      <div className="max-w-7xl w-full mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
       {/* Left Target Info & Sidebar Toggle */}
       <div className="flex items-center gap-3">
         {!isSidebarOpen && activeView !== 'methodology' && (
@@ -283,6 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
         </div>
+      </div>
       </div>
     </header>
   );

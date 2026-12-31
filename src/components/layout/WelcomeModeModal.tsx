@@ -117,7 +117,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
 
             <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-gold-400 group-hover:text-gold-300">
               <span>Launch Roadmap Mode</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" />
             </div>
           </div>
 
@@ -167,7 +167,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
 
             <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
               <span>Launch Attack Graph Mode</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </div>
