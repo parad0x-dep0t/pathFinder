@@ -134,25 +134,25 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
               <Network className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-100 font-mono">
+              <h3 className="text-base font-bold text-slate-100 ">
                 Import Nmap Scan Output
               </h3>
               <p className="text-xs text-slate-400">
-                Upload or paste <code className="text-gold-400 font-mono">nmap -sC -sV</code>, <code className="text-gold-400 font-mono">-oG</code>, or XML scan results.
+                Upload or paste <code className="text-gold-400 ">nmap -sC -sV</code>, <code className="text-gold-400 ">-oG</code>, or XML scan results.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-200 text-sm font-mono"
+            className="text-slate-400 hover:text-slate-200 text-sm "
           >
             ✕
           </button>
         </div>
 
         {/* Input Area (Upload or Paste) */}
-        <div className="space-y-3 font-mono text-xs">
+        <div className="space-y-3  text-xs">
           {/* Action header with Sample paste */}
           <div className="flex items-center justify-between">
             <label className="text-slate-300 font-semibold flex items-center gap-1.5">
@@ -187,7 +187,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
               placeholder="Paste nmap scan results here... (e.g. Nmap scan report for 10.10.11.45 ... 80/tcp open http ...)"
               value={rawContent}
               onChange={(e) => setRawContent(e.target.value)}
-              className="w-full bg-transparent p-3 text-xs font-mono text-slate-200 focus:outline-none placeholder:text-slate-600 resize-y selection:bg-gold-500/40"
+              className="w-full bg-transparent p-3 text-xs  text-slate-200 focus:outline-none placeholder:text-slate-600 resize-y selection:bg-gold-500/40"
             />
 
             {/* File upload trigger bar */}
@@ -217,7 +217,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
 
         {/* Live Parsed Preview */}
         {parsedResult && (
-          <div className="rounded-xl border border-gold-800/60 bg-gold-950/15 p-4 space-y-3 font-mono text-xs">
+          <div className="rounded-xl border border-gold-800/60 bg-gold-950/15 p-4 space-y-3  text-xs">
             <div className="flex items-center justify-between text-gold-300 font-semibold border-b border-gold-800/40 pb-2">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-gold-400" />
@@ -290,7 +290,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
 
         {/* Target Destination Switcher (If Active Target exists) */}
         {activeTarget && (
-          <div className="space-y-2 font-mono text-xs">
+          <div className="space-y-2  text-xs">
             <label className="text-slate-400 block">Import Action</label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -327,7 +327,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
         )}
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800 font-mono text-xs">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800  text-xs">
           <button
             type="button"
             onClick={onClose}

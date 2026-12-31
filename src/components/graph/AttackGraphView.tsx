@@ -420,9 +420,9 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
   }, [selectedNode, activeTarget, isStreamerMode]);
 
   return (
-    <div className="flex flex-col h-full bg-[#0a0c10] text-slate-200 relative overflow-hidden font-mono">
+    <div className="flex flex-col h-full bg-[#0a0c10] text-slate-200 relative overflow-hidden ">
       {/* Top Toolbar */}
-      <div className="border-b border-slate-800/80 bg-[#080d1a]/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-10 shrink-0">
+      <div className="border-b border-slate-800/80 bg-[#0c0f14]/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-10 shrink-0">
         <div className="flex items-center gap-3">
           <div className="p-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
             <Network className="w-4 h-4" />
@@ -559,7 +559,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                 if (n.type === 'session') return '#22c55e';
                 return '#64748b';
               }}
-              className="!bg-[#080d1a] !border-slate-800 !rounded-xl !shadow-2xl"
+              className="!bg-[#0c0f14] !border-slate-800 !rounded-xl !shadow-2xl"
               maskColor="rgba(5, 8, 17, 0.7)"
             />
           </ReactFlow>
@@ -569,7 +569,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
         {/* BLOODHOUND-STYLE RIGHT-HAND INSPECTOR PANEL */}
         {/* ========================================== */}
         {isInspectorOpen && selectedNode && (
-          <aside className="w-full sm:w-96 lg:w-[440px] bg-[#080d1a] border-l border-slate-800 flex flex-col h-full z-20 shadow-2xl animate-in slide-in-from-right duration-200">
+          <aside className="w-full sm:w-96 lg:w-[440px] bg-[#0c0f14] border-l border-slate-800 flex flex-col h-full z-20 shadow-2xl animate-in slide-in-from-right duration-200">
             {/* Inspector Header */}
             <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-[#14171d]">
               <div className="flex items-center gap-2 overflow-hidden">
@@ -581,10 +581,10 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                   {selectedNode.type === 'session' && <ShieldCheck className="w-4 h-4" />}
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 block font-bold">
+                  <span className="text-[10px]  uppercase tracking-wider text-cyan-400 block font-bold">
                     Node Inspector • {selectedNode.type}
                   </span>
-                  <h3 className="text-xs font-bold text-slate-100 font-mono truncate">
+                  <h3 className="text-xs font-bold text-slate-100  truncate">
                     {selectedNode.data?.name ||
                       selectedNode.data?.serviceName ||
                       selectedNode.data?.title ||
@@ -605,7 +605,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
             </div>
 
             {/* Inspector Scrollable Body */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs font-mono">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs ">
               {/* 1. TECHNIQUE / ATTACK STEP INSPECTOR */}
               {selectedNode.type === 'technique' && (
                 <div className="space-y-4">
@@ -674,7 +674,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-gold-300 font-mono text-xs break-all select-all shadow-inner leading-relaxed">
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-gold-300  text-xs break-all select-all shadow-inner leading-relaxed">
                       {inspectedResolvedCommand}
                     </div>
                   </div>
@@ -689,7 +689,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
                         {selectedNode.data.rawStep.expected_output.map((out: string, idx: number) => (
                           <div
                             key={idx}
-                            className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-[11px] text-gold-400/90 font-mono"
+                            className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-[11px] text-gold-400/90 "
                           >
                             ✓ {out}
                           </div>

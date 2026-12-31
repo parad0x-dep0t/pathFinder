@@ -50,7 +50,7 @@ export default function Home() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#0a0c10] flex items-center justify-center text-slate-400 font-mono text-xs">
+      <div className="min-h-screen bg-[#0a0c10] flex items-center justify-center text-slate-400  text-xs">
         <div className="flex items-center gap-2">
           <Compass className="w-5 h-5 text-gold-400 animate-spin" />
           <span>Initializing Pathfinder Environment...</span>
@@ -142,7 +142,7 @@ export default function Home() {
                     activeCredential={activeCredential}
                   />
                 ) : (
-                  <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-3 font-mono">
+                  <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-3 ">
                     <BookOpen className="w-8 h-8 text-slate-500 mx-auto" />
                     <p className="text-sm text-slate-300 font-bold">No Playbook Selected</p>
                     <p className="text-xs text-slate-500">
@@ -201,7 +201,7 @@ export default function Home() {
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-xl font-bold text-slate-100 font-mono tracking-tight">
+                <h2 className="text-xl font-bold text-slate-100  tracking-tight">
                   Pathfinder Methodology Companion
                 </h2>
                 <p className="text-xs text-slate-400 leading-relaxed max-w-md mx-auto">
@@ -210,7 +210,7 @@ export default function Home() {
               </div>
 
               {/* 3-Step Guide */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left font-mono text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left  text-[11px]">
                 <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-1">
                   <span className="text-gold-400 font-bold block">01. Add Target</span>
                   <span className="text-slate-400 leading-relaxed block">
@@ -237,7 +237,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setActiveView('methodology')}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-gold-300 bg-slate-900 hover:bg-slate-800 border border-gold-800/80 hover:border-gold-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs  font-bold text-gold-300 bg-slate-900 hover:bg-slate-800 border border-gold-800/80 hover:border-gold-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-gold-400" />
                   <span>📋 Browse Methodology</span>
@@ -245,7 +245,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setIsNmapModalOpen(true)}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-cyan-800/80 hover:border-cyan-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs  font-bold text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-cyan-800/80 hover:border-cyan-500 shadow-cyber-sm transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
                   <Network className="w-4 h-4 text-cyan-400" />
                   <span>⚡ Import Nmap Output</span>
@@ -253,7 +253,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => handleOpenTargetModal()}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-md transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl text-xs  font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-md transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
                 >
                   <Crosshair className="w-4 h-4" />
                   <span>+ Create Target</span>

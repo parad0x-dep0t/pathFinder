@@ -152,7 +152,7 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
 
   if (!target) {
     return (
-      <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-2 font-mono">
+      <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-2 ">
         <FileText className="w-8 h-8 text-slate-500 mx-auto" />
         <p className="text-sm text-slate-300 font-bold">No active target</p>
         <p className="text-xs text-slate-500">Select or create a target to generate an engagement report.</p>
@@ -188,15 +188,15 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-100 font-mono">Engagement Report</h2>
-            <p className="text-xs text-slate-500 font-mono">Markdown writeup generated from this target&apos;s state</p>
+            <h2 className="text-lg font-bold text-slate-100 ">Engagement Report</h2>
+            <p className="text-xs text-slate-500 ">Markdown writeup generated from this target&apos;s state</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIncludeSecrets((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs  border transition-colors ${
               includeSecrets
                 ? 'text-rose-300 border-rose-800/70 bg-rose-950/30'
                 : 'text-slate-400 border-slate-800 bg-slate-900 hover:border-slate-600'
@@ -209,7 +209,7 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs  font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 transition-colors"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'Copied' : 'Copy Markdown'}
@@ -217,7 +217,7 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
           <button
             type="button"
             onClick={download}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-cyan-300 bg-slate-900 border border-cyan-800/70 hover:border-cyan-500 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs  font-bold text-cyan-300 bg-slate-900 border border-cyan-800/70 hover:border-cyan-500 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Download .md

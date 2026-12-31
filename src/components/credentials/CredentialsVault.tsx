@@ -80,19 +80,19 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
           <div className="flex items-center gap-2">
             <Key className="w-5 h-5 text-gold-400" />
             <h2 className="text-xl font-bold text-slate-100">Credentials Vault</h2>
-            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
+            <span className="px-2 py-0.5 rounded-full text-xs  bg-slate-800 text-slate-300 border border-slate-700">
               {target.credentials.length} stored
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Manage discovered target usernames, passwords, and hashes. Select an active credential to automatically resolve <code className="text-gold-400 font-mono">{"{{USERNAME}}"}</code> and <code className="text-gold-400 font-mono">{"{{PASSWORD}}"}</code> across all playbooks.
+            Manage discovered target usernames, passwords, and hashes. Select an active credential to automatically resolve <code className="text-gold-400 ">{"{{USERNAME}}"}</code> and <code className="text-gold-400 ">{"{{PASSWORD}}"}</code> across all playbooks.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105 shrink-0 self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs  font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105 shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Credential</span>
@@ -110,7 +110,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="mt-4 px-3.5 py-1.5 rounded-lg text-xs font-mono text-gold-300 bg-gold-950/60 border border-gold-800 hover:bg-gold-900/80 transition-colors"
+            className="mt-4 px-3.5 py-1.5 rounded-lg text-xs  text-gold-300 bg-gold-950/60 border border-gold-800 hover:bg-gold-900/80 transition-colors"
           >
             + Add First Credential
           </button>
@@ -119,7 +119,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
         <div className="rounded-xl border border-slate-800 bg-[#14171d] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+              <thead className="bg-slate-900/90 border-b border-slate-800 text-slate-400  uppercase text-[11px]">
                 <tr>
                   <th className="py-3 px-4 w-12 text-center">Active</th>
                   <th className="py-3 px-4">Username</th>
@@ -130,7 +130,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-slate-800/60 ">
                 {target.credentials.map((cred) => {
                   const isActive = activeCredentialId === cred.id;
                   return (
@@ -262,13 +262,13 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-200 text-sm font-mono"
+                className="text-slate-400 hover:text-slate-200 text-sm "
               >
                 ✕
               </button>
             </div>
 
-            <form onSubmit={handleAddSubmit} className="space-y-3 font-mono text-xs">
+            <form onSubmit={handleAddSubmit} className="space-y-3  text-xs">
               <div>
                 <label className="block text-slate-300 font-semibold mb-1">
                   Username <span className="text-rose-400">*</span>

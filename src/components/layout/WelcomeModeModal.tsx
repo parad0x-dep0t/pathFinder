@@ -37,7 +37,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="max-w-4xl w-full rounded-3xl border border-slate-800 bg-[#080d1a] p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden text-slate-200 font-mono">
+      <div className="max-w-4xl w-full rounded-3xl border border-slate-800 bg-[#0c0f14] p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden text-slate-200 ">
         {/* Ambient Glows */}
         <div className="absolute -top-24 -left-24 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -55,7 +55,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
         {/* Brand Header */}
         <div className="text-center space-y-2 mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-gold-400" />
             <span className="font-bold text-slate-300">PATHFINDER v2.0</span>
             <span>•</span>
             <span className="text-cyan-400">CTF & PENTEST METHODOLOGY</span>
@@ -77,7 +77,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               onSelectMode('roadmap');
               onClose();
             }}
-            className="group relative rounded-2xl border border-slate-800 hover:border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
+            className="group relative rounded-2xl border border-slate-800 hover:border-gold-500/80 bg-[#14171d] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -127,7 +127,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               onSelectMode('graph');
               onClose();
             }}
-            className="group relative rounded-2xl border border-slate-800 hover:border-cyan-500/80 bg-gradient-to-b from-[#14171d] to-cyan-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-cyan hover:-translate-y-1"
+            className="group relative rounded-2xl border border-slate-800 hover:border-cyan-500/80 bg-[#14171d] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-cyan hover:-translate-y-1"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">

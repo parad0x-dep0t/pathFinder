@@ -129,7 +129,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
       {/* Drawer Header */}
       <div className="p-4 border-b border-slate-800 bg-slate-900/60 flex items-start justify-between gap-3">
         <div className="space-y-1 flex-1">
-          <div className="flex items-center gap-2 flex-wrap text-xs font-mono">
+          <div className="flex items-center gap-2 flex-wrap text-xs ">
             <span className="px-2 py-0.5 rounded bg-gold-950/80 text-gold-400 border border-gold-800/80 font-bold">
               {phase.numberStr} {phase.shortTitle}
             </span>
@@ -147,7 +147,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
               {item.priority} priority
             </span>
           </div>
-          <h2 className="text-lg font-bold text-slate-100 font-mono tracking-tight">
+          <h2 className="text-lg font-bold text-slate-100  tracking-tight">
             {item.title}
           </h2>
         </div>
@@ -164,12 +164,12 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
 
       {/* Status Bar */}
       <div className="px-4 py-2.5 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
-        <span className="text-xs font-mono text-slate-400">Current Status:</span>
+        <span className="text-xs  text-slate-400">Current Status:</span>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => handleStatusChange('not-started')}
-            className={`px-2.5 py-1 rounded text-xs font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1 rounded text-xs  flex items-center gap-1.5 transition-all ${
               currentStatus === 'not-started'
                 ? 'bg-slate-800 text-slate-200 border border-slate-600 font-bold'
                 : 'text-slate-500 hover:text-slate-300'
@@ -182,7 +182,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
           <button
             type="button"
             onClick={() => handleStatusChange('in-progress')}
-            className={`px-2.5 py-1 rounded text-xs font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1 rounded text-xs  flex items-center gap-1.5 transition-all ${
               currentStatus === 'in-progress'
                 ? 'bg-amber-950/80 text-amber-300 border border-amber-700 font-bold'
                 : 'text-slate-500 hover:text-slate-300'
@@ -195,7 +195,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
           <button
             type="button"
             onClick={() => handleStatusChange('completed')}
-            className={`px-2.5 py-1 rounded text-xs font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1 rounded text-xs  flex items-center gap-1.5 transition-all ${
               currentStatus === 'completed'
                 ? 'bg-gold-950/80 text-gold-300 border border-gold-700 font-bold'
                 : 'text-slate-500 hover:text-slate-300'
@@ -208,7 +208,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
           <button
             type="button"
             onClick={() => handleStatusChange('not-applicable')}
-            className={`px-2.5 py-1 rounded text-xs font-mono flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1 rounded text-xs  flex items-center gap-1.5 transition-all ${
               currentStatus === 'not-applicable'
                 ? 'bg-rose-950/60 text-rose-300 border border-rose-800 font-bold'
                 : 'text-slate-500 hover:text-slate-300'
@@ -225,7 +225,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Linked Service Playbook (If applicable) */}
         {item.playbookId && (
           <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-800/80 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 font-mono text-xs">
+            <div className="flex items-center gap-2.5  text-xs">
               <Layers className="w-4 h-4 text-blue-400" />
               <div>
                 <span className="font-bold text-blue-300 block">Interactive Service Playbook Available</span>
@@ -239,7 +239,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
                 setActiveView('playbook');
                 onClose();
               }}
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-slate-950 font-bold font-mono text-xs transition-all flex items-center gap-1.5 shrink-0 shadow-cyber-sm hover:scale-105"
+              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-slate-950 font-bold  text-xs transition-all flex items-center gap-1.5 shrink-0 shadow-cyber-sm hover:scale-105"
             >
               <span>Open Playbook</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -249,11 +249,11 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
 
         {/* Purpose / Objective */}
         <section className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+          <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
             <HelpCircle className="w-4 h-4 text-gold-400" />
             <span>Purpose & Technique Overview</span>
           </div>
-          <p className="text-xs font-mono text-slate-300 leading-relaxed p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
+          <p className="text-xs  text-slate-300 leading-relaxed p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
             {item.purpose || 'Execute security check and analyze system response.'}
           </p>
         </section>
@@ -261,13 +261,13 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Deterministic Evaluation (Why is this relevant?) */}
         {evalResult && (
           <section className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center justify-between text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cyan-400" />
                 <span>Deterministic Rule Evaluation</span>
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                className={`px-2 py-0.5 rounded text-[10px]  font-bold ${
                   evalResult.tier === 'immediate'
                     ? 'bg-rose-950 text-rose-300 border border-rose-800'
                     : evalResult.tier === 'relevant'
@@ -281,7 +281,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#060a14] border border-slate-800 text-xs font-mono space-y-2">
+            <div className="p-3 rounded-xl bg-[#060a14] border border-slate-800 text-xs  space-y-2">
               {evalResult.satisfiedConditions.length > 0 && (
                 <div className="space-y-1">
                   <span className="text-[11px] text-gold-400 font-semibold block">
@@ -322,7 +322,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Tools Needed */}
         {item.tools.length > 0 && (
           <section className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <Wrench className="w-4 h-4 text-amber-400" />
               <span>Recommended Tools</span>
             </div>
@@ -330,7 +330,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
               {item.tools.map((tool, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300 font-semibold"
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs  text-cyan-300 font-semibold"
                 >
                   {tool}
                 </span>
@@ -342,7 +342,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Commands with Parameter Interpolation & 1-Click Copy */}
         {item.commands.length > 0 && (
           <section className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center justify-between text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <span className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-gold-400" />
                 <span>Commands & Syntax</span>
@@ -352,7 +352,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
               </span>
             </div>
 
-            <div className="space-y-2.5 font-mono">
+            <div className="space-y-2.5 ">
               {item.commands.map((cmdObj, idx) => {
                 const resolved = resolveCommand(cmdObj.command);
                 const isCopied = copiedIndex === idx;
@@ -374,7 +374,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
                     )}
 
                     <div className="flex items-start justify-between gap-2 pt-1">
-                      <code className="text-xs text-gold-300 break-all font-mono leading-relaxed select-all">
+                      <code className="text-xs text-gold-300 break-all  leading-relaxed select-all">
                         {resolved}
                       </code>
 
@@ -405,11 +405,11 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* What to Look For */}
         {item.whatToLookFor.length > 0 && (
           <section className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <CheckCircle2 className="w-4 h-4 text-cyan-400" />
               <span>What to Look For (Success Indicators)</span>
             </div>
-            <ul className="space-y-1 text-xs font-mono text-slate-300 bg-slate-900/40 p-3 rounded-xl border border-slate-800/80 list-disc list-inside">
+            <ul className="space-y-1 text-xs  text-slate-300 bg-slate-900/40 p-3 rounded-xl border border-slate-800/80 list-disc list-inside">
               {item.whatToLookFor.map((indicator, idx) => (
                 <li key={idx} className="leading-relaxed">
                   {indicator}
@@ -422,7 +422,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Possible Findings (1-Click Record into Target State) */}
         {item.possibleFindings && item.possibleFindings.length > 0 && (
           <section className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center justify-between text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <span className="flex items-center gap-2">
                 <Tag className="w-4 h-4 text-amber-400" />
                 <span>Discoveries & Findings (Trigger Next Rules)</span>
@@ -432,7 +432,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2  text-xs">
               {item.possibleFindings.map((finding) => {
                 const isFound = activeFindings.has(finding.type.toLowerCase());
                 return (
@@ -462,12 +462,12 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Technique Graph Relationships (Enables, Triggers, Leads To) */}
         {item.relationships && item.relationships.length > 0 && (
           <section className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <GitFork className="w-4 h-4 text-purple-400" />
               <span>Technique Graph Relationships</span>
             </div>
 
-            <div className="space-y-2 font-mono">
+            <div className="space-y-2 ">
               {item.relationships.map((rel, idx) => (
                 <div
                   key={idx}
@@ -491,7 +491,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
                       <button
                         type="button"
                         onClick={() => onNavigateToItem(rel.targetItemId!)}
-                        className="px-2.5 py-1 rounded-lg bg-purple-900/60 hover:bg-purple-800 text-purple-200 text-xs font-mono font-semibold transition-all border border-purple-700/60 flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-purple-900/60 hover:bg-purple-800 text-purple-200 text-xs  font-semibold transition-all border border-purple-700/60 flex items-center gap-1"
                       >
                         <span>View Item</span>
                         <ChevronRight className="w-3 h-3" />
@@ -505,7 +505,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
                           setActiveView('playbook');
                           onClose();
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-200 text-xs font-mono font-semibold transition-all border border-blue-700/60 flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-200 text-xs  font-semibold transition-all border border-blue-700/60 flex items-center gap-1"
                       >
                         <span>Playbook</span>
                         <ExternalLink className="w-3 h-3" />
@@ -521,11 +521,11 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* Re-Run Triggers (Why/When to re-run after completing) */}
         {(item.repeatable || (item.repeatTriggers && item.repeatTriggers.length > 0)) && (
           <section className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <RotateCcw className="w-4 h-4 text-cyan-400" />
               <span>Re-Run Triggers (Iterative Testing)</span>
             </div>
-            <div className="p-3 rounded-xl bg-cyan-950/20 border border-cyan-900/50 space-y-1.5 text-xs font-mono">
+            <div className="p-3 rounded-xl bg-cyan-950/20 border border-cyan-900/50 space-y-1.5 text-xs ">
               <span className="text-cyan-300 font-bold block">
                 This technique is repeatable and should be re-executed when:
               </span>
@@ -555,12 +555,12 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
         {/* What Next? Relationships & Next Steps */}
         {item.nextSteps.length > 0 && (
           <section className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+            <div className="flex items-center gap-2 text-xs  uppercase tracking-wider text-slate-400 font-bold">
               <Zap className="w-4 h-4 text-gold-400" />
               <span>What Next? (Follow-up Actions)</span>
             </div>
 
-            <div className="space-y-1.5 font-mono">
+            <div className="space-y-1.5 ">
               {item.nextSteps.map((step, idx) => (
                 <button
                   key={idx}
@@ -591,7 +591,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
 
         {/* Operator Notes for this technique */}
         <section className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+          <div className="flex items-center justify-between text-xs  uppercase tracking-wider text-slate-400 font-bold">
             <span className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" />
               <span>Operator Notes for this Technique</span>
@@ -604,7 +604,7 @@ export const MethodologyDetailDrawer: React.FC<MethodologyDetailDrawerProps> = (
             value={currentNote}
             onChange={(e) => setMethodologyNote(item.id, e.target.value)}
             placeholder="Record specific target response, hashes captured, credentials tested, or observations..."
-            className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none resize-y"
+            className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 text-xs  text-slate-200 placeholder:text-slate-600 focus:outline-none resize-y"
           />
         </section>
       </div>

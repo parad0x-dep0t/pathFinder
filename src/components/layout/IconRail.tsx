@@ -164,7 +164,7 @@ export const IconRail: React.FC<IconRailProps> = ({
           {/* Drawer header + target selector */}
           <div className="p-3 border-b border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
+              <span className="text-xs  font-bold text-slate-200 uppercase tracking-wider">
                 {drawer === 'services' ? 'Open Services' : 'Service Playbooks'}
               </span>
               <button
@@ -178,7 +178,7 @@ export const IconRail: React.FC<IconRailProps> = ({
             </div>
 
             {target ? (
-              <div className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs font-mono">
+              <div className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs ">
                 <select
                   value={activeTargetId || ''}
                   onChange={(e) => switchTarget(e.target.value)}
@@ -205,7 +205,7 @@ export const IconRail: React.FC<IconRailProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenTargetModal()}
-                className="w-full py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-gold-500 text-xs font-mono text-slate-400 hover:text-gold-300 text-center transition-colors"
+                className="w-full py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-gold-500 text-xs  text-slate-400 hover:text-gold-300 text-center transition-colors"
               >
                 + Create First Target
               </button>
@@ -216,13 +216,13 @@ export const IconRail: React.FC<IconRailProps> = ({
             {/* SERVICES: ports checklist */}
             {drawer === 'services' && target && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <div className="flex items-center justify-between text-[11px]  text-slate-500">
                   <span className="flex items-center gap-1.5">
                     <Crosshair className="w-3.5 h-3.5 text-gold-400" />
                     <span>{target.openPorts?.length || 0} active</span>
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-1.5 text-xs font-mono">
+                <div className="grid grid-cols-2 gap-1.5 text-xs ">
                   {portItems.map((item) => {
                     const isOpen = target.openPorts?.includes(item.port);
                     const isCustom = !COMMON_PORT_LIST.some((cp) => cp.port === item.port);
@@ -253,20 +253,20 @@ export const IconRail: React.FC<IconRailProps> = ({
                     value={quickPortInput}
                     onChange={(e) => setQuickPortInput(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleQuickAddPort(); } }}
-                    className="flex-1 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-cyan-500 placeholder:text-slate-600"
+                    className="flex-1 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px]  text-slate-200 focus:outline-none focus:border-cyan-500 placeholder:text-slate-600"
                   />
-                  <button type="button" onClick={handleQuickAddPort} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-mono border border-slate-700 font-semibold">+ Add</button>
+                  <button type="button" onClick={handleQuickAddPort} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px]  border border-slate-700 font-semibold">+ Add</button>
                 </div>
               </div>
             )}
 
             {drawer === 'services' && !target && (
-              <p className="text-[11px] font-mono text-slate-500">Create a target to toggle discovered services.</p>
+              <p className="text-[11px]  text-slate-500">Create a target to toggle discovered services.</p>
             )}
 
             {/* PLAYBOOKS list */}
             {drawer === 'playbooks' && (
-              <div className="space-y-1 font-mono text-xs">
+              <div className="space-y-1  text-xs">
                 {PLAYBOOKS.map((playbook) => {
                   const isSelected = activeView === 'playbook' && activePlaybookId === playbook.id;
                   const isPortTriggered = target?.openPorts && playbook.port_triggers.some((p) => target.openPorts.includes(p));
@@ -305,7 +305,7 @@ export const IconRail: React.FC<IconRailProps> = ({
             )}
           </div>
 
-          <div className="p-2.5 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex items-center justify-between bg-[#060a14]">
+          <div className="p-2.5 border-t border-slate-800 text-[10px]  text-slate-500 flex items-center justify-between bg-[#060a14]">
             <span>Offline Guide</span>
             <span className="text-gold-500/80">LocalStorage</span>
           </div>

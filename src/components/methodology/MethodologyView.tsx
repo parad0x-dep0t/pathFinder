@@ -192,35 +192,35 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner & Control Center */}
-      <div className="rounded-2xl border border-slate-800 bg-[#080d1a] p-5 shadow-cyber-md space-y-4">
+      <div className="rounded-2xl border border-slate-800 bg-[#0c0f14] p-5 shadow-cyber-md space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => setActiveView('roadmap')}
-                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500 text-slate-300 hover:text-gold-300 text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm group mr-1"
+                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500 text-slate-300 hover:text-gold-300 text-xs  flex items-center gap-1.5 transition-all shadow-sm group mr-1"
                 title="Return to target overview roadmap"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:-translate-x-0.5 group-hover:text-gold-400 transition-transform" />
                 <span>Roadmap</span>
               </button>
 
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-gold-950 text-gold-300 border border-gold-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs  font-bold bg-gold-950 text-gold-300 border border-gold-700 uppercase tracking-wider flex items-center gap-1.5">
                 <FileSpreadsheet className="w-3.5 h-3.5 text-gold-400" />
                 <span>Methodology Field Cheatsheet</span>
               </span>
-              <span className="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950/80 text-cyan-400 border border-cyan-800">
+              <span className="px-2 py-0.5 rounded text-xs  bg-cyan-950/80 text-cyan-400 border border-cyan-800">
                 15 Core Phases
               </span>
               {customMethodologyData && (
-                <span className="px-2 py-0.5 rounded text-xs font-mono bg-purple-950/80 text-purple-300 border border-purple-800">
+                <span className="px-2 py-0.5 rounded text-xs  bg-purple-950/80 text-purple-300 border border-purple-800">
                   Custom Methodology Active
                 </span>
               )}
             </div>
 
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs  text-slate-400">
               Interactive offensive security checklist. Deterministic conditions dynamically surface relevant next actions based on target state.
             </p>
           </div>
@@ -229,7 +229,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             <button
               type="button"
               onClick={() => setIsFindingsDrawerOpen(!isFindingsDrawerOpen)}
-              className="px-3 py-2 rounded-xl bg-amber-950/40 hover:bg-amber-950/70 border border-amber-800/80 text-amber-300 text-xs font-mono font-semibold flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-amber-950/40 hover:bg-amber-950/70 border border-amber-800/80 text-amber-300 text-xs  font-semibold flex items-center gap-1.5 transition-all"
               title="Manage structured target findings"
             >
               <Tag className="w-3.5 h-3.5 text-amber-400" />
@@ -239,7 +239,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             <button
               type="button"
               onClick={() => setIsImportModalOpen(true)}
-              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-gold-700 text-slate-300 hover:text-gold-300 text-xs font-mono flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-gold-700 text-slate-300 hover:text-gold-300 text-xs  flex items-center gap-1.5 transition-all"
               title="Import or customize methodology"
             >
               <Upload className="w-3.5 h-3.5" />
@@ -249,7 +249,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             <button
               type="button"
               onClick={resetMethodologyProgress}
-              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-800 text-slate-400 hover:text-rose-300 text-xs font-mono flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-800 text-slate-400 hover:text-rose-300 text-xs  flex items-center gap-1.5 transition-all"
               title="Reset checklist progress"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
         </div>
 
         {/* Global Progress Bar */}
-        <div className="space-y-1.5 pt-2 border-t border-slate-800/80 font-mono text-xs">
+        <div className="space-y-1.5 pt-2 border-t border-slate-800/80  text-xs">
           <div className="flex items-center justify-between text-slate-400">
             <span className="flex items-center gap-2">
               <span className="text-gold-400 font-bold">Overall Progress:</span>
@@ -272,7 +272,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
 
           <div className="w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-gold-500 to-cyan-500 transition-all duration-300"
+              className="h-full bg-[#d4a94e] transition-all duration-300"
               style={{ width: `${overallPercentage}%` }}
             />
           </div>
@@ -280,7 +280,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
 
         {/* Inline Findings Drawer (if toggled) */}
         {isFindingsDrawerOpen && (
-          <div className="p-4 rounded-xl bg-[#050914] border border-amber-900/60 shadow-inner">
+          <div className="p-4 rounded-xl bg-[#101319] border border-amber-900/60 shadow-inner">
             <FindingsManager
               target={activeTarget}
               onClose={() => setIsFindingsDrawerOpen(false)}
@@ -292,7 +292,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
       {/* Main 2-Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: 15-Phase Navigator */}
-        <aside className="lg:col-span-4 bg-[#080d1a] border border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 font-mono">
+        <aside className="lg:col-span-4 bg-[#0c0f14] border border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 ">
           <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-400 font-bold px-1">
             <span>Methodology Phases</span>
             <span className="text-[11px] text-slate-500 font-normal">
@@ -373,7 +373,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
         {/* Right Column: Search, Filtering & Checklist Content */}
         <main className="lg:col-span-8 space-y-4">
           {/* Search & Filter Bar */}
-          <div className="p-3.5 rounded-xl border border-slate-800 bg-[#080d1a] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 font-mono text-xs">
+          <div className="p-3.5 rounded-xl border border-slate-800 bg-[#0c0f14] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3  text-xs">
             {/* Search Input */}
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -433,7 +433,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
 
           {/* Search Results Mode */}
           {searchResults ? (
-            <div className="space-y-3 font-mono">
+            <div className="space-y-3 ">
               <div className="flex items-center justify-between text-xs text-slate-400 pb-1">
                 <span>
                   Search Results for "{searchQuery}" ({searchResults.length} matches):
@@ -448,7 +448,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               </div>
 
               {searchResults.length === 0 ? (
-                <div className="p-8 rounded-xl border border-slate-800 bg-[#080d1a] text-center text-slate-500 text-xs">
+                <div className="p-8 rounded-xl border border-slate-800 bg-[#0c0f14] text-center text-slate-500 text-xs">
                   No matching methodology techniques found for "{searchQuery}".
                 </div>
               ) : (
@@ -460,7 +460,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                     return (
                       <div
                         key={item.id}
-                        className="p-3.5 rounded-xl border border-slate-800 bg-[#080d1a] hover:border-slate-700 flex items-center justify-between gap-3 transition-all"
+                        className="p-3.5 rounded-xl border border-slate-800 bg-[#0c0f14] hover:border-slate-700 flex items-center justify-between gap-3 transition-all"
                       >
                         <div className="flex items-center gap-3 overflow-hidden flex-1">
                           {/* 4-State Button */}
@@ -523,9 +523,9 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             </div>
           ) : (
             /* Selected Phase View */
-            <div className="space-y-4 font-mono">
+            <div className="space-y-4 ">
               {/* Phase Header Card */}
-              <div className="p-4 rounded-xl border border-slate-800 bg-[#080d1a] flex items-center justify-between gap-4">
+              <div className="p-4 rounded-xl border border-slate-800 bg-[#0c0f14] flex items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="px-2 py-0.5 rounded bg-gold-950 text-gold-400 border border-gold-800 text-xs font-bold">
@@ -571,7 +571,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
                   return (
                     <div
                       key={category.id}
-                      className="rounded-xl border border-slate-800 bg-[#080d1a] overflow-hidden transition-all"
+                      className="rounded-xl border border-slate-800 bg-[#0c0f14] overflow-hidden transition-all"
                     >
                       {/* Category Header */}
                       <button

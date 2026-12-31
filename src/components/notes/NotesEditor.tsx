@@ -83,7 +83,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
           <div className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-gold-400" />
             <h2 className="text-xl font-bold text-slate-100">Target Notes & Findings</h2>
-            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">
+            <span className="px-2 py-0.5 rounded-full text-xs  bg-slate-900 text-slate-400 border border-slate-800">
               {target.name}
             </span>
           </div>
@@ -94,7 +94,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
 
         {/* View Mode Controls & Save */}
         <div className="flex items-center gap-2">
-          <div className="bg-slate-900 border border-slate-800 p-1 rounded-lg flex items-center gap-1 text-xs font-mono">
+          <div className="bg-slate-900 border border-slate-800 p-1 rounded-lg flex items-center gap-1 text-xs ">
             <button
               type="button"
               onClick={() => setMode('edit')}
@@ -136,7 +136,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
           <button
             type="button"
             onClick={handleSave}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs  font-bold transition-all ${
               savedFeedback
                 ? 'bg-gold-600 text-white'
                 : 'bg-gold-400 hover:bg-gold-300 text-slate-950 shadow-cyber-sm'
@@ -158,7 +158,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
       </div>
 
       {/* Snippet Insert Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-mono">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs ">
         <span className="text-slate-500 text-[11px] shrink-0">Insert Template:</span>
         <button
           type="button"
@@ -203,7 +203,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               }}
               rows={22}
               placeholder="Type markdown notes here... Supports GitHub Flavored Markdown (tables, checklists, code fences, etc.)"
-              className="w-full bg-[#070d19] border border-slate-800 rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:border-gold-500 leading-relaxed resize-y selection:bg-gold-500/40"
+              className="w-full bg-[#070d19] border border-slate-800 rounded-xl p-4  text-xs text-slate-200 focus:outline-none focus:border-gold-500 leading-relaxed resize-y selection:bg-gold-500/40"
             />
           </div>
         )}
@@ -215,7 +215,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
               mode === 'preview' ? 'md:col-span-2' : ''
             }`}
           >
-            <div className="text-[11px] font-mono uppercase text-slate-500 mb-3 pb-1 border-b border-slate-800 flex items-center justify-between">
+            <div className="text-[11px]  uppercase text-slate-500 mb-3 pb-1 border-b border-slate-800 flex items-center justify-between">
               <span>GitHub-Flavored Markdown Preview</span>
               <span className="text-gold-400">● Live GFM</span>
             </div>
@@ -228,17 +228,17 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
                   remarkPlugins={[remarkGfm]}
                   components={{
                     h1: ({ node, ...props }) => (
-                      <h1 className="text-lg font-bold text-gold-400 mt-4 mb-2 pb-1 border-b border-slate-800 font-mono" {...props} />
+                      <h1 className="text-lg font-bold text-gold-400 mt-4 mb-2 pb-1 border-b border-slate-800 " {...props} />
                     ),
                     h2: ({ node, ...props }) => (
-                      <h2 className="text-base font-bold text-cyan-300 mt-3 mb-1.5 pb-1 border-b border-slate-800/80 font-mono" {...props} />
+                      <h2 className="text-base font-bold text-cyan-300 mt-3 mb-1.5 pb-1 border-b border-slate-800/80 " {...props} />
                     ),
                     h3: ({ node, ...props }) => (
-                      <h3 className="text-sm font-semibold text-slate-100 mt-2.5 mb-1 font-mono" {...props} />
+                      <h3 className="text-sm font-semibold text-slate-100 mt-2.5 mb-1 " {...props} />
                     ),
                     table: ({ node, ...props }) => (
                       <div className="overflow-x-auto my-3">
-                        <table className="min-w-full text-xs font-mono border-collapse border border-slate-800 bg-slate-950/60" {...props} />
+                        <table className="min-w-full text-xs  border-collapse border border-slate-800 bg-slate-950/60" {...props} />
                       </div>
                     ),
                     th: ({ node, ...props }) => (
@@ -251,13 +251,13 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
                       const isInline = !className;
                       if (isInline) {
                         return (
-                          <code className="px-1.5 py-0.5 rounded bg-slate-900 text-gold-300 border border-slate-800 font-mono text-[11px]" {...props}>
+                          <code className="px-1.5 py-0.5 rounded bg-slate-900 text-gold-300 border border-slate-800  text-[11px]" {...props}>
                             {children}
                           </code>
                         );
                       }
                       return (
-                        <pre className="p-3 rounded-xl bg-[#050914] text-cyan-200 border border-slate-800 font-mono text-xs overflow-x-auto my-2">
+                        <pre className="p-3 rounded-xl bg-[#101319] text-cyan-200 border border-slate-800  text-xs overflow-x-auto my-2">
                           <code {...props}>{children}</code>
                         </pre>
                       );

@@ -26,10 +26,10 @@ export const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-100 font-mono">
+              <h3 className="text-base font-bold text-slate-100 ">
                 Start Fresh Engagement
               </h3>
-              <p className="text-[11px] text-slate-400 font-mono">
+              <p className="text-[11px] text-slate-400 ">
                 Workspace Reset Confirmation
               </p>
             </div>
@@ -45,7 +45,7 @@ export const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-4 text-xs font-mono leading-relaxed text-slate-300">
+        <div className="p-6 space-y-4 text-xs  leading-relaxed text-slate-300">
           <p>
             Are you sure you want to clear out your existing workspace data?
           </p>
@@ -72,7 +72,7 @@ export const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-slate-100 hover:bg-slate-800 border border-slate-800 transition-colors"
+            className="px-4 py-2 rounded-xl text-xs  text-slate-300 hover:text-slate-100 hover:bg-slate-800 border border-slate-800 transition-colors"
           >
             Cancel
           </button>
@@ -83,7 +83,7 @@ export const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({
               onConfirm();
               onClose();
             }}
-            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-sm"
+            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs  font-bold flex items-center gap-2 transition-all shadow-sm"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear Data & Start Fresh</span>

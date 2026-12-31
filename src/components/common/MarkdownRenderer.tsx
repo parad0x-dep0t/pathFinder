@@ -21,13 +21,13 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ node, ...props }) => (
-            <h1 className="text-lg font-bold text-gold-400 mt-4 mb-2 pb-1 border-b border-slate-800 font-mono" {...props} />
+            <h1 className="text-lg font-bold text-gold-400 mt-4 mb-2 pb-1 border-b border-slate-800 " {...props} />
           ),
           h2: ({ node, ...props }) => (
-            <h2 className="text-base font-bold text-cyan-300 mt-3 mb-1.5 pb-1 border-b border-slate-800/80 font-mono" {...props} />
+            <h2 className="text-base font-bold text-cyan-300 mt-3 mb-1.5 pb-1 border-b border-slate-800/80 " {...props} />
           ),
           h3: ({ node, ...props }) => (
-            <h3 className="text-sm font-semibold text-slate-100 mt-2.5 mb-1 font-mono" {...props} />
+            <h3 className="text-sm font-semibold text-slate-100 mt-2.5 mb-1 " {...props} />
           ),
           p: ({ node, ...props }) => (
             <p className="text-slate-300 my-2" {...props} />
@@ -37,7 +37,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
           ),
           table: ({ node, ...props }) => (
             <div className="overflow-x-auto my-3">
-              <table className="min-w-full text-xs font-mono border-collapse border border-slate-800 bg-slate-950/60" {...props} />
+              <table className="min-w-full text-xs  border-collapse border border-slate-800 bg-slate-950/60" {...props} />
             </div>
           ),
           th: ({ node, ...props }) => (
@@ -50,13 +50,13 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
             const isInline = !codeClassName;
             if (isInline) {
               return (
-                <code className="px-1.5 py-0.5 rounded bg-slate-900 text-gold-300 border border-slate-800 font-mono text-[11px]" {...props}>
+                <code className="mono px-1.5 py-0.5 rounded bg-[#191d24] text-[#e0c67e] border border-[#242a33] text-[11px]" {...props}>
                   {children}
                 </code>
               );
             }
             return (
-              <pre className="p-3 rounded-xl bg-[#050914] text-cyan-200 border border-slate-800 font-mono text-xs overflow-x-auto my-2">
+              <pre className="mono p-3 rounded-lg bg-[#101319] text-[#c7ccd4] border border-[#242a33] text-xs overflow-x-auto my-2">
                 <code {...props}>{children}</code>
               </pre>
             );

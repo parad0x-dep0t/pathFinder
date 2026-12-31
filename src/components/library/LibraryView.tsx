@@ -58,9 +58,9 @@ function CommandLine({ cmd, title, note }: { cmd: string; title?: string; note?:
   };
   return (
     <div className="space-y-1">
-      {title && <p className="text-[10px] font-mono text-slate-400 uppercase tracking-wide">{title}</p>}
+      {title && <p className="text-[10px]  text-slate-400 uppercase tracking-wide">{title}</p>}
       <div className="group flex items-start gap-2 rounded-lg border border-slate-800 bg-[#060a14] px-3 py-2">
-        <code className="flex-1 text-xs font-mono text-emerald-300 whitespace-pre-wrap break-all leading-relaxed">
+        <code className="flex-1 text-xs  text-emerald-300 whitespace-pre-wrap break-all leading-relaxed">
           {cmd}
         </code>
         <button
@@ -92,9 +92,9 @@ function TechniqueCard({ tech }: { tech: Technique }) {
         </span>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-bold text-slate-100 font-mono">{tech.title}</span>
+            <span className="text-sm font-bold text-slate-100 ">{tech.title}</span>
             {tech.priority === 'high' && (
-              <span className="text-[9px] font-mono text-rose-300 border border-rose-800/70 bg-rose-950/30 rounded px-1.5 py-0.5">
+              <span className="text-[9px]  text-rose-300 border border-rose-800/70 bg-rose-950/30 rounded px-1.5 py-0.5">
                 HIGH
               </span>
             )}
@@ -103,16 +103,16 @@ function TechniqueCard({ tech }: { tech: Technique }) {
             <p className="text-xs text-slate-400 mt-1 leading-relaxed line-clamp-2">{tech.purpose}</p>
           )}
           <div className="flex items-center gap-2 mt-2 flex-wrap">
-            <span className={`text-[9px] font-mono rounded px-1.5 py-0.5 border ${PHASE_ACCENT[tech.phase]}`}>
+            <span className={`text-[9px]  rounded px-1.5 py-0.5 border ${PHASE_ACCENT[tech.phase]}`}>
               {PHASE_LABELS[tech.phase]}
             </span>
             {tech.category && (
-              <span className="text-[9px] font-mono text-slate-400 border border-slate-700 bg-slate-900 rounded px-1.5 py-0.5">
+              <span className="text-[9px]  text-slate-400 border border-slate-700 bg-slate-900 rounded px-1.5 py-0.5">
                 {CATEGORY_LABELS[tech.category]}
               </span>
             )}
             {collectionTitle && (
-              <span className="text-[9px] font-mono text-slate-500">{collectionTitle}</span>
+              <span className="text-[9px]  text-slate-500">{collectionTitle}</span>
             )}
           </div>
         </div>
@@ -163,7 +163,7 @@ function TechniqueCard({ tech }: { tech: Technique }) {
           )}
 
           {tech.produces && tech.produces.length > 0 && (
-            <div className="text-[11px] font-mono text-slate-500">
+            <div className="text-[11px]  text-slate-500">
               <span className="text-emerald-400">produces →</span>{' '}
               {tech.produces.map((f) => f.title).join(', ')}
             </div>
@@ -174,7 +174,7 @@ function TechniqueCard({ tech }: { tech: Technique }) {
               {tech.tags.map((t) => (
                 <span
                   key={t}
-                  className="text-[9px] font-mono text-slate-500 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5"
+                  className="text-[9px]  text-slate-500 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5"
                 >
                   #{t}
                 </span>
@@ -190,7 +190,7 @@ function TechniqueCard({ tech }: { tech: Technique }) {
                   href={r}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-[11px] font-mono text-cyan-400 hover:text-cyan-300 truncate"
+                  className="block text-[11px]  text-cyan-400 hover:text-cyan-300 truncate"
                 >
                   {r}
                 </a>
@@ -250,8 +250,8 @@ export const LibraryView: React.FC = () => {
           <Library className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-slate-100 font-mono">Technique Library</h2>
-          <p className="text-xs text-slate-500 font-mono">
+          <h2 className="text-lg font-bold text-slate-100 ">Technique Library</h2>
+          <p className="text-xs text-slate-500 ">
             {ALL_TECHNIQUES.length} techniques · {COLLECTION_COUNT} playbooks · unified content
           </p>
         </div>
@@ -264,7 +264,7 @@ export const LibraryView: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search techniques, commands, tags…"
-          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#14171d] border border-slate-800 text-sm font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-gold-700"
+          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#14171d] border border-slate-800 text-sm  text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-gold-700"
         />
       </div>
 
@@ -291,12 +291,12 @@ export const LibraryView: React.FC = () => {
 
       {/* Results */}
       {grouped.length === 0 ? (
-        <p className="text-sm text-slate-500 font-mono py-8 text-center">No techniques match your filters.</p>
+        <p className="text-sm text-slate-500  py-8 text-center">No techniques match your filters.</p>
       ) : (
         <div className="space-y-6">
           {grouped.map((g) => (
             <section key={g.phase} className="space-y-2">
-              <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+              <h3 className="text-xs  font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
                 {PHASE_LABELS[g.phase]}
                 <span className="text-slate-600">({g.items.length})</span>
               </h3>
@@ -318,7 +318,7 @@ function FilterChip({ active, onClick, label }: { active: boolean; onClick: () =
     <button
       type="button"
       onClick={onClick}
-      className={`text-[11px] font-mono rounded-lg px-2.5 py-1 border transition-colors ${
+      className={`text-[11px]  rounded-lg px-2.5 py-1 border transition-colors ${
         active
           ? 'text-slate-950 bg-gold-400 border-gold-400 font-bold'
           : 'text-slate-400 bg-slate-900 border-slate-800 hover:border-slate-600'

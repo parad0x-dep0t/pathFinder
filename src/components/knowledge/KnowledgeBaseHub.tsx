@@ -124,7 +124,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
   };
 
   return (
-    <div className="space-y-6 font-mono">
+    <div className="space-y-6 ">
       {/* Hub Header */}
       <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -376,7 +376,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
                           <span className="text-[10px] text-slate-500 uppercase block mb-0.5">
                             {cmd.language || 'bash'}
                           </span>
-                          <code className="text-xs text-gold-300 truncate block font-mono">
+                          <code className="text-xs text-gold-300 truncate block ">
                             {cmd.code.split('\n')[0]}
                           </code>
                         </div>

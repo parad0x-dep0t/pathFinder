@@ -34,7 +34,7 @@ export const LootLocker: React.FC<LootLockerProps> = ({ target }) => {
   ];
 
   return (
-    <div className="space-y-5 font-mono">
+    <div className="space-y-5 ">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 grid place-items-center text-gold-300">

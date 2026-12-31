@@ -44,13 +44,13 @@ export const CommandBlock: React.FC<CommandBlockProps> = ({
       <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/80 border-b border-slate-800 text-xs">
         <div className="flex items-center gap-2 text-slate-400">
           <Terminal className="w-3.5 h-3.5 text-gold-400" />
-          <span className="font-mono font-medium text-slate-300">Command</span>
+          <span className=" font-medium text-slate-300">Command</span>
           {resolved.variablesUsed.length > 0 && (
             <div className="flex items-center gap-1.5 ml-2">
               {resolved.variablesUsed.map((v) => (
                 <span
                   key={v}
-                  className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-gold-950/60 text-gold-300 border border-gold-800/50"
+                  className="px-1.5 py-0.5 rounded text-[10px]  bg-gold-950/60 text-gold-300 border border-gold-800/50"
                   title={`Variable {{${v}}}`}
                 >
                   ${v}
@@ -64,7 +64,7 @@ export const CommandBlock: React.FC<CommandBlockProps> = ({
           <button
             type="button"
             onClick={() => setShowRaw(!showRaw)}
-            className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+            className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px]  text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
             title="Toggle between Resolved and Template string"
           >
             {showRaw ? (
@@ -83,7 +83,7 @@ export const CommandBlock: React.FC<CommandBlockProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-mono font-medium transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs  font-medium transition-all ${
               copied
                 ? 'bg-gold-600 text-white shadow-cyber-sm'
                 : 'bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-gold-300 border border-slate-700'
@@ -105,7 +105,7 @@ export const CommandBlock: React.FC<CommandBlockProps> = ({
       </div>
 
       {/* Command Content */}
-      <div className="p-3 font-mono text-xs md:text-sm text-slate-100 overflow-x-auto selection:bg-gold-500/40">
+      <div className="mono p-3 text-xs md:text-sm text-slate-100 overflow-x-auto selection:bg-gold-500/40">
         {showRaw ? (
           <code className="text-amber-200/90">{commandTemplate}</code>
         ) : (

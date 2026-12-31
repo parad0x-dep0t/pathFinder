@@ -41,24 +41,24 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
     switch (p) {
       case 'critical':
         return {
-          badge: 'bg-rose-950 text-rose-300 border-rose-800 animate-pulse',
-          border: 'border-rose-900/60 bg-gradient-to-r from-rose-950/20 via-slate-900/80 to-slate-900/80',
+          badge: 'bg-[#f85149]/10 text-[#f85149] border-[#f85149]/30',
+          border: 'border-[#242a33] border-l-2 border-l-[#f85149] bg-[#14171d]',
           icon: ShieldAlert,
-          iconColor: 'text-rose-400',
+          iconColor: 'text-[#f85149]',
         };
       case 'high':
         return {
-          badge: 'bg-amber-950 text-amber-300 border-amber-800',
-          border: 'border-amber-900/60 bg-gradient-to-r from-amber-950/20 via-slate-900/80 to-slate-900/80',
+          badge: 'bg-[#d29922]/10 text-[#d29922] border-[#d29922]/30',
+          border: 'border-[#242a33] border-l-2 border-l-[#d29922] bg-[#14171d]',
           icon: Zap,
-          iconColor: 'text-amber-400',
+          iconColor: 'text-[#d29922]',
         };
       default:
         return {
-          badge: 'bg-gold-950 text-gold-300 border-gold-800',
-          border: 'border-gold-900/60 bg-gradient-to-r from-gold-950/20 via-slate-900/80 to-slate-900/80',
+          badge: 'bg-[#d4a94e]/10 text-[#e0c67e] border-[#d4a94e]/30',
+          border: 'border-[#242a33] border-l-2 border-l-[#d4a94e] bg-[#14171d]',
           icon: Compass,
-          iconColor: 'text-gold-400',
+          iconColor: 'text-[#d4a94e]',
         };
     }
   };
@@ -157,12 +157,12 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
         {/* Left info */}
         <div className="space-y-1.5 flex-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-gold-400">
-              <Sparkles className="w-3.5 h-3.5 animate-spin text-gold-400" />
+            <div className="flex items-center gap-1.5 text-xs  font-semibold uppercase tracking-wider text-gold-400">
+              <Sparkles className="w-3.5 h-3.5 text-gold-400" />
               <span>Recommended Next Tactical Action</span>
             </div>
             <span
-              className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border font-bold ${meta.badge}`}
+              className={`text-[10px]  uppercase px-2 py-0.5 rounded-full border font-bold ${meta.badge}`}
             >
               {primaryRec.priority}
             </span>
@@ -177,7 +177,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
               <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
                 {primaryRec.description}
               </p>
-              <div className="mt-2 flex items-center gap-2 text-[11px] font-mono text-slate-400">
+              <div className="mt-2 flex items-center gap-2 text-[11px]  text-slate-400">
                 <span className="text-slate-500">Trigger Reason:</span>
                 <span className="text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/60">
                   {primaryRec.reason}
@@ -192,7 +192,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
           <button
             type="button"
             onClick={() => setStepStatus(primaryRec.stepId, 'completed')}
-            className="px-3 py-2 rounded-lg text-xs font-mono font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-gold-300 border border-slate-700 transition-colors"
+            className="px-3 py-2 rounded-lg text-xs  font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-gold-300 border border-slate-700 transition-colors"
             title="Mark this recommended step as completed"
           >
             Mark Done
@@ -200,7 +200,7 @@ export const RecommendationBanner: React.FC<RecommendationBannerProps> = ({
           <button
             type="button"
             onClick={handleJumpToStep}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs  font-bold text-slate-950 bg-gold-400 hover:bg-gold-300 shadow-cyber-sm transition-transform hover:scale-105"
           >
             <span>Jump to Step</span>
             <ArrowRight className="w-3.5 h-3.5" />

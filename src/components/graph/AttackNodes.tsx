@@ -68,21 +68,21 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
             <Server className="w-4 h-4" />
           </div>
           <div className="overflow-hidden">
-            <div className="font-bold text-xs text-slate-100 font-mono truncate">
+            <div className="font-bold text-xs text-slate-100  truncate">
               {host.name}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[10px] text-slate-400 ">
               {host.ipOrHostname}
             </div>
           </div>
         </div>
 
         {host.hasShell ? (
-          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-gold-950 text-gold-300 border border-gold-700 animate-pulse">
+          <span className="px-2 py-0.5 rounded-full text-[9px]  font-bold bg-gold-950 text-gold-300 border border-gold-700 animate-pulse">
             PWNED
           </span>
         ) : (
-          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono bg-slate-900 text-slate-500 border border-slate-800">
+          <span className="px-2 py-0.5 rounded-full text-[9px]  bg-slate-900 text-slate-500 border border-slate-800">
             TARGET
           </span>
         )}
@@ -90,26 +90,26 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
 
       {/* Ports summary */}
       <div className="py-2.5 space-y-1.5">
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <div className="flex items-center justify-between text-[10px]  text-slate-400">
           <span>OS: <strong className="text-slate-200 capitalize">{host.os}</strong></span>
           <span>{host.openPorts?.length || 0} Open Services</span>
         </div>
 
         <div className="flex flex-wrap gap-1 max-h-[50px] overflow-hidden">
           {(!host.openPorts || host.openPorts.length === 0) ? (
-            <span className="text-[10px] text-slate-500 font-mono">No ports discovered</span>
+            <span className="text-[10px] text-slate-500 ">No ports discovered</span>
           ) : (
             host.openPorts.slice(0, 6).map((port) => (
               <span
                 key={port}
-                className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-900 text-cyan-300 border border-slate-800"
+                className="px-1.5 py-0.2 rounded text-[10px]  bg-slate-900 text-cyan-300 border border-slate-800"
               >
                 {port}
               </span>
             ))
           )}
           {host.openPorts && host.openPorts.length > 6 && (
-            <span className="text-[10px] font-mono text-slate-500">
+            <span className="text-[10px]  text-slate-500">
               +{host.openPorts.length - 6} more
             </span>
           )}
@@ -117,7 +117,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
       </div>
 
       {/* Footer hint */}
-      <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] font-mono text-slate-500">
+      <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px]  text-slate-500">
         <span>Click for details</span>
         <span className="text-cyan-400 font-bold">➔</span>
       </div>
@@ -143,14 +143,14 @@ export const ServiceNode = memo(({ data, selected }: NodeProps<ServiceNodeType>)
 
   return (
     <div
-      className={`min-w-[210px] max-w-[250px] rounded-2xl border bg-[#080d1a] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
+      className={`min-w-[210px] max-w-[250px] rounded-2xl border bg-[#0c0f14] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
         selected
           ? 'border-cyan-400 ring-2 ring-cyan-500/50 shadow-cyber-cyan'
           : isExpanded
-          ? 'border-cyan-500/70 bg-gradient-to-b from-[#080d1a] to-cyan-950/30'
+          ? 'border-cyan-500/70 bg-gradient-to-b from-[#0c0f14] to-cyan-950/30'
           : isDone
-          ? 'border-gold-600/60 bg-gradient-to-b from-[#080d1a] to-gold-950/30'
-          : 'border-slate-800 hover:border-slate-700 bg-gradient-to-b from-[#080d1a] to-slate-900/40'
+          ? 'border-gold-600/60 bg-gradient-to-b from-[#0c0f14] to-gold-950/30'
+          : 'border-slate-800 hover:border-slate-700 bg-gradient-to-b from-[#0c0f14] to-slate-900/40'
       }`}
     >
       <Handle
@@ -171,22 +171,22 @@ export const ServiceNode = memo(({ data, selected }: NodeProps<ServiceNodeType>)
             <Globe className="w-3.5 h-3.5" />
           </div>
           <div className="overflow-hidden">
-            <div className="font-bold text-xs text-cyan-300 font-mono truncate uppercase">
+            <div className="font-bold text-xs text-cyan-300  truncate uppercase">
               {svc.serviceName}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[10px] text-slate-400 ">
               Port {svc.port}
             </div>
           </div>
         </div>
 
-        <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-slate-900 text-slate-300 border border-slate-800 font-semibold shrink-0">
+        <span className="px-2 py-0.5 rounded text-[9px]  bg-slate-900 text-slate-300 border border-slate-800 font-semibold shrink-0">
           {svc.completedSteps}/{svc.totalSteps}
         </span>
       </div>
 
       {/* Expand / Collapse Action Footer */}
-      <div className="pt-2 flex items-center justify-between text-[10px] font-mono">
+      <div className="pt-2 flex items-center justify-between text-[10px] ">
         <span className="text-slate-400">
           {isExpanded ? 'Path Active' : `${svc.totalSteps} Attack Steps`}
         </span>
@@ -248,31 +248,31 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
 
       <div className="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-800/80">
         <span
-          className={`px-1.5 py-0.2 rounded text-[9px] font-mono uppercase font-bold border ${style.bg} ${style.text} ${style.border}`}
+          className={`px-1.5 py-0.2 rounded text-[9px]  uppercase font-bold border ${style.bg} ${style.text} ${style.border}`}
         >
           {step.phase}
         </span>
 
         {step.isCompleted ? (
-          <span className="flex items-center gap-1 text-[9px] font-mono text-gold-400 font-bold">
+          <span className="flex items-center gap-1 text-[9px]  text-gold-400 font-bold">
             <CheckCircle2 className="w-3 h-3 text-gold-400" />
             <span>DONE</span>
           </span>
         ) : (
-          <span className="text-[9px] font-mono text-slate-500">PENDING</span>
+          <span className="text-[9px]  text-slate-500">PENDING</span>
         )}
       </div>
 
       <div className="py-1.5">
-        <div className="font-bold text-xs text-slate-200 font-mono truncate leading-snug">
+        <div className="font-bold text-xs text-slate-200  truncate leading-snug">
           {step.title}
         </div>
-        <div className="text-[10px] text-slate-400 font-mono truncate pt-0.5 opacity-80">
+        <div className="text-[10px] text-slate-400  truncate pt-0.5 opacity-80">
           {step.command}
         </div>
       </div>
 
-      <div className="pt-1.5 border-t border-slate-800/60 flex items-center justify-between text-[10px] font-mono text-slate-500">
+      <div className="pt-1.5 border-t border-slate-800/60 flex items-center justify-between text-[10px]  text-slate-500">
         <span>Click for command</span>
         <span className="text-gold-400 font-bold">⚡</span>
       </div>
@@ -313,18 +313,18 @@ export const CredentialNode = memo(({ data, selected }: NodeProps<CredentialNode
           <Key className="w-3.5 h-3.5" />
         </div>
         <div className="overflow-hidden">
-          <div className="font-bold text-xs text-amber-300 font-mono truncate">
+          <div className="font-bold text-xs text-amber-300  truncate">
             {cred.username}
           </div>
           {cred.domain && (
-            <div className="text-[10px] text-slate-400 font-mono truncate">
+            <div className="text-[10px] text-slate-400  truncate">
               {cred.domain}
             </div>
           )}
         </div>
       </div>
 
-      <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-slate-400">
+      <div className="pt-2 flex items-center justify-between text-[10px]  text-slate-400">
         <span>{cred.hasPassword ? 'Password' : cred.hasHash ? 'NTLM Hash' : 'User Account'}</span>
         <span className="text-amber-400 font-semibold">Cred</span>
       </div>
@@ -374,18 +374,18 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
           <Terminal className="w-3.5 h-3.5" />
         </div>
         <div className="overflow-hidden">
-          <div className="font-bold text-xs text-slate-100 font-mono truncate">
+          <div className="font-bold text-xs text-slate-100  truncate">
             {session.user || 'Interactive Shell'}
           </div>
-          <div className="text-[10px] text-gold-400 font-mono uppercase font-bold">
+          <div className="text-[10px] text-gold-400  uppercase font-bold">
             {session.privilegeLevel}
           </div>
         </div>
       </div>
 
-      <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-slate-400">
+      <div className="pt-2 flex items-center justify-between text-[10px]  text-slate-400">
         <span>Active Shell</span>
-        <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
+        <span className="w-2 h-2 rounded-full bg-gold-400" />
       </div>
 
       <Handle

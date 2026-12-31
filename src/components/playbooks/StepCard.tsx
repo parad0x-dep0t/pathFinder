@@ -142,7 +142,7 @@ export const StepCard: React.FC<StepCardProps> = ({
           <div className="flex items-center gap-2 flex-wrap">
             {/* Phase Badge */}
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono border font-medium ${phaseMeta.color}`}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px]  border font-medium ${phaseMeta.color}`}
             >
               <PhaseIcon className="w-3 h-3" />
               <span>{phaseMeta.label}</span>
@@ -150,19 +150,19 @@ export const StepCard: React.FC<StepCardProps> = ({
 
             {/* Status indicator pill */}
             {status === 'completed' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-gold-950 text-gold-300 border border-gold-700 font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px]  bg-gold-950 text-gold-300 border border-gold-700 font-semibold">
                 <CheckCircle2 className="w-3 h-3 text-gold-400" />
                 <span>Done</span>
               </span>
             )}
             {status === 'in-progress' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-950 text-amber-300 border border-amber-700 font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px]  bg-amber-950 text-amber-300 border border-amber-700 font-semibold">
                 <Clock className="w-3 h-3 text-amber-400" />
                 <span>Running</span>
               </span>
             )}
             {status === 'skipped' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-900 text-slate-400 border border-slate-700">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px]  bg-slate-900 text-slate-400 border border-slate-700">
                 <SkipForward className="w-3 h-3" />
                 <span>Skipped</span>
               </span>
@@ -173,7 +173,7 @@ export const StepCard: React.FC<StepCardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCardDetails(!showCardDetails)}
-                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px]  transition-colors ${
                   showCardDetails
                     ? 'bg-slate-800 text-cyan-300 border border-slate-700 font-bold'
                     : 'text-slate-500 hover:text-slate-300'
@@ -203,7 +203,7 @@ export const StepCard: React.FC<StepCardProps> = ({
             type="button"
             onClick={() => onStatusChange('not-started')}
             title="Reset to Not Started"
-            className={`p-1.5 rounded text-xs font-mono transition-colors ${
+            className={`p-1.5 rounded text-xs  transition-colors ${
               status === 'not-started'
                 ? 'bg-slate-800 text-slate-200 font-bold shadow-sm'
                 : 'text-slate-500 hover:text-slate-300'
@@ -215,7 +215,7 @@ export const StepCard: React.FC<StepCardProps> = ({
             type="button"
             onClick={() => onStatusChange('in-progress')}
             title="Mark In Progress"
-            className={`p-1.5 rounded text-xs font-mono transition-colors ${
+            className={`p-1.5 rounded text-xs  transition-colors ${
               status === 'in-progress'
                 ? 'bg-amber-950 text-amber-300 border border-amber-800 font-bold'
                 : 'text-slate-500 hover:text-amber-400'
@@ -227,7 +227,7 @@ export const StepCard: React.FC<StepCardProps> = ({
             type="button"
             onClick={() => onStatusChange('completed')}
             title="Mark Completed"
-            className={`p-1.5 rounded text-xs font-mono transition-colors ${
+            className={`p-1.5 rounded text-xs  transition-colors ${
               status === 'completed'
                 ? 'bg-gold-950 text-gold-300 border border-gold-700 font-bold shadow-cyber-sm'
                 : 'text-slate-500 hover:text-gold-400'
@@ -239,7 +239,7 @@ export const StepCard: React.FC<StepCardProps> = ({
             type="button"
             onClick={() => onStatusChange('skipped')}
             title="Skip this step"
-            className={`p-1.5 rounded text-xs font-mono transition-colors ${
+            className={`p-1.5 rounded text-xs  transition-colors ${
               status === 'skipped'
                 ? 'bg-slate-800 text-slate-400 font-bold'
                 : 'text-slate-500 hover:text-slate-400'
@@ -263,7 +263,7 @@ export const StepCard: React.FC<StepCardProps> = ({
       {learnMode && learnNote && (
         <div className="space-y-2">
           <div className="rounded-lg border-l-2 border-gold-500/50 bg-gold-500/[0.05] px-3 py-2">
-            <div className="flex items-center gap-1.5 text-gold-300/90 font-bold text-[11px] font-mono mb-0.5">
+            <div className="flex items-center gap-1.5 text-gold-300/90 font-bold text-[11px]  mb-0.5">
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Why it works</span>
             </div>
@@ -273,7 +273,7 @@ export const StepCard: React.FC<StepCardProps> = ({
           </div>
 
           <div className="rounded-lg border-l-2 border-slate-600 bg-slate-800/30 px-3 py-2">
-            <div className="flex items-center gap-1.5 text-slate-300 font-bold text-[11px] font-mono mb-0.5">
+            <div className="flex items-center gap-1.5 text-slate-300 font-bold text-[11px]  mb-0.5">
               <ShieldAlert className="w-3.5 h-3.5" />
               <span>What the defender sees</span>
             </div>
@@ -287,7 +287,7 @@ export const StepCard: React.FC<StepCardProps> = ({
               {learnNote.tags.map((t) => (
                 <span
                   key={t}
-                  className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-mono"
+                  className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 text-[10px] "
                 >
                   #{t}
                 </span>
@@ -299,7 +299,7 @@ export const StepCard: React.FC<StepCardProps> = ({
 
       {/* Beginner Mode: Decision Branching (If Success / If Failure) */}
       {showFullBeginnerDetails && (step.if_success || step.if_failure) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs ">
           {step.if_success && (
             <div className="p-2.5 rounded-lg bg-gold-950/30 border border-gold-800/50 text-gold-200/90 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-gold-400">
@@ -335,7 +335,7 @@ export const StepCard: React.FC<StepCardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowExpectedOutput(!showExpectedOutput)}
-                className="w-full flex items-center justify-between px-3 py-2 text-left font-mono text-slate-400 hover:text-slate-200 hover:bg-slate-900/40 transition-colors"
+                className="w-full flex items-center justify-between px-3 py-2 text-left  text-slate-400 hover:text-slate-200 hover:bg-slate-900/40 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <FileTerminal className="w-3.5 h-3.5 text-cyan-400" />
@@ -349,11 +349,11 @@ export const StepCard: React.FC<StepCardProps> = ({
               </button>
 
               {showExpectedOutput && (
-                <div className="p-3 border-t border-slate-800/60 bg-[#050914] space-y-2">
+                <div className="p-3 border-t border-slate-800/60 bg-[#101319] space-y-2">
                   {step.expected_output.map((out, idx) => (
                     <pre
                       key={idx}
-                      className="p-2.5 rounded bg-slate-900/90 text-cyan-200 font-mono text-[11px] whitespace-pre-wrap border border-slate-800/80 overflow-x-auto"
+                      className="p-2.5 rounded bg-slate-900/90 text-cyan-200  text-[11px] whitespace-pre-wrap border border-slate-800/80 overflow-x-auto"
                     >
                       {out}
                     </pre>
@@ -369,7 +369,7 @@ export const StepCard: React.FC<StepCardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMistakes(!showMistakes)}
-                className="w-full flex items-center justify-between px-3 py-2 text-left font-mono text-slate-400 hover:text-slate-200 hover:bg-slate-900/40 transition-colors"
+                className="w-full flex items-center justify-between px-3 py-2 text-left  text-slate-400 hover:text-slate-200 hover:bg-slate-900/40 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
@@ -399,14 +399,14 @@ export const StepCard: React.FC<StepCardProps> = ({
           {/* Outbound Documentation References */}
           {step.references && step.references.length > 0 && (
             <div className="flex items-center gap-2 flex-wrap pt-0.5">
-              <span className="text-[10px] font-mono text-slate-500">References:</span>
+              <span className="text-[10px]  text-slate-500">References:</span>
               {step.references.map((url, idx) => (
                 <a
                   key={idx}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-slate-900/90 text-cyan-400 hover:text-cyan-300 border border-slate-800 hover:border-cyan-700 transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px]  bg-slate-900/90 text-cyan-400 hover:text-cyan-300 border border-slate-800 hover:border-cyan-700 transition-colors"
                 >
                   <span>{getReferenceLabel(url)}</span>
                   <ExternalLink className="w-2.5 h-2.5" />

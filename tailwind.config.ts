@@ -25,18 +25,41 @@ const config: Config = {
           950: "#1c1509",
         },
         cyber: {
-          dark: "#050811",
-          card: "#0b1120",
-          cardHover: "#111a2e",
-          border: "#1e293b",
-          borderGlow: "#334155",
-          emerald: "#10b981",
+          dark: "#0a0c10",
+          card: "#14171d",
+          cardHover: "#191d24",
+          border: "#242a33",
+          borderGlow: "#30373f",
+          emerald: "#3fb950",
           gold: "#d4a94e",
-          cyan: "#06b6d4",
-          violet: "#8b5cf6",
-          amber: "#f59e0b",
-          rose: "#f43f5e",
-          slate: "#64748b",
+          cyan: "#9aa3af",
+          violet: "#9aa3af",
+          amber: "#d29922",
+          rose: "#f85149",
+          slate: "#6b7280",
+        },
+        // Modern clean dashboard: the decorative neon accents (cyan/blue/violet/
+        // purple) are remapped to one neutral ramp, so gold is the single accent
+        // and rose/amber/green remain for danger/warn/success.
+        cyan: {
+          50: "#e7e9ee", 100: "#d4d8de", 200: "#b8bec7", 300: "#9aa3af",
+          400: "#7e8795", 500: "#6b7280", 600: "#565e6b", 700: "#3a424e",
+          800: "#242a33", 900: "#191d24", 950: "#101319",
+        },
+        blue: {
+          50: "#e7e9ee", 100: "#d4d8de", 200: "#b8bec7", 300: "#9aa3af",
+          400: "#7e8795", 500: "#6b7280", 600: "#565e6b", 700: "#3a424e",
+          800: "#242a33", 900: "#191d24", 950: "#101319",
+        },
+        violet: {
+          50: "#e7e9ee", 100: "#d4d8de", 200: "#b8bec7", 300: "#9aa3af",
+          400: "#7e8795", 500: "#6b7280", 600: "#565e6b", 700: "#3a424e",
+          800: "#242a33", 900: "#191d24", 950: "#101319",
+        },
+        purple: {
+          50: "#e7e9ee", 100: "#d4d8de", 200: "#b8bec7", 300: "#9aa3af",
+          400: "#7e8795", 500: "#6b7280", 600: "#565e6b", 700: "#3a424e",
+          800: "#242a33", 900: "#191d24", 950: "#101319",
         },
       },
       fontFamily: {

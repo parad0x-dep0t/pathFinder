@@ -83,7 +83,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Foothold & OS card */}
         <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 space-y-5">
-          <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider font-mono flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider  flex items-center gap-2">
             <Server className="w-4 h-4 text-cyan-400" />
             <span>Target OS & Access Switch</span>
           </h3>
@@ -100,7 +100,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
             <button
               type="button"
               onClick={() => handleToggleShell(!shell.hasShell)}
-              className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
+              className={`px-4 py-1.5 rounded-full text-xs  font-bold transition-all ${
                 shell.hasShell
                   ? 'bg-gold-500 text-slate-950 shadow-cyber-sm'
                   : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -112,10 +112,10 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
 
           {/* OS Picker */}
           <div className="space-y-2">
-            <label className="text-xs font-mono text-slate-400 block">
+            <label className="text-xs  text-slate-400 block">
               Target Operating System
             </label>
-            <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-3 gap-2 text-xs ">
               {(['linux', 'windows', 'other'] as TargetOS[]).map((osType) => (
                 <button
                   key={osType}
@@ -135,7 +135,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
 
           {/* Username Input */}
           <div className="space-y-2">
-            <label className="text-xs font-mono text-slate-400 block">
+            <label className="text-xs  text-slate-400 block">
               Compromised User Account
             </label>
             <div className="relative">
@@ -146,7 +146,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                 placeholder="e.g. www-data or developer"
                 value={shell.user}
                 onChange={(e) => updateShellState({ user: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
+                className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs  text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
               />
             </div>
           </div>
@@ -154,17 +154,17 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
 
         {/* Privilege Level & Groups */}
         <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 space-y-5">
-          <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider font-mono flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider  flex items-center gap-2">
             <Shield className="w-4 h-4 text-gold-400" />
             <span>Privileges & Groups</span>
           </h3>
 
           {/* Privilege Level Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-mono text-slate-400 block">
+            <label className="text-xs  text-slate-400 block">
               Current Privilege Level
             </label>
-            <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-3 gap-2 text-xs ">
               {[
                 { id: 'unprivileged', label: '🟡 Unpriv User', icon: Shield },
                 { id: 'root', label: '🟢 Root (Linux)', icon: ShieldCheck },
@@ -194,10 +194,10 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
           {/* Group Membership Tags */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono text-slate-400">
-                User Groups (<code className="text-gold-400 font-mono">id / groups</code>)
+              <label className="text-xs  text-slate-400">
+                User Groups (<code className="text-gold-400 ">id / groups</code>)
               </label>
-              <span className="text-[10px] text-slate-500 font-mono">
+              <span className="text-[10px] text-slate-500 ">
                 Trigger privesc vectors
               </span>
             </div>
@@ -205,14 +205,14 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
             {/* Tags display */}
             <div className="min-h-[42px] p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-1.5 flex-wrap">
               {shell.groups.length === 0 ? (
-                <span className="text-xs text-slate-600 font-mono italic">
+                <span className="text-xs text-slate-600  italic">
                   No secondary groups added yet.
                 </span>
               ) : (
                 shell.groups.map((grp) => (
                   <span
                     key={grp}
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium border ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs  font-medium border ${
                       grp === 'docker' || grp === 'lxd' || grp === 'sudo'
                         ? 'bg-rose-950/80 text-rose-300 border-rose-800'
                         : 'bg-slate-800 text-slate-200 border-slate-700'
@@ -245,13 +245,13 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                     handleAddGroup(newGroupInput);
                   }
                 }}
-                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
+                className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs  text-slate-200 focus:outline-none focus:border-gold-500 disabled:opacity-40"
               />
               <button
                 type="button"
                 disabled={!shell.hasShell || !newGroupInput.trim()}
                 onClick={() => handleAddGroup(newGroupInput)}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono disabled:opacity-40 border border-slate-700"
+                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs  disabled:opacity-40 border border-slate-700"
               >
                 Add
               </button>
@@ -259,7 +259,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
 
             {/* Quick-add pills */}
             <div className="pt-2">
-              <span className="text-[11px] font-mono text-slate-500 block mb-1.5">
+              <span className="text-[11px]  text-slate-500 block mb-1.5">
                 Quick-add common escalation groups:
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -271,7 +271,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
                       type="button"
                       disabled={!shell.hasShell || isPresent}
                       onClick={() => handleAddGroup(cg)}
-                      className={`text-[11px] font-mono px-2 py-0.5 rounded border transition-colors ${
+                      className={`text-[11px]  px-2 py-0.5 rounded border transition-colors ${
                         isPresent
                           ? 'opacity-30 border-slate-800 text-slate-600 cursor-not-allowed'
                           : 'bg-slate-900 text-cyan-300 border-slate-800 hover:border-cyan-700 hover:bg-slate-800'

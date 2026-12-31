@@ -85,10 +85,10 @@ export const FindingsManager: React.FC<FindingsManagerProps> = ({ target, onClos
             <Tag className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold font-mono text-slate-100">
+            <h3 className="text-sm font-bold  text-slate-100">
               Pentest Findings & Discoveries
             </h3>
-            <span className="text-[10px] text-slate-400 font-mono block">
+            <span className="text-[10px] text-slate-400  block">
               Structured findings drive deterministic rules in the Guided Engine
             </span>
           </div>
@@ -107,13 +107,13 @@ export const FindingsManager: React.FC<FindingsManagerProps> = ({ target, onClos
 
       {/* Active Findings Pill List */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+        <div className="flex items-center justify-between text-xs  text-slate-400">
           <span>Active Findings ({currentFindings.length})</span>
           <span className="text-[10px] text-slate-500">Click &times; to remove</span>
         </div>
 
         {currentFindings.length === 0 ? (
-          <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 text-center font-mono text-xs text-slate-500">
+          <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 text-center  text-xs text-slate-500">
             No active findings recorded yet. Select presets below or add a custom finding.
           </div>
         ) : (
@@ -121,7 +121,7 @@ export const FindingsManager: React.FC<FindingsManagerProps> = ({ target, onClos
             {currentFindings.map((finding) => (
               <div
                 key={finding.id}
-                className="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-700/80 text-amber-300 font-mono text-xs flex items-center gap-1.5 shadow-sm"
+                className="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-700/80 text-amber-300  text-xs flex items-center gap-1.5 shadow-sm"
               >
                 <span>{finding.title}</span>
                 <button
@@ -140,11 +140,11 @@ export const FindingsManager: React.FC<FindingsManagerProps> = ({ target, onClos
 
       {/* Quick Presets Toggle Grid */}
       <div className="space-y-2 pt-2 border-t border-slate-800/80">
-        <span className="text-xs font-mono text-slate-400 font-bold block">
+        <span className="text-xs  text-slate-400 font-bold block">
           Quick-Toggle Common Findings
         </span>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5  text-xs">
           {COMMON_FINDINGS_PRESETS.map((preset) => {
             const isActive = activeTypeSet.has(preset.type.toLowerCase());
             return (
@@ -171,7 +171,7 @@ export const FindingsManager: React.FC<FindingsManagerProps> = ({ target, onClos
       </div>
 
       {/* Add Custom Finding Input */}
-      <form onSubmit={handleAddCustom} className="pt-2 border-t border-slate-800/80 space-y-2 font-mono">
+      <form onSubmit={handleAddCustom} className="pt-2 border-t border-slate-800/80 space-y-2 ">
         <span className="text-xs text-slate-400 font-bold block">
           + Add Custom Finding
         </span>
