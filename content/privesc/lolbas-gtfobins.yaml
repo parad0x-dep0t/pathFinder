@@ -3,7 +3,8 @@ title: Living Off The Land (LOLBAS & GTFOBins)
 kind: service
 category: privesc
 description: Fast reference for weaponizing native signed operating system binaries on Windows (LOLBAS) and Linux (GTFOBins) for file transfers, proxying, and stealthy code execution.
-triggers: {}
+triggers:
+  requiresShell: true
 tags:
   - lolbas
   - gtfobins
@@ -21,6 +22,8 @@ techniques:
       - '[HTTP Server: GET /payload.sct -> Connection received on Kali reverse shell]'
     commonMistakes:
       - Payload `.sct` must contain XML scriptlet format with VBScript or JScript payload.
+    ifSuccess: Payload executed via signed Microsoft binary!
+    ifFailure: Outbound HTTP traffic blocked. Test bitsadmin or rundll32.
     references:
       - https://lolbas-project.github.io/
   - id: gtfobins-linux-breakout
@@ -34,5 +37,7 @@ techniques:
       - root
     commonMistakes:
       - Check https://gtfobins.github.io/ for the full searchable list of over 400 binaries.
+    ifSuccess: Root shell spawned!
+    ifFailure: Check Linux capabilities (`getcap -r / 2>/dev/null`).
     references:
       - https://gtfobins.github.io/

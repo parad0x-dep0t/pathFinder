@@ -28,6 +28,8 @@ techniques:
       - '[200] http://{{TARGET}}:{{PORT|80}}/backup.zip (Size: 5120300)'
     commonMistakes:
       - Filter default 404 response sizes or words with -fs or -fw to eliminate false positives.
+    ifSuccess: Hidden panels, backups, or endpoints found! Proceed to inspect sensitive assets.
+    ifFailure: WAF blocking rate. Reduce rate (-p 0.1) or switch to Feroxbuster.
     references:
       - https://github.com/ffuf/ffuf
   - id: content-vhost-subdomain-fuzzing
@@ -41,6 +43,8 @@ techniques:
       - '[200] Host: internal-api.corp.local (Size: 820)'
     commonMistakes:
       - You MUST filter the default response size (-fs) or word count (-fw) representing the default catch-all page.
+    ifSuccess: Discovered valid virtual host! Add to /etc/hosts and scan web application.
+    ifFailure: No virtual hosts detected. Ensure testing both HTTP and HTTPS.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web#vhost-discovery
   - id: content-arjun-param-discovery
@@ -54,5 +58,7 @@ techniques:
       - '[+] Valid parameter found: file (POST)'
     commonMistakes:
       - Test JSON parameter mode (-m JSON) on API routes.
+    ifSuccess: Hidden parameters found! Test for LFI, Command Injection, or SQL Injection.
+    ifFailure: No parameters found on entry script. Test individual discovered sub-paths.
     references:
       - https://github.com/s0md3v/Arjun

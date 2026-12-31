@@ -29,6 +29,8 @@ techniques:
       - SeDebugPrivilege                Enabled
     commonMistakes:
       - Pass full LM:NTLM format (e.g. `aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0`) or just 32-char NT hash.
+    ifSuccess: Remote execution verified! Proceed to spawn interactive shell via `psexec.py`, `wmiexec.py`, or `evil-winrm`.
+    ifFailure: Access denied or UAC token filtering (`LocalAccountTokenFilterPolicy=0`). Try built-in RID 500 Administrator account.
     why: NTLM proves knowledge of the hash, not the password, so a looted NT hash drives SMB/WMI remote execution directly — no cracking required.
     detection: Type-3 NTLM logons (4624) and admin-share/service activity from an unusual source host; repeated use across hosts flags spread.
     references:
@@ -49,6 +51,8 @@ techniques:
       - C:\>
     commonMistakes:
       - WMI requires TCP port 135 and dynamic RPC high ports (49152-65535) open on firewall.
+    ifSuccess: Semi-interactive command shell established on target system!
+    ifFailure: RPC ports blocked by firewall. Fall back to SMB-based `smbexec.py` or WinRM.
     why: WMI executes commands over DCOM/RPC without creating a service or dropping a binary, so it is quieter than PsExec while still giving remote execution with valid creds/hash.
     detection: wmiprvse.exe spawning cmd/powershell children, plus DCOM/RPC traffic on 135 + high ports — a known fileless-execution pattern.
     references:
@@ -70,6 +74,8 @@ techniques:
       - C:\>
     commonMistakes:
       - Target must allow incoming DCOM requests and account must have administrative rights.
+    ifSuccess: Interactive DCOM shell obtained!
+    ifFailure: DCOM disabled or blocked. Try `-object ShellWindows` or `ShellBrowserWindow`.
     why: Certain DCOM objects (MMC20.Application, ShellWindows) expose methods that launch processes, giving code execution through a trusted COM path that service-creation monitoring misses.
     detection: Office/MMC COM servers spawning shells and outbound DCOM activation on 135 — rare, high-signal when it occurs.
     references:
@@ -91,6 +97,8 @@ techniques:
       - '[*] Task output: nt authority\system'
     commonMistakes:
       - Task Scheduler service must be running and clock synchronized.
+    ifSuccess: Code executed as NT AUTHORITY\SYSTEM! Drop reverse shell payload for persistence.
+    ifFailure: Remote Task Scheduler RPC interface blocked.
     why: The task scheduler runs payloads under a chosen account (often SYSTEM) on a remote host, giving reliable execution and a persistence foothold via standard admin RPC.
     detection: Remote task creation (event 4698 / Security + Task Scheduler Operational log) via ATSVC/schtasks from another host.
     references:

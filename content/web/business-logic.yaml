@@ -31,6 +31,8 @@ techniques:
       - '[+] Multiple requests succeeded with 200 OK before state change was locked!'
     commonMistakes:
       - For best results with sub-millisecond precision, use Burp Suite Turbo Intruder single-packet attack.
+    ifSuccess: Race condition validated! Balances or limits bypassed via simultaneous requests.
+    ifFailure: Backend implements atomic database transactions (SELECT FOR UPDATE) or distributed locks.
     references:
       - https://portswigger.net/web-security/race-conditions
   - id: logic-2fa-otp-bruteforce
@@ -43,6 +45,8 @@ techniques:
       - '[302] OTP: 4892 -> Redirect /dashboard'
     commonMistakes:
       - 'If rate limiting is enforced per IP, try headers X-Forwarded-For: 127.0.0.1 or rotate IP addresses.'
+    ifSuccess: 2FA bypassed! Full account takeover completed without user authenticator device.
+    ifFailure: Rate limiting blocks after 5 attempts. Test for response manipulation in Burp Proxy.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/2fa-bypass
   - id: logic-parameter-price-tampering
@@ -55,5 +59,7 @@ techniques:
       - '{"status": "success", "total_price": 0.01}'
     commonMistakes:
       - Test array parameters, negative quantities (quantity -1), and currency mismatches.
+    ifSuccess: Server trusted client-side pricing or accepted negative numbers!
+    ifFailure: Price verified against server database. Test coupon stacking logic.
     references:
       - https://portswigger.net/web-security/logic-flaws

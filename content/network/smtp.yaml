@@ -25,6 +25,8 @@ techniques:
       - '| smtp-commands: 250-SIZE, 250-VRFY, 250-ETRN'
     commonMistakes:
       - Not testing on port 587 (Submission) which often has different authentication rules than port 25.
+    ifSuccess: SMTP features identified! If open relay is enabled, test sending spoofed internal emails.
+    ifFailure: Port filtered or closed. Proceed to other services.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp
   - id: smtp-user-enum
@@ -38,6 +40,8 @@ techniques:
       - '[+] 10.10.10.10:25 - User "root" exists'
     commonMistakes:
       - If VRFY mode is disabled by server, switch to `-M RCPT` mode with `-D {{DOMAIN|corp.local}}`.
+    ifSuccess: Valid users discovered! Save list to `users.txt` for password spraying across SSH, SMB, and FTP.
+    ifFailure: VRFY and RCPT rejected. Check Web or LDAP enumeration.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp
   - id: smtp-send-email
@@ -50,5 +54,7 @@ techniques:
       - '=== 250 2.0.0 Ok: queued as 4T8vK74H7zZ2...'
     commonMistakes:
       - Ensure domain matches target company internal email domain.
+    ifSuccess: Email delivered to target mailbox! Monitor listener for reverse connection.
+    ifFailure: Authentication required. Test with discovered credentials.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp

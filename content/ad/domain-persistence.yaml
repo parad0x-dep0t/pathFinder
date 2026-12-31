@@ -8,6 +8,9 @@ triggers:
     - 88
     - 389
     - 445
+  requiresShell: true
+  os:
+    - windows
 tags:
   - persistence
   - skeleton-key
@@ -30,6 +33,8 @@ techniques:
     commonMistakes:
       - Requires DA / SYSTEM shell on the Domain Controller directly.
       - Resets on Domain Controller reboot.
+    ifSuccess: Master password `mimikatz` is now active for all domain users via NTLM and Kerberos.
+    ifFailure: LSASS protected by RunAsPPL or EDR blocked in-memory patching.
     why: Patching LSASS on the DC adds a master password accepted alongside every account’s real password, so the attacker can authenticate as anyone until the DC reboots.
     detection: Mimikatz misc::skeleton touches LSASS on a DC (a severe red flag); logons succeeding with a known skeleton password. Reboot clears it.
     references:
@@ -48,6 +53,8 @@ techniques:
       - 'VERBOSE: Adding Rights All on AdminSDHolder for {{USERNAME}}'
     commonMistakes:
       - Wait up to 60 minutes for SDProp process to cycle or force SDProp via LDAP trigger.
+    ifSuccess: Unprivileged user will automatically regain full control of all Protected Groups (Domain Admins, Enterprise Admins).
+    ifFailure: Insufficient permissions to modify AdminSDHolder container.
     why: SDProp re-stamps the AdminSDHolder ACL onto all protected groups hourly, so a backdoor ACE added there silently re-grants the attacker rights over Domain Admins every 60 minutes.
     detection: DACL writes to CN=AdminSDHolder (4662/5136) and unexpected ACEs reappearing on protected objects after SDProp runs.
     references:
@@ -66,6 +73,8 @@ techniques:
       - Password for DSRM Administrator account synchronized successfully
     commonMistakes:
       - Must set `DsrmAdminLogonBehavior=2` in registry or DSRM login is only allowed when booting into DSRM safe mode.
+    ifSuccess: DSRM admin backdoor active. Authenticate via `evil-winrm -u Administrator -H <HASH> -i <DC_IP>`.
+    ifFailure: Registry modification restricted by local policy.
     why: The DC’s local DSRM admin can be synced to a known password and allowed network logon, giving a stealthy local-admin backdoor on the DC that survives domain password changes.
     detection: Registry change to DsrmAdminLogonBehavior and DSRM-account network logons (4624) on a DC — both highly abnormal.
     references:
@@ -84,6 +93,8 @@ techniques:
       - sIDHistory modified successfully
     commonMistakes:
       - Requires domain trust or schema-level privileges if done across trusts.
+    ifSuccess: Target standard user now possesses Domain Admin token privileges when logging in!
+    ifFailure: DC Auditing or protected account restriction.
     why: A token includes SIDs from sIDHistory, so injecting the Domain Admins SID (…-512) into a low-priv account grants DA rights invisibly without group membership.
     detection: sIDHistory modified on a normal user (4765/4766, or 5136 on the attribute) — SID history additions outside a real migration are suspect.
     references:

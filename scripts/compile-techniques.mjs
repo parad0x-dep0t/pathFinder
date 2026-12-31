@@ -95,6 +95,8 @@ const TechniqueSchema = z
     whatToLookFor: z.array(z.string()).optional(),
     expectedOutput: z.array(z.string()).optional(),
     commonMistakes: z.array(z.string()).optional(),
+    ifSuccess: z.string().optional(),
+    ifFailure: z.string().optional(),
     references: z.array(z.string()).optional(),
     tags: z.array(z.string()).optional(),
   })

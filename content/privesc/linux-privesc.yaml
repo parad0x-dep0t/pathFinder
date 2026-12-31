@@ -3,7 +3,10 @@ title: Linux Local Privilege Escalation
 kind: service
 category: privesc
 description: Comprehensive methodology for escalating privileges on compromised Linux machines. Covers sudo rights, SUID binaries, docker group socket escapes, capabilities, writable cron jobs, and unshadow.
-triggers: {}
+triggers:
+  requiresShell: true
+  os:
+    - linux
 tags:
   - linux
   - privesc
@@ -23,6 +26,8 @@ techniques:
       - '    (ALL : ALL) NOPASSWD: /usr/bin/find'
     commonMistakes:
       - Not checking GTFOBins (https://gtfobins.github.io/) for allowed sudo binary bypasses.
+    ifSuccess: 'Sudo command found! Look up binary on GTFOBins: `sudo find . -exec /bin/sh \; -quit` to get root.'
+    ifFailure: Password required or no sudo rights. Proceed to SUID binary discovery.
     why: Misconfigured sudo rules (NOPASSWD, wildcards, GTFOBins-able binaries) let an unprivileged user run commands as root.
     detection: sudo invocations are logged; unusual binaries run via sudo or repeated "sudo -l" are detectable with auditd.
     references:
@@ -43,6 +48,8 @@ techniques:
       - '-rwsr-xr-x 1 root root 124312 May 10 2023 /usr/local/bin/custom_backup'
     commonMistakes:
       - Ignoring non-standard custom binaries in `/opt/`, `/tmp/`, or `/usr/local/bin/`.
+    ifSuccess: Custom SUID found! Run `strings <binary>` or `ltrace <binary>` to inspect for unquoted path hijacking.
+    ifFailure: Only standard SUID binaries found. Check capabilities and group memberships.
     why: SUID binaries run as their owner (often root); a GTFOBins-listed SUID binary can be coerced into spawning a root shell.
     detection: auditd/execve logs show a non-root user executing a SUID binary that then spawns a shell — a strong escalation signal.
     references:
@@ -63,6 +70,8 @@ techniques:
       - '# cat /root/root.txt'
     commonMistakes:
       - If alpine image is missing locally, run `docker images` to find any pre-installed container image.
+    ifSuccess: Immediate root access achieved inside host root filesystem mount!
+    ifFailure: User not in docker group. Check LXD or capabilities.
     why: 'Membership in the docker group is root-equivalent: you can mount the host filesystem into a container and chroot into it as root.'
     detection: docker run with a host bind-mount of "/" from an interactive user — a high-fidelity container-escape indicator.
     references:
@@ -82,6 +91,8 @@ techniques:
       - /usr/bin/tar = cap_dac_read_search+ep
     commonMistakes:
       - Not checking GTFOBins Capabilities section for binary bypasses.
+    ifSuccess: 'Exploitable capability found! E.g. python3: `/usr/bin/python3 -c "import os; os.setuid(0); os.system(''/bin/bash'')"` gives root.'
+    ifFailure: No custom capabilities. Proceed to cron job and writable path inspection.
     why: File capabilities (e.g. cap_setuid) grant slices of root power to specific binaries that can then be abused for a full root shell.
     detection: Rare in baseline; execution of a capability-bearing binary followed by a UID change is auditable.
     references:

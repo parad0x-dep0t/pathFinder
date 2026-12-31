@@ -28,6 +28,8 @@ techniques:
       - '{{TARGET_URL}} [200 OK] Apache[2.4.41], Bootstrap, HTTPServer[Ubuntu Linux], PHP[7.4.3], Title[Welcome]'
     commonMistakes:
       - Not inspecting raw HTTP response headers for internal framework details (e.g. `X-Powered-By`).
+    ifSuccess: Identified web stack! Check for known CVEs for the specific CMS/framework versions.
+    ifFailure: Generic response. Proceed to directory and virtual host discovery.
     why: Response headers, cookies, and body fingerprints reveal the server, framework, and CMS — mapping the attack surface to known CVEs.
     detection: Passive to the app, but a WAF sees the tool User-Agent and an unusual single request with no browser asset follow-up.
     references:
@@ -49,6 +51,8 @@ techniques:
       - 'api                   [Status: 200, Size: 520]'
     commonMistakes:
       - Not fuzzing file extensions (`-e .php,.txt,.bak,.json`); hidden backup files are high-value targets.
+    ifSuccess: Discovered hidden paths! Browse to discovered endpoints and inspect source code.
+    ifFailure: No directories found. Test alternative wordlists (e.g. `common.txt` or `directory-list-2.3-medium.txt`).
     why: Web servers return distinguishable status/size for existing vs missing paths, so a wordlist reveals hidden endpoints, backups, and admin panels.
     detection: Hundreds/thousands of 404s from one IP in seconds — trivially rate-limited or WAF-blocked.
     references:
@@ -67,6 +71,8 @@ techniques:
       - 'portal   [Status: 200, Size: 3410, Words: 280]'
     commonMistakes:
       - Forgetting to add newly discovered virtual hosts to `/etc/hosts` on your attacking machine.
+    ifSuccess: Virtual host found! Add to `/etc/hosts` and scan the newly mapped application.
+    ifFailure: No virtual hosts configured. Proceed to parameter fuzzing and web vulnerability testing.
     why: One IP can host many sites keyed on the Host header; fuzzing it surfaces internal/dev vhosts not resolvable in public DNS.
     detection: Many requests to the same IP with varying Host headers and identical paths — an unusual header-fuzzing fingerprint.
     references:
@@ -86,6 +92,8 @@ techniques:
       - 'file     [Status: 200, Size: 1800, Words: 120]'
     commonMistakes:
       - Testing only GET requests; some parameters are only processed via POST body.
+    ifSuccess: Input parameter found! Test for LFI (`?page=`), Command Injection (`?cmd=`), and SQLi (`?id=`).
+    ifFailure: No parameters found. Inspect JavaScript source files for client-side API endpoints.
     why: Hidden GET/POST parameters change app behaviour (debug, admin, injection sinks); reflected length/behaviour differences reveal them.
     detection: Repeated requests to one endpoint with rotating parameter names — anomalous versus normal user traffic.
     references:

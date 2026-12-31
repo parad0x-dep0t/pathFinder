@@ -3,7 +3,10 @@ title: Windows Privileged Groups & Token Exploitation
 kind: service
 category: privesc
 description: 'Methodology for escalating privileges via specialized Windows built-in groups and user rights: Backup Operators, DNSAdmins, Server Operators, Print Operators, and SeDebugPrivilege.'
-triggers: {}
+triggers:
+  requiresShell: true
+  os:
+    - windows
 tags:
   - windows
   - privesc
@@ -22,6 +25,8 @@ techniques:
       - The operation completed successfully.
     commonMistakes:
       - Download `sam.hive` and `system.hive` to Kali and dump with `impacket-secretsdump -sam sam.hive -system system.hive LOCAL`.
+    ifSuccess: Local Administrator NTLM hashes extracted! Use Pass-the-Hash to login.
+    ifFailure: If on Domain Controller, use `diskshadow` or `robocopy /b` to copy `C:\Windows\NTDS\ntds.dit`.
     references:
       - https://lolbas-project.github.io/
   - id: win-dnsadmins-dll
@@ -35,6 +40,8 @@ techniques:
       - 'SERVICE_NAME: DNS | STATE: RUNNING'
     commonMistakes:
       - Host payload DLL on an unauthenticated SMB share (e.g. `impacket-smbserver share /tmp -smb2support`).
+    ifSuccess: DNS Server restarted and loaded your DLL as NT AUTHORITY\SYSTEM!
+    ifFailure: Access denied stopping DNS. Server might reboot on schedule or wait for admin.
     references:
       - https://lolbas-project.github.io/
   - id: win-sedebug-lsass
@@ -48,6 +55,8 @@ techniques:
       - '[+] Dump count reached: Dump 1 complete.'
     commonMistakes:
       - On Kali, parse the dump with `pypykatz lsa minidump lsass.dmp`.
+    ifSuccess: LSASS dumped! Extracted cleartext passwords and Kerberos tickets.
+    ifFailure: Windows Defender or PPL (Protected Process Light) blocking LSASS access. Use Task Manager GUI dump or Nanodump.
     references:
       - https://lolbas-project.github.io/
   - id: win-server-operators-service
@@ -61,5 +70,7 @@ techniques:
       - '[SC] StartService SUCCESS'
     commonMistakes:
       - Put spaces after `binPath=` (e.g. `binPath= "..."`).
+    ifSuccess: User added to Administrators! Open new shell with administrative privileges.
+    ifFailure: Service disabled. Try alternate services like `Fax`, `Spooler`, or `WerSvc`.
     references:
       - https://lolbas-project.github.io/

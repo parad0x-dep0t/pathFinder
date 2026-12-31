@@ -23,6 +23,8 @@ techniques:
       - 'debug1: Authentications that can continue: publickey,password'
     commonMistakes:
       - Assuming SSH password auth is enabled without testing PreferredAuthentications.
+    ifSuccess: Identified exact OpenSSH version and allowed authentication types.
+    ifFailure: Connection timed out. Verify network reachability or port forwarding.
     why: The SSH banner and auth-method list reveal version (→ CVEs) and whether password, key, or keyboard-interactive auth is permitted.
     detection: A connect that negotiates then disconnects before auth — benign-looking but visible in auth logs as an aborted session.
     references:
@@ -41,6 +43,8 @@ techniques:
       - '[+] SSH {{TARGET}}:22 ({{USERNAME}}:{{PASSWORD}}) - Logged in successfully'
     commonMistakes:
       - Locking out accounts by spraying without verifying domain/local lockout policies.
+    ifSuccess: 'Valid SSH credentials! Log in with interactive shell: `ssh {{USERNAME}}@{{TARGET}}`.'
+    ifFailure: Login failed. Check if user requires private key auth instead of password.
     why: SSH often lacks lockout, so spraying one password across users catches weak credentials with low risk of locking accounts.
     detection: Many "Failed password" entries in auth.log/journald from one IP — fail2ban and SOC rules key on exactly this.
     references:
@@ -60,6 +64,8 @@ techniques:
       - '{{USERNAME}}@hostname:~$'
     commonMistakes:
       - Forgetting `chmod 600 id_rsa`; OpenSSH will reject keys with broad permissions.
+    ifSuccess: Foothold established! Stabilize TTY and proceed to Linux privilege escalation.
+    ifFailure: Key passphrase requested or key format invalid. Convert/crack with ssh2john.
     why: A recovered private key authenticates without a password; key-based auth is trusted and rarely alerted on.
     detection: Accepted publickey logon — blends in unless the source IP or key fingerprint is unexpected for that account.
     references:
@@ -79,6 +85,8 @@ techniques:
       - passphrase123    (id_rsa)
     commonMistakes:
       - Using full wordlist before checking rockyou.txt or candidate passwords found in notes.
+    ifSuccess: Passphrase cracked! Use cracked passphrase with `ssh -i id_rsa {{USERNAME}}@{{TARGET}}`.
+    ifFailure: Passphrase not in wordlist. Check for custom company password mutations.
     why: An encrypted private key is only as strong as its passphrase; ssh2john extracts a crackable hash so a weak passphrase is recovered offline, turning a looted key file into working access.
     detection: Entirely offline — invisible to the target. The subsequent successful key login is the only server-side artifact.
     references:

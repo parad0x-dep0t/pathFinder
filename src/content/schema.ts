@@ -138,6 +138,10 @@ export interface Technique {
 
   expectedOutput?: string[];
   commonMistakes?: string[];
+  /** Branch hint shown after the step on success. */
+  ifSuccess?: string;
+  /** Branch hint shown after the step on failure. */
+  ifFailure?: string;
   references?: string[];
   tags?: string[];
 }

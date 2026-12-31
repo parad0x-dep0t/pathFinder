@@ -29,6 +29,8 @@ techniques:
       - '[+] Compressing output into bloodhound_TIMESTAMP.zip'
     commonMistakes:
       - Ensure DNS resolution for domain FQDN or specify `-ns <DC_IP>` and `-dc <DC_IP>`.
+    ifSuccess: BloodHound ZIP archive generated. Import into Neo4j/BloodHound GUI for graph analysis.
+    ifFailure: LDAP authentication failed or LDAPS required. Check credentials or try `-s` for SSL LDAP.
     why: One set of domain creds can read the directory’s users, groups, ACLs, sessions, and trusts over LDAP/SMB; collecting it all builds the graph that reveals non-obvious privilege paths.
     detection: Bulk LDAP queries and SMB session enumeration (NetSessionEnum) across many hosts from one source in a short window.
     references:
@@ -50,6 +52,8 @@ techniques:
       - '[*] SharpHound Enumeration Completed. Zip file written to C:\Windows\Temp\bh_data.zip'
     commonMistakes:
       - Windows Defender may block SharpHound. Use memory injection, PowerShell reflection, or obfuscated builds.
+    ifSuccess: Comprehensive session and group relationship data extracted. Transfer `bh_data.zip` to attacker system.
+    ifFailure: Antivirus intercepted or restricted user cannot query domain. Check Defender logs.
     why: Run from a domain host, SharpHound gathers session and local-group data that remote collection misses, completing the attack graph with who-is-logged-on-where.
     detection: SharpHound’s signature burst of LDAP + SAMR + NetSessionEnum/NetLocalGroup calls fanned across the domain; EDR flags the collector itself.
     references:
@@ -68,6 +72,8 @@ techniques:
       - Shortest graph path displayed linking compromised user to Domain Admins group via intermediate hops.
     commonMistakes:
       - BloodHound node names are uppercase (e.g. `USER@DOMAIN.LOCAL`).
+    ifSuccess: Actionable attack path identified! Execute specific ACL abuse or session takeover.
+    ifFailure: No direct path from current user. Expand search to all Kerberoastable or AS-REP roastable accounts.
     why: BloodHound models AD as a graph, so Cypher shortest-path queries turn a mesh of rights into a concrete chain from your foothold to Domain Admin, DCSync, or unconstrained delegation.
     detection: Purely offline analysis of already-collected data — no target-side footprint.
     references:
@@ -86,6 +92,8 @@ techniques:
       - '[+] Successfully added user to group: Domain Admins'
     commonMistakes:
       - Ensure you have write permission on the target group object or WriteDacl.
+    ifSuccess: Current user added to Domain Admins! Relog or request new TGT.
+    ifFailure: Insufficient permissions. Check BlooHound for intermediary objects (e.g. nested group memberships).
     why: 'GenericAll/WriteDacl over an object is effectively ownership: you can reset its password, add it to a group, or write shadow credentials — converting an ACL edge into account takeover.'
     detection: Password resets (4724), group membership changes (4728/4732/4756), or DACL writes (4662/5136) by an account that has no business making them.
     references:

@@ -22,5 +22,7 @@ techniques:
       - Received 2602 bytes in 0.1 seconds
     commonMistakes:
       - TFTP runs on UDP; ensure your firewall allows outbound UDP traffic.
+    ifSuccess: Files downloaded! Inspect configs, passwords, and private SSH keys.
+    ifFailure: File not found. Try wordlist fuzzing for filenames with `nmap -sU -p 69 --script tftp-enum {{TARGET}}`.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/69-udp-tftp

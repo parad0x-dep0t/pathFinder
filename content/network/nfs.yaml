@@ -25,6 +25,8 @@ techniques:
       - /home/developer *
     commonMistakes:
       - If `showmount` fails, scan with `nmap -sV -p 111,2049 --script nfs-showmount,nfs-ls {{TARGET}}`.
+    ifSuccess: NFS shares identified! Proceed to mount the exported directory locally.
+    ifFailure: No exports shared or filtered. Check firewall rules.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/nfs-service-pentesting
   - id: nfs-mount-share
@@ -37,6 +39,8 @@ techniques:
       - '[NFS share mounted to /mnt/target_nfs]'
     commonMistakes:
       - Forgetting `-o nolock`; older NFS servers hang without nolock option over VPN.
+    ifSuccess: NFS mounted! Browse `/mnt/target_nfs` and search for id_rsa, database dumps, and credentials.
+    ifFailure: Permission denied (access restricted by IP). Check other interfaces or subnet IPs.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/nfs-service-pentesting
   - id: nfs-root-squash-privesc
@@ -49,5 +53,7 @@ techniques:
       - '-rwsr-sr-x 1 root root /mnt/target_nfs/rootbash'
     commonMistakes:
       - On the target machine, execute with `./rootbash -p` to preserve root SUID privileges.
+    ifSuccess: SUID binary written! On target run `/path/to/share/rootbash -p` for instant root shell.
+    ifFailure: Root squashed (nobody:nogroup). Check for user UID spoofing (`useradd -u <target_uid>`).
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/nfs-service-pentesting

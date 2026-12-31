@@ -27,5 +27,7 @@ techniques:
       - <root><name>root:x:0:0:root:/root:/bin/bash...</name></root>
     commonMistakes:
       - On Windows targets, query `file:///c:/windows/system32/drivers/etc/hosts`.
+    ifSuccess: System files disclosed! Read application source code and credentials.
+    ifFailure: Response does not reflect entity value. Test Blind Out-of-Band XXE.
     references:
       - https://portswigger.net/web-security/xxe

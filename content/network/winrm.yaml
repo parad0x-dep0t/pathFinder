@@ -23,6 +23,8 @@ techniques:
       - '[+] WINRM {{TARGET}}:5985 (name:WIN-SERVER) (Pwn3d!)'
     commonMistakes:
       - Assuming WinRM is only for Administrators; users in `Remote Management Users` group can also log in.
+    ifSuccess: WinRM access confirmed! Launch interactive shell with Evil-WinRM.
+    ifFailure: WinRM authentication failed or user lacks remote management permissions.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/5985-5986-pentesting-winrm
   - id: winrm-evil-shell
@@ -35,6 +37,8 @@ techniques:
       - '*Evil-WinRM* PS C:\Users\{{USERNAME}}\Documents>'
     commonMistakes:
       - Not testing Pass-the-Hash with `-H {{HASH}}` if only NTLM hash is known.
+    ifSuccess: Interactive shell acquired! Proceed to Windows privilege escalation triage.
+    ifFailure: Connection rejected. Try SSL mode with `-s` if port 5986 is open.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/5985-5986-pentesting-winrm
   - id: winrm-pth-shell
@@ -47,5 +51,7 @@ techniques:
       - '*Evil-WinRM* PS C:\Users\Administrator\Documents>'
     commonMistakes:
       - Supplying the full `LM:NTLM` string; Evil-WinRM requires only the 32-character NTLM hash part.
+    ifSuccess: Administrator access confirmed via Pass-the-Hash!
+    ifFailure: UAC remote restrictions blocking Local Admin. Check `LocalAccountTokenFilterPolicy`.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/5985-5986-pentesting-winrm

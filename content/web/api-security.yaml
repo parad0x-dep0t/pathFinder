@@ -32,6 +32,8 @@ techniques:
       - '[200] http://{{TARGET}}:{{PORT|80}}/swagger/v1/swagger.json'
     commonMistakes:
       - Always test alternate API prefixes like /api, /rest, /graphql, /v1, /v2, /internal/api.
+    ifSuccess: API endpoints or Swagger documentation identified! Review API definitions for authentication schemas.
+    ifFailure: No common routes discovered. Inspect client-side JavaScript files for hidden API paths.
     references:
       - https://github.com/assetnote/kiterunner
       - https://portswigger.net/web-security/api-testing
@@ -45,6 +47,8 @@ techniques:
       - '{"data": {"__schema": {"types": [{"name": "User", "fields": [...]}]}}}'
     commonMistakes:
       - 'Try common GraphQL endpoints if /graphql fails: /api/graphql, /v1/graphql, /query, /api.'
+    ifSuccess: Schema dump obtained! Analyze types and mutations for unauthorized actions (e.g. deleteUser, updateRole).
+    ifFailure: Introspection disabled by configuration. Try field suggestion fuzzing with clairvoyance or inql.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/graphql
   - id: api-jwt-tampering-none-alg
@@ -58,6 +62,8 @@ techniques:
       - '{{JWT_TOKEN}}:secret123'
     commonMistakes:
       - 'When testing alg: none, try none, None, NONE, and nOnE with empty signature trailing dot (header.payload.).'
+    ifSuccess: Signature bypassed or HMAC key cracked! Forge token with role admin, is_admin true.
+    ifFailure: Server strictly verifies RS256/ES256 signatures. Check JWKS injection or key confusion attacks.
     references:
       - https://github.com/ticarpi/jwt_tool
       - https://portswigger.net/web-security/jwt
@@ -71,5 +77,7 @@ techniques:
       - '{"id": 1, "username": "admin", "email": "admin@corp.local", "role": "superadmin"}'
     commonMistakes:
       - If integer IDs are rejected, test GUIDs, email addresses, or base64 decoded parameters.
+    ifSuccess: Unauthorized access to other users data confirmed (BOLA)!
+    ifFailure: Endpoint enforces strict ownership checks. Test PUT/DELETE methods for mutation bypasses.
     references:
       - https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/

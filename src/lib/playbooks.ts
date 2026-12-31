@@ -1,5 +1,13 @@
-import { Playbook } from '@/types';
-import compiledPlaybooks from './generatedPlaybooks.json';
+import { Playbook, PlaybookStep, StepPhase, TargetOS } from '@/types';
+import { PLAYBOOKS as UNIFIED_PLAYBOOKS } from '@/lib/techniques.generated';
+import type { Technique, TechniquePhase } from '@/content/schema';
+
+/**
+ * Legacy playbook API, now an adapter over the unified content library
+ * (src/lib/techniques.generated.ts). Service-kind playbooks are projected back
+ * into the historical Playbook/PlaybookStep shape so existing views keep working
+ * while there is a single source of truth in content/.
+ */
 
 const categoryOrder: Record<string, number> = {
   network: 1,
@@ -9,6 +17,49 @@ const categoryOrder: Record<string, number> = {
   'post-exploitation': 5,
   passwords: 6,
 };
+
+// Unified phase -> legacy StepPhase (service playbooks only ever use these five).
+const PHASE_TO_STEP: Record<TechniquePhase, StepPhase> = {
+  recon: 'reconnaissance',
+  enumeration: 'enumeration',
+  foothold: 'exploitation',
+  credentials: 'exploitation',
+  privesc: 'privesc',
+  lateral: 'post-exploitation',
+  'post-exploitation': 'post-exploitation',
+  reporting: 'post-exploitation',
+};
+
+function toStep(t: Technique): PlaybookStep {
+  return {
+    id: t.id,
+    title: t.title,
+    phase: PHASE_TO_STEP[t.phase],
+    purpose: t.purpose || '',
+    command: t.commands[0]?.cmd || '',
+    expected_output: t.expectedOutput || [],
+    common_mistakes: t.commonMistakes || [],
+    ...(t.ifSuccess ? { if_success: t.ifSuccess } : {}),
+    ...(t.ifFailure ? { if_failure: t.ifFailure } : {}),
+    ...(t.references ? { references: t.references } : {}),
+  };
+}
+
+function toPlaybook(p: (typeof UNIFIED_PLAYBOOKS)[number]): Playbook {
+  const os = p.triggers.os?.[0] as TargetOS | undefined;
+  return {
+    id: p.id,
+    name: p.title,
+    category: (p.category || 'network') as Playbook['category'],
+    description: p.description || '',
+    port_triggers: p.triggers.ports || [],
+    ...(p.triggers.services ? { service_triggers: p.triggers.services } : {}),
+    ...(p.triggers.requiresShell ? { requires_shell: true } : {}),
+    ...(os ? { target_os: os } : {}),
+    tags: p.tags || [],
+    steps: p.techniques.map(toStep),
+  };
+}
 
 function sortPlaybooks(list: Playbook[]): Playbook[] {
   return [...list].sort((a, b) => {
@@ -25,7 +76,9 @@ function sortPlaybooks(list: Playbook[]): Playbook[] {
   });
 }
 
-export const PLAYBOOKS: Playbook[] = sortPlaybooks(compiledPlaybooks as Playbook[]);
+const RECONSTRUCTED: Playbook[] = UNIFIED_PLAYBOOKS.filter((p) => p.kind === 'service').map(toPlaybook);
+
+export const PLAYBOOKS: Playbook[] = sortPlaybooks(RECONSTRUCTED);
 
 export function getPlaybookById(id: string): Playbook | undefined {
   return PLAYBOOKS.find((p) => p.id === id);

@@ -26,6 +26,8 @@ techniques:
       - 'AccountType: Service  | Name: svc_sql   | Delegation: Constrained (msDS-AllowedToDelegateTo: cifs/DC.corp.local)'
     commonMistakes:
       - Accounts configured for Unconstrained delegation will store incoming user TGTs in LSASS.
+    ifSuccess: Delegation accounts identified! Select appropriate attack vector below.
+    ifFailure: No classic delegation configured. Test Resource-Based Constrained Delegation (RBCD).
     why: Delegation lets one account act for others; unconstrained/constrained/RBCD flags on accounts mark pre-built impersonation paths, so enumerating them finds the shortest route to privileged tickets.
     detection: Targeted LDAP queries for userAccountControl delegation bits and msDS-AllowedToDelegateTo — reconnaissance, low on its own.
     references:
@@ -46,6 +48,8 @@ techniques:
       - '[*] Saving ticket in Administrator.ccache'
     commonMistakes:
       - '`MachineAccountQuota` in Active Directory must be greater than 0.'
+    ifSuccess: 'Administrator ticket saved to `Administrator.ccache`! Inject ticket: `export KRB5CCNAME=Administrator.ccache && impacket-wmiexec -k -no-pass {{TARGET_COMPUTER}}`.'
+    ifFailure: Write permission missing on target computer object.
     why: Writing msDS-AllowedToActOnBehalfOfOtherIdentity on a target to a machine account you control lets S4U impersonate any user to that host — a WriteProperty becomes local admin.
     detection: A new machine account (4741) plus a write to msDS-AllowedToActOnBehalfOfOtherIdentity (5136), then S4U ticket requests at the DC.
     references:
@@ -67,6 +71,8 @@ techniques:
       - '[*] Saving ticket in Administrator.ccache'
     commonMistakes:
       - Account must have `TRUSTED_TO_AUTHENTICATE_FOR_DELEGATION` (Protocol Transition) or require forwardable TGT.
+    ifSuccess: Service ticket forged! Use with `export KRB5CCNAME=Administrator.ccache && impacket-psexec -k -no-pass {{TARGET}}`.
+    ifFailure: Account not allowed to delegate to target SPN.
     why: Constrained delegation with protocol transition (S4U2Self + S4U2Proxy) lets a service request a ticket for any user to its allowed SPN, so a compromised delegated account impersonates Domain Admin.
     detection: S4U2Self/S4U2Proxy TGS exchanges (4769) where the requester impersonates a privileged user it never interacts with normally.
     references:

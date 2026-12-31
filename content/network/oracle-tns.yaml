@@ -22,6 +22,8 @@ techniques:
       - '[+] Valid SIDs found: XE, ORCL'
     commonMistakes:
       - Without a valid SID, login attempts with sqlplus will fail.
+    ifSuccess: SID found! Proceed to password guessing with ODAT.
+    ifFailure: SID guesser returned 0 results. Try Metasploit `auxiliary/scanner/oracle/sid_enum`.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener
   - id: oracle-password-guess
@@ -34,5 +36,7 @@ techniques:
       - '[+] Valid credentials found on {{ORACLE_SID}}: scott/tiger (Normal), sys/change_on_install (SYSDBA)'
     commonMistakes:
       - Administrative logins often require the `as sysdba` flag.
+    ifSuccess: 'Valid credentials found! Connect with SQL*Plus: `sqlplus {{USERNAME}}/{{PASSWORD}}@{{TARGET}}:1521/{{ORACLE_SID}} as sysdba`.'
+    ifFailure: Default accounts disabled. Run `odat all -s {{TARGET}} -d {{ORACLE_SID}}` for full module audit.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener

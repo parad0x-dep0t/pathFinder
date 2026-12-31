@@ -26,6 +26,8 @@ techniques:
       - '[+] VALID USERNAME:   jdoe@corp.local'
     commonMistakes:
       - Not syncing your machine time with the Domain Controller (`sudo ntpdate {{TARGET}}`); Kerberos fails if clock skew > 5 mins.
+    ifSuccess: Valid users discovered! Save list to `users.txt` and proceed to AS-REP Roasting.
+    ifFailure: Clock skew error or domain unreachable. Ensure `/etc/hosts` has `{{TARGET}} {{DOMAIN}}`.
     why: The KDC replies differently for valid vs invalid principals (and pre-auth state), so AS-REQ probing confirms usernames without a password.
     detection: A flood of 4768 (TGT request) events with KDC pre-auth failures across many names from one host.
     references:
@@ -45,6 +47,8 @@ techniques:
       - $krb5asrep$23$svc_backup@corp.local:283a218...
     commonMistakes:
       - Forgetting to run this check before having credentials; AS-REP Roasting works completely unauthenticated.
+    ifSuccess: 'AS-REP hash extracted! Crack with Hashcat mode 18200: `hashcat -m 18200 asrep.hashes rockyou.txt`.'
+    ifFailure: No accounts with Pre-Auth disabled. Proceed to Kerberoasting once valid user credentials are obtained.
     why: Accounts with pre-authentication disabled return an AS-REP encrypted with the user key, which is crackable offline for the password.
     detection: 4768 requests with encryption downgrade / no pre-auth for roastable accounts. Honeypot accounts are a common trap here.
     references:
@@ -65,6 +69,8 @@ techniques:
       - $krb5tgs$23$*svc_sql*corp.local*...
     commonMistakes:
       - Not testing with domain-joined guest account if no user credentials are known.
+    ifSuccess: 'TGS hash captured! Crack with Hashcat mode 13100: `hashcat -m 13100 kerberoast.hashes rockyou.txt -r best64.rule`.'
+    ifFailure: No SPNs found or account credentials invalid. Check LDAP descriptions or SMB shares.
     why: Any authenticated user can request a service ticket (TGS) for an SPN; the ticket is encrypted with the service account hash and cracks offline.
     detection: 4769 TGS requests for many SPNs, often with RC4 (type 0x17) downgrade — the standard Kerberoasting alert.
     references:
@@ -86,6 +92,8 @@ techniques:
     commonMistakes:
       - 'If NetExec fails, fallback to standalone script: `python3 timeroast.py --dc-ip {{TARGET}} -r 500-2000 -outputfile timeroast.hashes`.'
       - W32Time uses UDP port 123; ensure UDP traffic to the DC is not filtered.
+    ifSuccess: 'MS-SNTP hash captured! Crack with Hashcat mode 31300: `hashcat -m 31300 timeroast.hashes rockyou.txt -r best64.rule`.'
+    ifFailure: Target DC does not support W32Time authentication or UDP port 123 is closed.
     why: W32Time’s MS-SNTP authenticates replies with an MD5 digest keyed on a computer account’s RC4 NT hash; querying by RID over UDP/123 returns crackable digests with zero credentials.
     detection: A spray of MS-SNTP authenticated time requests across many RIDs from one host over UDP/123 — unusual against a DC and rarely monitored.
     references:
@@ -108,6 +116,8 @@ techniques:
       - '[*] Opening interactive shell...'
     commonMistakes:
       - Using IP instead of Hostname/FQDN; Kerberos ticket verification strictly requires hostname matching.
+    ifSuccess: Administrator SYSTEM shell spawned via Kerberos ticket delegation!
+    ifFailure: Ticket expired or clock skew. Check ticket lifetime with `klist`.
     why: Kerberos trusts a valid TGT/TGS regardless of where it is used, so an exported ticket injected into a new session grants that identity.
     detection: Ticket use from an unexpected host/IP, logon type mismatches, and TGTs appearing without a preceding AS-REQ from that host.
     references:

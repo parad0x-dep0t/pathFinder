@@ -22,6 +22,8 @@ techniques:
       - '[*] FTP {{TARGET}}:21 (name:FTP) (success:True) (anonymous:True)'
     commonMistakes:
       - Not testing with an email string like `anonymous@corp.local` as the password.
+    ifSuccess: Anonymous access granted! Proceed to recursive file download and inspect sensitive documents.
+    ifFailure: Anonymous access rejected. Proceed to NSE vulnerability scans and credential spraying.
     why: Anonymous FTP is a legacy default that can expose uploads, backups, and web roots without authentication.
     detection: USER anonymous logins in FTP logs — low volume and easy to spot if anonymous access is supposed to be off.
     references:
@@ -41,6 +43,8 @@ techniques:
       - '|_ftp-vsftpd-backdoor: VULNERABLE: vsftpd 2.3.4 backdoor'
     commonMistakes:
       - Assuming passive mode is default; try active mode if data transfer hangs behind NAT.
+    ifSuccess: Identified exact FTP server version and configuration. Check for known CVE exploits.
+    ifFailure: No immediate vulnerabilities found. Proceed to credential bruteforcing or file download.
     why: NSE scripts fingerprint the exact daemon and probe for known backdoors (vsftpd 2.3.4, ProFTPD mod_copy) and bounce support, turning a banner into a concrete CVE path.
     detection: Scripted probes and crafted commands beyond a normal login; IDS signatures exist for the classic backdoor trigger strings.
     references:
@@ -60,6 +64,8 @@ techniques:
       - 'Downloaded: 12 files, 4.2M in 3s'
     commonMistakes:
       - Missing hidden dotfiles (e.g. `.backup`, `.env`, `.ssh/id_rsa`). Use `ls -la` inside interactive FTP.
+    ifSuccess: Files downloaded! Inspect source code, database configs, and backup archives for credentials.
+    ifFailure: Download blocked or empty folder. Test write permissions to see if web shell upload is possible.
     why: Anonymous or weak-cred FTP roots frequently expose source, backups, and dotfiles (.env, id_rsa) that hold reusable secrets — mirroring them enables offline credential hunting.
     detection: A single client pulling the entire tree in one burst — classic data-staging/exfil volume from one source.
     references:
@@ -78,6 +84,8 @@ techniques:
       - '[21][ftp] host: {{TARGET}}   login: admin   password: password123'
     commonMistakes:
       - Running too many threads (-t 16) causing server rate-limiting; stick to -t 4.
+    ifSuccess: Valid FTP credentials found! Log in and inspect private user home directories.
+    ifFailure: Bruteforce unsuccessful. Pivot to other open service ports.
     why: Plaintext FTP auth with no lockout lets a wordlist attack recover credentials quickly.
     detection: Rapid repeated 530 login failures from one source — trivial to rate-limit and alert on.
     references:

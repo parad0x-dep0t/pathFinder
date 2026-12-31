@@ -28,6 +28,8 @@ techniques:
       - '[+] [SMB] Hash: jdoe::CORP:8a3f...'
     commonMistakes:
       - Turn off `SMB = Off` and `HTTP = Off` in `/etc/responder/Responder.conf` if using ntlmrelayx instead.
+    ifSuccess: NetNTLMv2 hash captured! Crack with Hashcat mode 5600.
+    ifFailure: No broadcast traffic. Trigger artificial SMB traffic with `xp_dirtree` or browser UNC paths.
     why: When DNS fails, Windows falls back to LLMNR/NBT-NS broadcasts; answering them makes victims authenticate to you, yielding NetNTLMv2 hashes to crack or relay.
     detection: Rogue LLMNR/NBT-NS responses on the subnet; defenders plant honey-names and alert on any answer (LLMNR should be off).
     references:
@@ -49,6 +51,8 @@ techniques:
       - '[+] Dumping DC hashes: Administrator:500:aad3b4...:31d6cfe0...:::'
     commonMistakes:
       - Standard user must have permission to create a machine account (`MachineAccountQuota` > 0).
+    ifSuccess: Full Domain Controller takeover! Dumped all domain credentials.
+    ifFailure: Domain Controller is patched (post-Nov 2021 update). Test AD CS or DCSync.
     why: CVE-2021-42278/42287 abuse sAMAccountName spoofing so a renamed machine account yields a TGS as the DC, escalating from any domain user to DA without admin rights (unpatched DCs).
     detection: Machine account sAMAccountName changes (4781/4662) and TGS requests resolving to the DC name — the patched KDC rejects the mismatch.
     references:
@@ -68,6 +72,8 @@ techniques:
       - '[*] Got certificate (base64): MIIE...'
     commonMistakes:
       - Request TGT with `gettgtpkinit.py` using the base64 certificate to get DC Kerberos ticket.
+    ifSuccess: Domain Controller certificate acquired! Generate Golden Ticket with krbtgt.
+    ifFailure: EPA (Extended Protection for Authentication) enabled on AD CS or MS-EFSRPC filtered.
     why: MS-EFSRPC coercion forces the DC to authenticate to you; relaying that NTLM to AD CS Web Enrollment issues a DC certificate, which PKINIT turns into the DC’s TGT (ESC8).
     detection: Unexpected EFSRPC calls to a DC and NTLM relay to the CA HTTP enrollment endpoint; a DC-account cert request from an odd host is the giveaway.
     references:

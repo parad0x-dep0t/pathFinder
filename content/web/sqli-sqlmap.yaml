@@ -29,6 +29,8 @@ techniques:
       - 'Set-Cookie: session=eyJ...'
     commonMistakes:
       - 'Not testing comment variations for different database engines: MySQL (`-- -`, `#`), MSSQL (`--`), SQLite (`--`).'
+    ifSuccess: Bypassed authentication! Use session cookie in browser to access admin dashboard.
+    ifFailure: Login failed. Try manual UNION-based SQLi discovery.
     references:
       - https://portswigger.net/web-security/sql-injection
   - id: sqli-union-columns
@@ -41,6 +43,8 @@ techniques:
       - Unknown column 5 in order clause (Means query has exactly 4 columns)
     commonMistakes:
       - Column indexing is 1-based; if ORDER BY 5 errors but ORDER BY 4 succeeds, you have 4 columns.
+    ifSuccess: Column count identified! Proceed to UNION SELECT banner and credential dumping.
+    ifFailure: No error returned. Test boolean-based blind or time-based blind SQLi.
     references:
       - https://portswigger.net/web-security/sql-injection
   - id: sqli-sqlmap-dump
@@ -54,6 +58,8 @@ techniques:
       - 'Database: app_db | Table: users | 2 entries dumped'
     commonMistakes:
       - Not passing session cookies with `--cookie` when scanning authenticated endpoints.
+    ifSuccess: Database dumped! Extract password hashes and crack with Hashcat.
+    ifFailure: WAF blocking SQLMap requests. Add `--tamper=space2comment,between` flags.
     references:
       - https://portswigger.net/web-security/sql-injection
   - id: sqli-os-shell
@@ -67,5 +73,7 @@ techniques:
       - os-shell> whoami
     commonMistakes:
       - Requires writable directory permission in webroot or database administrative privileges.
+    ifSuccess: Operating system shell spawned! Proceed to privilege escalation.
+    ifFailure: File write permission denied. Manually inspect extracted database credentials.
     references:
       - https://portswigger.net/web-security/sql-injection

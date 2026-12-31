@@ -31,6 +31,8 @@ techniques:
       - '[!] 3 vulnerabilities found for plugin: wp-file-manager'
     commonMistakes:
       - Free WPScan API tokens provide CVE descriptions. Without a token, only public component detection runs.
+    ifSuccess: Vulnerable plugin or user list found! Search Exploit-DB or spray passwords (`wpscan --passwords rockyou.txt`).
+    ifFailure: WordPress not detected or XML-RPC blocked.
     references:
       - https://github.com/wpscanteam/wpscan
   - id: cms-tomcat-war-upload
@@ -43,6 +45,8 @@ techniques:
       - OK - Deployed application at context path [/shell]
     commonMistakes:
       - Tomcat manager requires `manager-gui` or `manager-script` role.
+    ifSuccess: Reverse shell deployed! Trigger with `curl http://{{TARGET}}:{{PORT|8080}}/shell/` with a netcat listener running on port 4444.
+    ifFailure: Tomcat manager credentials invalid. Password spray `/manager/html` with `tomcat`, `admin`, `role1`, `root`.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/tomcat
   - id: cms-spring-boot-actuators
@@ -56,6 +60,8 @@ techniques:
       - Cleartext database credentials recovered from memory heapdump strings
     commonMistakes:
       - In `/actuator/env`, passwords are masked with `******`. Download `/actuator/heapdump` to recover the unmasked plaintext strings.
+    ifSuccess: Database credentials or application secrets recovered!
+    ifFailure: Actuators protected or disabled (`management.endpoints.web.exposure.include=none`).
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/spring-actuators
   - id: cms-jenkins-script-console-rce
@@ -69,5 +75,7 @@ techniques:
       - 'Result: jenkins'
     commonMistakes:
       - Requires CSRF crumb header if CSRF protection is enabled (`curl -s -u admin:password 'http://target:8080/crumbIssuer/api/json'`).
+    ifSuccess: Remote command execution achieved! Spawn reverse shell using Groovy socket wrapper.
+    ifFailure: Jenkins requires administrative authentication or script console disabled.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/jenkins

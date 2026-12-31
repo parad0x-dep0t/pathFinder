@@ -21,6 +21,8 @@ techniques:
       - 220 Service Ready / Welcome Banner / SSH-2.0-...
     commonMistakes:
       - Not pressing Enter or sending dummy text if the daemon waits for client hello.
+    ifSuccess: Banner received! Identify the daemon protocol (HTTP, SSH, SMTP, Redis) and assign the matching playbook.
+    ifFailure: No banner returned. Proceed to HTTP protocol probe.
     references:
       - https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network/
   - id: unknown-http-probe
@@ -35,6 +37,8 @@ techniques:
       - <!doctype html>
     commonMistakes:
       - 'If server returns 400 Bad Request / Plaintext sent to HTTPS port, the service is HTTPS: use `https://` instead.'
+    ifSuccess: Web application detected! Map this port to HTTP in Pathfinder to unlock all Web Exploitation playbooks.
+    ifFailure: Connection reset or empty reply. Test HTTPS / TLS handshake next.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web
   - id: unknown-https-probe
@@ -49,6 +53,8 @@ techniques:
       - 'subject: CN=internal.corp.local'
     commonMistakes:
       - Forgetting `-k` (insecure flag) to ignore self-signed CTF certificates.
+    ifSuccess: HTTPS service detected! Note certificate hostnames and add to `/etc/hosts`.
+    ifFailure: TLS handshake failed. Run aggressive Nmap script scan.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web
   - id: unknown-nmap-deep
@@ -62,5 +68,7 @@ techniques:
       - '|_http-title: Admin Portal'
     commonMistakes:
       - Running without `-Pn`; firewalls might drop ICMP echo requests.
+    ifSuccess: Identified exact daemon and version! Check for public exploits and CVEs.
+    ifFailure: Service unrecognized. Test with raw Python socket script or fuzz with generic fuzzers.
     references:
       - https://nmap.org/book/man-version-detection.html

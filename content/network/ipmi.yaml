@@ -23,6 +23,8 @@ techniques:
       - '| ipmi-version: IPMI-2.0, Dell iDRAC9, UserAuth: password, kgHash: default'
     commonMistakes:
       - IPMI runs on UDP; use `nmap -sU`.
+    ifSuccess: IPMI 2.0 detected! Proceed to RAKP hash dumping.
+    ifFailure: Port closed or not IPMI. Check other services.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/623-udp-ipmi
   - id: ipmi-dump-hashes
@@ -35,5 +37,7 @@ techniques:
       - '[+] {{TARGET}}:623 - Hash found: admin:4a8f9c...:83e01...'
     commonMistakes:
       - 'Test common default BMC accounts: `root`, `ADMIN`, `Administrator`, `calvin`.'
+    ifSuccess: 'RAKP hash dumped! Crack with Hashcat mode 7300: `hashcat -m 7300 ipmi.hashes rockyou.txt -O`.'
+    ifFailure: 'RAKP flaw mitigated. Test default vendor passwords: `root:calvin` (Dell) or `ADMIN:ADMIN` (Supermicro).'
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/623-udp-ipmi

@@ -25,6 +25,8 @@ techniques:
       - mail.corp.local. IN    A      10.10.10.51
     commonMistakes:
       - Not testing all discovered domain variants (e.g. `box.htb`, `corp.local`).
+    ifSuccess: Zone transfer succeeded! Add all discovered subdomains to `/etc/hosts` and target web apps.
+    ifFailure: AXFR transfer refused. Proceed to active subdomain and virtual host fuzzing.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns
   - id: dns-subdomain-fuzz
@@ -38,6 +40,8 @@ techniques:
       - 'dev   [Status: 302, Size: 240, Words: 18]'
     commonMistakes:
       - Forgetting `-fs` filter size flag; default response sizes will flood terminal with false positives.
+    ifSuccess: 'Subdomains discovered! Add to `/etc/hosts`: `echo "{{TARGET}} admin.{{DOMAIN}} dev.{{DOMAIN}}" >> /etc/hosts`.'
+    ifFailure: No new subdomains. Check standard HTTP web directories on port 80/443.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns
   - id: dns-records-query
@@ -51,5 +55,7 @@ techniques:
       - _kerberos._tcp.corp.local. IN SRV 0 100 88 dc.corp.local.
     commonMistakes:
       - Skipping SRV records which identify Domain Controllers, Kerberos, and LDAP servers.
+    ifSuccess: Discovered critical internal services and Active Directory domain controllers.
+    ifFailure: No additional records. Continue to HTTP or Active Directory enumeration.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns

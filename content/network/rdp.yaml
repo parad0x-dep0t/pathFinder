@@ -23,6 +23,8 @@ techniques:
       - '| rdp-ntlm-info: Target_Name: CORP, NetBIOS_Domain_Name: CORP'
     commonMistakes:
       - If NLA (Network Level Authentication) is disabled, target might be vulnerable to older RDP exploits.
+    ifSuccess: RDP settings identified! Note whether NLA is enforced.
+    ifFailure: Port filtered. Check firewall.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-rdp
   - id: rdp-xfreerdp-connect
@@ -35,6 +37,8 @@ techniques:
       - '[Connected to Windows Graphical Desktop - Mounted drive accessible via \\tsclient\share]'
     commonMistakes:
       - Inside the Windows RDP session, access your mounted Kali `/tmp` folder at `\\tsclient\share` in File Explorer.
+    ifSuccess: Full interactive graphical Windows desktop acquired!
+    ifFailure: Connection refused or credentials invalid. Test Pass-the-Hash with Restricted Admin.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-rdp
   - id: rdp-pth-restricted-admin
@@ -47,5 +51,7 @@ techniques:
       - '[Connected to Administrator Desktop via Restricted Admin Mode]'
     commonMistakes:
       - Requires `DisableRestrictedAdmin` registry key set to `0` (or enabled via `reg add HKLM\System\CurrentControlSet\Control\Lsa /v DisableRestrictedAdmin /t REG_DWORD /d 0 /f`).
+    ifSuccess: Administrator RDP session established via Pass-the-Hash!
+    ifFailure: Restricted Admin mode disabled on host. Use `evil-winrm -H {{HASH}}` instead.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-rdp

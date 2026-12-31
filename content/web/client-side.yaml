@@ -28,6 +28,8 @@ techniques:
       - 'Access-Control-Allow-Credentials: true'
     commonMistakes:
       - Ensure you test authenticated endpoints where private PII or API tokens are returned.
+    ifSuccess: Critical CORS misconfiguration found! Host exploit PoC on attacker server to exfiltrate user data.
+    ifFailure: Origin strictly whitelisted. Test prefix/suffix bypasses.
     references:
       - https://portswigger.net/web-security/cors
   - id: client-csrf-poc-generation
@@ -53,6 +55,8 @@ techniques:
       - Serving HTTP on 0.0.0.0 port 8000 ...
     commonMistakes:
       - If endpoint accepts JSON, test if content-type can be relaxed or if CORS preflight is bypassed (text/plain or multipart).
+    ifSuccess: Target account email or password modified upon victim visiting attacker page!
+    ifFailure: Protected by CSRF tokens or SameSite=Lax.
     references:
       - https://portswigger.net/web-security/csrf
   - id: client-websocket-cswsh
@@ -66,5 +70,7 @@ techniques:
       - '< {"type": "history", "messages": [...]}'
     commonMistakes:
       - Use wss:// for TLS encrypted WebSocket endpoints.
+    ifSuccess: WebSocket connection established with arbitrary Origin! Steal real-time notifications or chat transcripts.
+    ifFailure: Server rejected connection due to mismatched Origin header or missing CSRF token in handshake query.
     references:
       - https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking

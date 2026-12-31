@@ -24,6 +24,8 @@ techniques:
       - '{{TARGET}} [public] Linux target 5.4.0-42-generic #46-Ubuntu...'
     commonMistakes:
       - SNMP is UDP; ensure UDP port 161 is reachable.
+    ifSuccess: Valid community string found! Run full snmpwalk.
+    ifFailure: No community string match. Try company name as custom string.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp
   - id: snmp-snmpwalk-processes
@@ -37,6 +39,8 @@ techniques:
       - 'hrSWRunParameters.120 = STRING: "/opt/backup.py --password SuperSecretPass"'
     commonMistakes:
       - '`snmpwalk` output is massive; redirect to a file: `snmpwalk -v2c -c public {{TARGET}} > snmp.txt`.'
+    ifSuccess: Discovered processes and credentials in command-line arguments!
+    ifFailure: Standard MIBs empty. Check NET-SNMP custom extensions.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp
   - id: snmp-extend-rce
@@ -49,5 +53,7 @@ techniques:
       - 'nsExtendOutputFull.6.115.104.101.108.108 = STRING: root'
     commonMistakes:
       - Requires NET-SNMP daemon configured with `extend` directives in `/etc/snmp/snmpd.conf`.
+    ifSuccess: Command output extracted via SNMP! Check for writable SNMP configurations.
+    ifFailure: No extend objects. Proceed to user credential triage.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp

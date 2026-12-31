@@ -26,6 +26,8 @@ techniques:
       - 'krbtgt:502:aad3b435...:284d728d84a7e91...:::'
     commonMistakes:
       - User must have `Replicating Directory Changes` rights (Domain Admins, Enterprise Admins, or delegated sync accounts).
+    ifSuccess: Domain-wide compromise! Captured Administrator and krbtgt NTLM hashes.
+    ifFailure: Insufficient replication privileges. Check BloodHound for ACL abuse paths to Domain Admin.
     why: With replication rights, DCSync asks a DC to replicate secrets (via DRSUAPI), extracting NTDS hashes without touching disk.
     detection: DRSUAPI GetNCChanges replication from a non-DC host — one of the strongest AD compromise indicators (4662 on the directory object).
     references:
@@ -46,6 +48,8 @@ techniques:
       - C:\Windows\system32>
     commonMistakes:
       - 'Passing the LM hash; place a colon before the 32-character NTLM hash: `-hashes :31d6cfe...`.'
+    ifSuccess: Interactive Administrator shell spawned over WMI!
+    ifFailure: WMI blocked. Try `impacket-psexec` or `evil-winrm -H {{HASH}}`.
     why: NTLM authentication proves knowledge of the hash, not the plaintext, so a stolen NT hash authenticates directly.
     detection: NTLM logons (4624 type 3) with the same account from unusual hosts; mismatched logon patterns flag PtH.
     references:

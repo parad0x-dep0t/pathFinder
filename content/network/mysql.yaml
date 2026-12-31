@@ -23,6 +23,8 @@ techniques:
       - '| mysql-empty-password: root account has empty password!'
     commonMistakes:
       - By default MySQL only binds to 127.0.0.1; if exposed externally, check for default `root` or `admin` accounts.
+    ifSuccess: Remote access permitted! Connect using MySQL CLI.
+    ifFailure: Connection rejected (Host is not allowed to connect). Look for SQLi or local port forwarding.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-mysql
   - id: mysql-dump-hashes
@@ -36,6 +38,8 @@ techniques:
       - '| app_user | localhost | *81F5E21E35407D884A6CD4A731AEBFB6AF209E1B |'
     commonMistakes:
       - MySQL 5.7+ uses `authentication_string` column instead of legacy `password`.
+    ifSuccess: 'Hashes extracted! Crack MySQL hashes with Hashcat mode 300: `hashcat -m 300 mysql.hashes rockyou.txt`.'
+    ifFailure: Access denied. Check web application configuration files for hardcoded database credentials.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-mysql
   - id: mysql-into-outfile
@@ -48,5 +52,7 @@ techniques:
       - Query OK, 1 row affected (0.01 sec)
     commonMistakes:
       - Requires `secure_file_priv` to be empty in MySQL server configuration (`SELECT @@secure_file_priv;`).
+    ifSuccess: Web shell written! Trigger commands via `curl "{{TARGET_URL}}/shell.php?cmd=id"`.
+    ifFailure: secure_file_priv restriction or directory not writable. Read files with `LOAD_FILE("/etc/passwd")`.
     references:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-mysql

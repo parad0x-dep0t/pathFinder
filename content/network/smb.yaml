@@ -23,6 +23,8 @@ techniques:
       - '[*] SMB {{TARGET}} 445 [HOSTNAME] [*] Windows 10.0 Build 19041 x64 (domain:CORP.LOCAL) (signing:False) (SMBv1:False)'
     commonMistakes:
       - Skipping host resolution when targeting Active Directory domain controllers.
+    ifSuccess: Identified OS build and signing status. If `signing:False`, target is vulnerable to NTLM Relay attacks.
+    ifFailure: Connection refused. Check firewall rules or port forwarding.
     why: SMB dialect negotiation and the session-setup response leak the OS build, domain name, and whether message signing is required — all before authentication.
     detection: A burst of SMB negotiate/session-setup packets from one host. Signing-disabled hosts are flagged by the same scan defenders run internally.
     references:
@@ -43,6 +45,8 @@ techniques:
       - '[-] \\{{TARGET}}\C$ (Access Denied)'
     commonMistakes:
       - Forgetting to test both null session (empty user/pass) and guest account (user `guest` with no password).
+    ifSuccess: Readable shares found! Download share contents and search for credentials.
+    ifFailure: Null session rejected. Proceed to RID user enumeration or password spraying.
     why: Legacy Windows defaults allow an anonymous (null) bind to IPC$, which can expose share listings and user data without any credentials.
     detection: Event ID 5140/5145 (share access) tied to an ANONYMOUS LOGON. Noisy and heavily monitored in mature SOCs.
     references:
@@ -63,6 +67,8 @@ techniques:
       - '[*] 1105: DOMAIN\jdoe (SidTypeUser)'
     commonMistakes:
       - Not starting from RID 500 (Administrator) or stopping before reaching custom service accounts (RID 1000-2000).
+    ifSuccess: Usernames discovered! Save to `users.txt` for password spraying and AS-REP Roasting.
+    ifFailure: Access denied on RPC endpoint. Check web or LDAP enumeration for user lists.
     why: The SAMR/LSA pipe maps sequential RIDs to account names, so cycling RIDs reconstructs the full user list even when direct enumeration is blocked.
     detection: Rapid, sequential SID→name lookups over the LSARPC/SAMR pipe from a single source — an easy anomaly signature.
     references:
@@ -83,6 +89,8 @@ techniques:
       - .\passwords.kdbx
     commonMistakes:
       - Using forward slashes in smbclient commands when interacting with nested Windows paths.
+    ifSuccess: Sensitive files located! Download with `smbclient //{{TARGET}}/{{SHARE}} -N -c "get passwords.kdbx"`.
+    ifFailure: No files found on public shares. Proceed to authenticated spraying.
     why: Readable shares often hold config files, scripts, and backups with hard-coded credentials that were never meant to be world-readable.
     detection: High-volume recursive file reads across many shares in a short window — classic data-staging behaviour.
     references:
@@ -102,6 +110,8 @@ techniques:
       - '[-] DOMAIN\admin:Summer2024! (STATUS_LOGON_FAILURE)'
     commonMistakes:
       - Spraying passwords too fast and triggering account lockout thresholds.
+    ifSuccess: 'Valid credentials! If marked `(Pwn3d!)`, you have Local Admin rights: proceed to PsExec / WMIExec.'
+    ifFailure: Password spray returned 0 hits. Try alternate passwords or seasonal patterns.
     why: One password tried against many accounts stays under per-account lockout thresholds while still catching weak/reused passwords.
     detection: Many 4625 failed logons across distinct accounts from one source IP in a tight time window — the canonical spray signature.
     references:
@@ -122,6 +132,8 @@ techniques:
       - '[*] Opening interactive shell... C:\Windows\system32>'
     commonMistakes:
       - Requires Local Admin rights and write access to ADMIN$ or C$ share.
+    ifSuccess: SYSTEM shell acquired! Dump local SAM/LSA secrets and capture root flag.
+    ifFailure: ADMIN$ share not writable. Try `impacket-wmiexec` or `evil-winrm` instead.
     why: PsExec drops a service binary over ADMIN$ and starts it via the SCM, yielding SYSTEM-level remote execution with valid admin creds.
     detection: Service creation event 7045 for a random-named service, plus 5140 access to ADMIN$. One of the most-alerted lateral-movement patterns.
     references:

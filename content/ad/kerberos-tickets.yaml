@@ -29,6 +29,8 @@ techniques:
     commonMistakes:
       - Domain SID must be obtained from user account `whoami /user` or `lookupsid.py`.
       - SPN format must match target service hostname exactly (e.g. `cifs/target.corp.local` or `MSSQLSvc/db.corp.local:1433`).
+    ifSuccess: Silver Ticket `Administrator.ccache` generated! Set `KRB5CCNAME` and use ticket.
+    ifFailure: Invalid service hash or mismatched domain SID. Validate with `lookupsid.py`.
     why: A service’s own account hash can sign a TGS for that service, so a forged Silver Ticket grants access to CIFS/HTTP/MSSQL without ever contacting the DC — no DC-side logging of the request.
     detection: Service access with no preceding TGS-REQ at the DC; ticket anomalies (lifetime, PAC) on the target service are the main tell.
     references:
@@ -53,6 +55,8 @@ techniques:
       - Gold Ticket successfully submitted for current session
     commonMistakes:
       - RC4 requires NTLM hash of the computer account (e.g. `DC01$`) or service account, NOT the administrator account.
+    ifSuccess: Ticket injected! Access target service immediately with `dir \\\\dc.corp.local\\c$`.
+    ifFailure: Verify SPN service name matches target (cifs, http, mssql, host, wsman).
     why: Mimikatz forges the TGS in memory and injects it into the current logon session, so access to the target service happens entirely with an attacker-minted ticket.
     detection: kerberos::ptt / in-memory ticket injection is an LSASS-interaction red flag; forged-PAC mismatches surface on the service.
     references:
@@ -74,6 +78,8 @@ techniques:
       - '[*] Saving ticket in Administrator.ccache'
     commonMistakes:
       - krbtgt hash must be acquired via DCSync (`secretsdump.py`).
+    ifSuccess: Golden Ticket generated! Authenticate against any domain service for up to 10 years.
+    ifFailure: Ensure correct domain SID format and krbtgt NTLM hash.
     why: The krbtgt key signs every TGT, so possessing it lets you forge a TGT for any user with arbitrary group SIDs — total, long-lived domain compromise independent of password changes.
     detection: TGTs with anomalous lifetimes or SIDs, and TGS-REQs with no matching AS-REQ; the real fix/detection is krbtgt reuse after a double reset.
     references:
@@ -94,6 +100,8 @@ techniques:
     commonMistakes:
       - Target must be referenced by FQDN (e.g. `dc.corp.local`), NOT by raw IP, when using Kerberos authentication.
       - Ensure system time is synchronized with DC within 5 minutes (`sudo rdate -n <DC_IP>` or `ntpdate`).
+    ifSuccess: Authenticated via Kerberos ticket! Run `psexec.py -k -no-pass` or `smbexec.py -k -no-pass` for interactive SYSTEM shell.
+    ifFailure: Time skew error or FQDN not in `/etc/hosts`. Add `<DC_IP> <DOMAIN> <DC_HOSTNAME>.<DOMAIN>` to `/etc/hosts`.
     why: Kerberos accepts a valid ticket regardless of origin host, so exporting a .ccache into KRB5CCNAME lets Linux tooling (impacket, nxc) act as that identity against domain services.
     detection: Service access from an unexpected (non-domain/Linux) host using a ticket that was never issued to it — source/host mismatch.
     references:
