@@ -217,32 +217,49 @@ Work is happening on the local branch `refactor/consolidation`.
 - **One shared 8-phase taxonomy** — `recon → enumeration → foothold →
   credentials → privesc → lateral → post-exploitation → reporting` — that both
   service playbooks and the 15-phase methodology map onto (`src/content/schema.ts`).
-- **Two content types, not one:** `Technique` (actionable) and `Guide`
-  (long-form reference prose). Forcing checklists into `Technique` would be
-  wrong; keeping them as Guides is cleaner.
-- **De-duplication is a curation step, not automated.** Service-playbook
-  techniques and methodology techniques that cover the same topic are kept as
-  separate techniques for now; merging them is a deliberate, human-reviewed
-  follow-up.
+- **Three content types, not one.** The original "one Technique to rule them
+  all" was too flat. The honest model:
+  - `Technique` (actionable, from service playbooks) — `content/<service>/*.yaml`.
+  - **Methodology** — the kill-chain `phase → category → item` graph with a
+    rich condition model and relationship/next-step links. It *drives the
+    deterministic recommender*, so it keeps its own type in
+    `src/data/methodologyData.ts`. Flattening it into `Technique` was lossy, so
+    it stays authoritative.
+  - `Guide` (long-form reference prose) — checklists/field notes.
+  Each type is the single owner of its domain; there is no duplicate copy.
+- **The Library is a merged READ projection**, not a third copy. `libraryContent.ts`
+  projects service techniques *and* methodology items into the flat `Technique`
+  shape at runtime so everything is browsable in one place, without copying
+  methodology data.
+- **De-duplication of overlapping topics is a curation step, not automated.**
 
 **Done (Phase 1 — structured content):**
-- `src/content/schema.ts` — unified `Technique`/`Playbook` schema.
+- `src/content/schema.ts` — unified `Technique`/`Playbook` schema + 8-phase taxonomy.
 - `scripts/compile-techniques.mjs` — compiler + authoritative zod validator →
   `src/lib/techniques.generated.ts`.
-- `scripts/_migrate-playbooks.mjs` + `scripts/_migrate-methodology.mjs` —
-  one-time migrations.
-- `content/**/*.yaml` — **65 collections / 219 techniques** (50 service
-  playbooks + 15 methodology phases), with the `learningNotes` overlay folded
-  into each technique.
-- All additive: the live app still reads the old data; `tsc` + build pass.
+- `content/<service>/*.yaml` — **50 service playbooks / 173 techniques**, with the
+  `learningNotes` overlay folded into each technique.
 
-**Remaining in Phase 1:**
+**Done (Phase 2 — collapse onto the unified data):**
+- **Library view** (`LibraryView` + `libraryContent.ts`): one searchable,
+  phase-grouped, filterable surface over **all 219 techniques** (service +
+  methodology, merged at runtime).
+- **`playbooks.ts` is now an adapter** over `techniques.generated.ts` — verified
+  byte-for-byte lossless against the old `generatedPlaybooks.json`.
+- **`learningNotes.ts` is now an adapter** deriving notes from each technique
+  (64/64 parity).
+- **Build pipeline** compiles `content/` (`compile-techniques.mjs`).
+- **Deleted:** `generatedPlaybooks.json`, `knowledge/*.yaml`,
+  `compile-knowledge.mjs`, the lossy `content/methodology/*.yaml` duplicate, and
+  the one-time migration scripts.
+- **Recommender untouched:** `methodologyData.ts` + `ruleEngine.ts` are
+  byte-identical, so recommendation behaviour is unchanged.
+
+**Remaining:**
 - Fold the reference notes (`notes_knowledge_base/`, `notion_cpts_notes/`) into
-  the `Guide` type under `content/guides/`. Deferred to Phase 2 because it is
-  tied to rewiring the Manual view (doing it now would break the live view).
-
-**Then Phase 2+** retire `methodologyData.ts`, `generatedPlaybooks.json` /
-`playbooks.ts`, and `learningNotes.ts` once the views read the unified data.
+  the `Guide` type and rewire the Manual view.
+- Optional: human-curated de-duplication of overlapping service/methodology
+  techniques.
 
 ---
 

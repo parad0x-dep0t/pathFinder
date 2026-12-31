@@ -2,9 +2,10 @@
 
 import React, { useMemo, useState } from 'react';
 import {
-  TECHNIQUES,
-  PLAYBOOKS,
-} from '@/lib/techniques.generated';
+  ALL_TECHNIQUES,
+  COLLECTION_TITLES,
+  COLLECTION_COUNT,
+} from '@/lib/libraryContent';
 import {
   PHASE_ORDER,
   PHASE_LABELS,
@@ -78,7 +79,7 @@ function CommandLine({ cmd, title, note }: { cmd: string; title?: string; note?:
 
 function TechniqueCard({ tech }: { tech: Technique }) {
   const [open, setOpen] = useState(false);
-  const playbook = PLAYBOOKS.find((p) => p.id === tech.playbookId);
+  const collectionTitle = COLLECTION_TITLES[tech.playbookId];
   return (
     <div className="rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden">
       <button
@@ -110,8 +111,8 @@ function TechniqueCard({ tech }: { tech: Technique }) {
                 {CATEGORY_LABELS[tech.category]}
               </span>
             )}
-            {playbook && (
-              <span className="text-[9px] font-mono text-slate-500">{playbook.title}</span>
+            {collectionTitle && (
+              <span className="text-[9px] font-mono text-slate-500">{collectionTitle}</span>
             )}
           </div>
         </div>
@@ -209,13 +210,13 @@ export const LibraryView: React.FC = () => {
 
   const categories = useMemo(() => {
     const set = new Set<TechniqueCategory>();
-    TECHNIQUES.forEach((t) => t.category && set.add(t.category));
+    ALL_TECHNIQUES.forEach((t) => t.category && set.add(t.category));
     return Array.from(set).sort();
   }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return TECHNIQUES.filter((t) => {
+    return ALL_TECHNIQUES.filter((t) => {
       if (phaseFilter !== 'all' && t.phase !== phaseFilter) return false;
       if (catFilter !== 'all' && t.category !== catFilter) return false;
       if (!q) return true;
@@ -251,7 +252,7 @@ export const LibraryView: React.FC = () => {
         <div>
           <h2 className="text-lg font-bold text-slate-100 font-mono">Technique Library</h2>
           <p className="text-xs text-slate-500 font-mono">
-            {TECHNIQUES.length} techniques · {PLAYBOOKS.length} playbooks · unified content
+            {ALL_TECHNIQUES.length} techniques · {COLLECTION_COUNT} playbooks · unified content
           </p>
         </div>
       </div>
