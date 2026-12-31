@@ -8,6 +8,7 @@ import {
 } from '@/lib/notesKnowledgeData';
 import { Target, Credential } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
+import { MarkdownRenderer } from '@/components/common/MarkdownRenderer';
 import {
   BookOpen,
   Search,
@@ -411,9 +412,9 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Full Document Content
                 </div>
-                <pre className="p-4 rounded-xl bg-[#060a14] border border-slate-800 text-slate-200 text-xs whitespace-pre-wrap overflow-x-auto leading-relaxed selection:bg-gold-500/30">
-                  {resolvedContent}
-                </pre>
+                <div className="p-4 rounded-xl bg-[#060a14] border border-slate-800 overflow-x-auto selection:bg-gold-500/30">
+                  <MarkdownRenderer content={resolvedContent} />
+                </div>
               </div>
             </div>
           ) : (
