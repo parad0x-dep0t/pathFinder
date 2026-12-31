@@ -20,6 +20,7 @@ import {
   FileSpreadsheet,
   LayoutGrid,
   Zap,
+  Library,
 } from 'lucide-react';
 import { Target, ActiveView } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
@@ -149,6 +150,7 @@ export const IconRail: React.FC<IconRailProps> = ({
           <RailButton icon={<Layers className="w-5 h-5" />} label="Plays" active={drawer === 'playbooks' || activeView === 'playbook'} onClick={() => toggleDrawer('playbooks')} />
           <RailButton icon={<FileSpreadsheet className="w-5 h-5" />} label="Method" active={activeView === 'methodology'} onClick={() => go('methodology')} />
           <RailButton icon={<BookOpen className="w-5 h-5" />} label="Manual" active={activeView === 'knowledge'} onClick={() => go('knowledge')} />
+          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={activeView === 'library'} onClick={() => go('library')} accent="cyan" />
           <RailButton icon={<Key className="w-5 h-5" />} label="Creds" active={activeView === 'credentials'} onClick={() => go('credentials')} accent="cyan" />
           <RailButton icon={<Gem className="w-5 h-5" />} label="Loot" active={activeView === 'loot'} onClick={() => go('loot')} />
           <RailButton icon={<Terminal className="w-5 h-5" />} label="Shell" active={activeView === 'shell'} onClick={() => go('shell')} accent="cyan" />
