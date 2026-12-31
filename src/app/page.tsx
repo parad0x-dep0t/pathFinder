@@ -18,6 +18,8 @@ import { KnowledgeBaseHub } from '@/components/knowledge/KnowledgeBaseHub';
 import { MethodologyView } from '@/components/methodology/MethodologyView';
 import { LibraryView } from '@/components/library/LibraryView';
 import { EngagementTabs } from '@/components/layout/EngagementTabs';
+import { LibraryTabs } from '@/components/layout/LibraryTabs';
+import { ReportView } from '@/components/report/ReportView';
 import { CtfHud } from '@/components/ctf/CtfHud';
 import { LootLocker } from '@/components/loot/LootLocker';
 import { ResetConfirmModal } from '@/components/common/ResetConfirmModal';
@@ -108,6 +110,9 @@ export default function Home() {
                 <EngagementTabs />
               )}
 
+              {/* Library surface sub-navigation (Techniques / Methodology / Manual) */}
+              {['library', 'methodology', 'knowledge'].includes(activeView) && <LibraryTabs />}
+
               {/* View Router (Roadmap default) */}
               {(activeView === 'roadmap' || activeView === 'graph') && (
                 <TargetRoadmapView
@@ -163,6 +168,8 @@ export default function Home() {
 
               {activeView === 'library' && <LibraryView />}
 
+              {activeView === 'report' && <ReportView target={activeTarget} />}
+
               {activeView === 'credentials' && (
                 <CredentialsVault target={activeTarget} />
               )}
@@ -176,17 +183,12 @@ export default function Home() {
               {activeView === 'notes' && <NotesEditor target={activeTarget} />}
             </main>
           </>
-        ) : activeView === 'methodology' ? (
+        ) : ['library', 'methodology', 'knowledge'].includes(activeView) ? (
           <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
-            <MethodologyView target={null} activeCredential={null} />
-          </main>
-        ) : activeView === 'knowledge' ? (
-          <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
-            <KnowledgeBaseHub target={null} activeCredential={null} />
-          </main>
-        ) : activeView === 'library' ? (
-          <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
-            <LibraryView />
+            <LibraryTabs />
+            {activeView === 'methodology' && <MethodologyView target={null} activeCredential={null} />}
+            {activeView === 'knowledge' && <KnowledgeBaseHub target={null} activeCredential={null} />}
+            {activeView === 'library' && <LibraryView />}
           </main>
         ) : (
           <div className="flex-1 flex items-center justify-center p-6 text-center">

@@ -130,7 +130,7 @@ export interface VariableContext {
   isStreamerMode?: boolean;
 }
 
-export type ActiveView = 'roadmap' | 'graph' | 'playbook' | 'knowledge' | 'credentials' | 'shell' | 'notes' | 'methodology' | 'loot' | 'library';
+export type ActiveView = 'roadmap' | 'graph' | 'playbook' | 'knowledge' | 'credentials' | 'shell' | 'notes' | 'methodology' | 'loot' | 'library' | 'report';
 
 // ==========================================
 // Attack Graph Types

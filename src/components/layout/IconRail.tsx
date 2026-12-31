@@ -11,9 +11,8 @@ import {
   ChevronLeft,
   Layers,
   Network,
-  BookOpen,
   RotateCcw,
-  FileSpreadsheet,
+  FileText,
   Zap,
   Library,
 } from 'lucide-react';
@@ -144,10 +143,10 @@ export const IconRail: React.FC<IconRailProps> = ({
           <RailButton icon={<Crosshair className="w-5 h-5" />} label="Engage" active={['roadmap', 'graph', 'credentials', 'loot', 'shell', 'notes'].includes(activeView)} onClick={() => go('roadmap')} />
           <RailButton icon={<Network className="w-5 h-5" />} label="Services" active={drawer === 'services'} onClick={() => toggleDrawer('services')} accent="cyan" />
           <RailButton icon={<Layers className="w-5 h-5" />} label="Plays" active={drawer === 'playbooks' || activeView === 'playbook'} onClick={() => toggleDrawer('playbooks')} />
-          {/* LIBRARY surface (reference) */}
-          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={activeView === 'library'} onClick={() => go('library')} accent="cyan" />
-          <RailButton icon={<FileSpreadsheet className="w-5 h-5" />} label="Method" active={activeView === 'methodology'} onClick={() => go('methodology')} />
-          <RailButton icon={<BookOpen className="w-5 h-5" />} label="Manual" active={activeView === 'knowledge'} onClick={() => go('knowledge')} />
+          {/* LIBRARY surface (Techniques / Methodology / Manual live inside it) */}
+          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={['library', 'methodology', 'knowledge'].includes(activeView)} onClick={() => go('library')} accent="cyan" />
+          {/* REPORT surface (output) */}
+          <RailButton icon={<FileText className="w-5 h-5" />} label="Report" active={activeView === 'report'} onClick={() => go('report')} />
         </div>
 
         {/* Bottom actions */}
