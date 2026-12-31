@@ -4,10 +4,6 @@ import React, { useState } from 'react';
 import {
   Compass,
   Crosshair,
-  Key,
-  Gem,
-  Terminal,
-  FileText,
   Plus,
   Trash2,
   Edit2,
@@ -18,7 +14,6 @@ import {
   BookOpen,
   RotateCcw,
   FileSpreadsheet,
-  LayoutGrid,
   Zap,
   Library,
 } from 'lucide-react';
@@ -145,16 +140,14 @@ export const IconRail: React.FC<IconRailProps> = ({
         </button>
 
         <div className="flex-1 overflow-y-auto">
-          <RailButton icon={<LayoutGrid className="w-5 h-5" />} label="Board" active={activeView === 'roadmap' || activeView === 'graph'} onClick={() => go('roadmap')} />
+          {/* ENGAGEMENT surface (Board + Creds/Loot/Shell/Notes live inside it) */}
+          <RailButton icon={<Crosshair className="w-5 h-5" />} label="Engage" active={['roadmap', 'graph', 'credentials', 'loot', 'shell', 'notes'].includes(activeView)} onClick={() => go('roadmap')} />
           <RailButton icon={<Network className="w-5 h-5" />} label="Services" active={drawer === 'services'} onClick={() => toggleDrawer('services')} accent="cyan" />
           <RailButton icon={<Layers className="w-5 h-5" />} label="Plays" active={drawer === 'playbooks' || activeView === 'playbook'} onClick={() => toggleDrawer('playbooks')} />
+          {/* LIBRARY surface (reference) */}
+          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={activeView === 'library'} onClick={() => go('library')} accent="cyan" />
           <RailButton icon={<FileSpreadsheet className="w-5 h-5" />} label="Method" active={activeView === 'methodology'} onClick={() => go('methodology')} />
           <RailButton icon={<BookOpen className="w-5 h-5" />} label="Manual" active={activeView === 'knowledge'} onClick={() => go('knowledge')} />
-          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={activeView === 'library'} onClick={() => go('library')} accent="cyan" />
-          <RailButton icon={<Key className="w-5 h-5" />} label="Creds" active={activeView === 'credentials'} onClick={() => go('credentials')} accent="cyan" />
-          <RailButton icon={<Gem className="w-5 h-5" />} label="Loot" active={activeView === 'loot'} onClick={() => go('loot')} />
-          <RailButton icon={<Terminal className="w-5 h-5" />} label="Shell" active={activeView === 'shell'} onClick={() => go('shell')} accent="cyan" />
-          <RailButton icon={<FileText className="w-5 h-5" />} label="Notes" active={activeView === 'notes'} onClick={() => go('notes')} />
         </div>
 
         {/* Bottom actions */}

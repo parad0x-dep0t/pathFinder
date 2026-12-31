@@ -17,6 +17,7 @@ import { TargetRoadmapView } from '@/components/roadmap/TargetRoadmapView';
 import { KnowledgeBaseHub } from '@/components/knowledge/KnowledgeBaseHub';
 import { MethodologyView } from '@/components/methodology/MethodologyView';
 import { LibraryView } from '@/components/library/LibraryView';
+import { EngagementTabs } from '@/components/layout/EngagementTabs';
 import { CtfHud } from '@/components/ctf/CtfHud';
 import { LootLocker } from '@/components/loot/LootLocker';
 import { ResetConfirmModal } from '@/components/common/ResetConfirmModal';
@@ -101,6 +102,11 @@ export default function Home() {
                 target={activeTarget}
                 activeCredential={activeCredential}
               />
+
+              {/* Engagement surface sub-navigation (Board / Creds / Loot / Shell / Notes) */}
+              {['roadmap', 'graph', 'credentials', 'loot', 'shell', 'notes'].includes(activeView) && (
+                <EngagementTabs />
+              )}
 
               {/* View Router (Roadmap default) */}
               {(activeView === 'roadmap' || activeView === 'graph') && (
