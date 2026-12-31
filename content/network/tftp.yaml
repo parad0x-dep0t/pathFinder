@@ -1,0 +1,25 @@
+id: tftp
+title: TFTP Trivial File Transfer Protocol (Port 69 UDP)
+category: network
+description: Methodology for TFTP on UDP port 69. Covers unauthenticated file downloads, network configuration extraction, and blind file probing.
+triggers:
+  ports:
+    - 69
+tags:
+  - tftp
+  - udp
+  - file-transfer
+  - recon
+techniques:
+  - id: tftp-enum-files
+    title: TFTP File Discovery & Download
+    phase: enumeration
+    purpose: TFTP has no directory listing capability; probe and download known filenames (id_rsa, config, running-config, shadow).
+    commands:
+      - cmd: tftp {{TARGET}} -c get id_rsa && tftp {{TARGET}} -c get running-config.cfg
+    expectedOutput:
+      - Received 2602 bytes in 0.1 seconds
+    commonMistakes:
+      - TFTP runs on UDP; ensure your firewall allows outbound UDP traffic.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/69-udp-tftp

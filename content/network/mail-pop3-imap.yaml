@@ -1,0 +1,58 @@
+id: mail-pop3-imap
+title: POP3 & IMAP Mail Service Exploitation (Ports 110 / 143 / 993 / 995)
+category: network
+description: Methodology for POP3 and IMAP mailboxes on ports 110, 995, 143, and 993. Covers NTLM domain info leak, interactive mailbox reading, and downloading credentials.
+triggers:
+  ports:
+    - 110
+    - 143
+    - 993
+    - 995
+tags:
+  - pop3
+  - imap
+  - email
+  - credentials
+  - recon
+techniques:
+  - id: mail-ntlm-info
+    title: POP3 / IMAP NTLM Domain Information Leak
+    phase: reconnaissance
+    purpose: Query the POP3/IMAP NTLM authentication banner to extract the internal Domain name, Computer NetBIOS name, and DNS forest hierarchy.
+    commands:
+      - cmd: nmap -p 110,143,993,995 --script pop3-ntlm-info,imap-ntlm-info -sV {{TARGET}}
+    expectedOutput:
+      - '| pop3-ntlm-info: Target_Name: CORP, NetBIOS_Domain_Name: CORP, DNS_Domain_Name: corp.local'
+    commonMistakes:
+      - Not inspecting TLS certificates on port 993/995 for additional virtual hostnames.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-pop
+  - id: mail-pop3-read
+    title: POP3 Interactive Login & Email Retrieval
+    phase: enumeration
+    purpose: Log into the POP3 inbox using valid credentials and retrieve stored emails containing passwords, activation links, or backup codes.
+    commands:
+      - cmd: curl "pop3://{{TARGET}}" -u "{{USERNAME}}:{{PASSWORD}}" -v
+    expectedOutput:
+      - +OK Logged in.
+      - 1 1420
+      - 2 5120
+    commonMistakes:
+      - To read specific email messages, use `curl "pop3://{{TARGET}}/1" -u "{{USERNAME}}:{{PASSWORD}}"`.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-pop
+  - id: mail-imap-read
+    title: IMAP Secure Mailbox Inspection (openssl)
+    phase: enumeration
+    purpose: Connect to IMAPS over TLS to inspect folders, read inbox messages, and search for sensitive attachments.
+    commands:
+      - cmd: openssl s_client -connect {{TARGET}}:993 -crlf -quiet
+    expectedOutput:
+      - '* OK IMAP4rev1 Server Ready'
+      - 1 LOGIN {{USERNAME}} {{PASSWORD}}
+      - 2 SELECT INBOX
+      - 3 FETCH 1 BODY[]
+    commonMistakes:
+      - Commands in IMAP require a tag prefix (e.g. `1 LOGIN`, `2 SELECT INBOX`).
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-imap

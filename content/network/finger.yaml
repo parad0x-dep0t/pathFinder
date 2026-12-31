@@ -1,0 +1,26 @@
+id: finger
+title: Finger User Information Service (Port 79)
+category: network
+description: Methodology for Finger service on port 79. Covers banner grabbing, user enumeration, and active user home directory inspection.
+triggers:
+  ports:
+    - 79
+tags:
+  - finger
+  - user-enumeration
+  - recon
+techniques:
+  - id: finger-user-enum
+    title: Finger Active User Enumeration
+    phase: enumeration
+    purpose: Query the finger service to enumerate logged-in users, real names, home directories, and office locations.
+    commands:
+      - cmd: finger @{{TARGET}} && finger admin@{{TARGET}}
+    expectedOutput:
+      - 'Login: admin     Name: Administrator'
+      - 'Directory: /home/admin     Shell: /bin/bash'
+      - On since Mon Aug 31 10:00 on pts/0
+    commonMistakes:
+      - If `finger @target` is disabled, query individual candidate usernames (`finger root@target`).
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-finger

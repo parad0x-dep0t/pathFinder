@@ -1,0 +1,57 @@
+id: content-discovery
+title: Web Content Discovery & Attack Surface Mapping
+category: web
+description: Modern methodology for discovering hidden web endpoints, virtual host subdomains (VHosts), hidden GET/POST parameters (Arjun), directory brute-forcing, and technology stack fingerprinting.
+triggers:
+  ports:
+    - 80
+    - 443
+    - 8080
+    - 8443
+tags:
+  - content-discovery
+  - ffuf
+  - feroxbuster
+  - arjun
+  - vhosts
+  - directory-bruteforce
+techniques:
+  - id: content-ffuf-directory-discovery
+    title: Recursive Directory & File Fuzzing (FFUF)
+    phase: enumeration
+    purpose: Discover hidden directories, configuration backups, administrative portals, and sensitive files using FFUF with extension matching.
+    commands:
+      - cmd: ffuf -u http://{{TARGET}}:{{PORT|80}}/FUZZ -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt -e .php,.html,.txt,.bak,.zip,.json,.config -mc 200,204,301,302,307,401,403 -recursion -recursion-depth 2 -t 40
+    expectedOutput:
+      - '[200] http://{{TARGET}}:{{PORT|80}}/admin (Size: 2450)'
+      - '[200] http://{{TARGET}}:{{PORT|80}}/backup.zip (Size: 5120300)'
+    commonMistakes:
+      - Filter default 404 response sizes or words with -fs or -fw to eliminate false positives.
+    references:
+      - https://github.com/ffuf/ffuf
+  - id: content-vhost-subdomain-fuzzing
+    title: Virtual Host (VHost) Discovery with Filtering
+    phase: reconnaissance
+    purpose: Fuzz the HTTP Host header to discover internal virtual hosts and hidden tenant subdomains mapped on the same IP.
+    commands:
+      - cmd: 'ffuf -u http://{{TARGET}}:{{PORT|80}}/ -H ''Host: FUZZ.{{DOMAIN|corp.local}}'' -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt -fs {{DEFAULT_404_SIZE|154}}'
+    expectedOutput:
+      - '[200] Host: dev.corp.local (Size: 3840)'
+      - '[200] Host: internal-api.corp.local (Size: 820)'
+    commonMistakes:
+      - You MUST filter the default response size (-fs) or word count (-fw) representing the default catch-all page.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web#vhost-discovery
+  - id: content-arjun-param-discovery
+    title: Hidden GET/POST Parameter Discovery (Arjun)
+    phase: enumeration
+    purpose: Automatically discover hidden, unlinked GET/POST parameters on web endpoints that may trigger debug features, command execution, or SQL injection.
+    commands:
+      - cmd: arjun -u http://{{TARGET}}:{{PORT|80}}/index.php -m GET,POST -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt -t 20
+    expectedOutput:
+      - '[+] Valid parameter found: debug (GET)'
+      - '[+] Valid parameter found: file (POST)'
+    commonMistakes:
+      - Test JSON parameter mode (-m JSON) on API routes.
+    references:
+      - https://github.com/s0md3v/Arjun

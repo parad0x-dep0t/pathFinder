@@ -1,0 +1,88 @@
+id: ssh
+title: SSH Enumeration & Access (Port 22)
+category: network
+description: Methodology for Secure Shell (SSH) on port 22. Covers version auditing, supported auth algorithms, credential spraying, private key logins, and passphrase cracking.
+triggers:
+  ports:
+    - 22
+tags:
+  - ssh
+  - remote-access
+  - credentials
+  - network
+techniques:
+  - id: ssh-banner-auth
+    title: SSH Banner & Supported Authentication Check
+    phase: reconnaissance
+    purpose: Inspect OpenSSH banner, OS release, and query supported authentication mechanisms (password, publickey, keyboard-interactive).
+    commands:
+      - cmd: ssh -v -o PreferredAuthentications=none -o StrictHostKeyChecking=no root@{{TARGET}}
+    expectedOutput:
+      - OpenSSH_8.2p1 Ubuntu-4ubuntu0.5
+      - 'debug1: Authentications that can continue: publickey,password'
+    commonMistakes:
+      - Assuming SSH password auth is enabled without testing PreferredAuthentications.
+    why: The SSH banner and auth-method list reveal version (→ CVEs) and whether password, key, or keyboard-interactive auth is permitted.
+    detection: A connect that negotiates then disconnects before auth — benign-looking but visible in auth logs as an aborted session.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ssh
+    tags:
+      - ssh
+      - fingerprint
+      - recon
+  - id: ssh-pass-spray
+    title: SSH Password Spraying (NetExec)
+    phase: exploitation
+    purpose: Test discovered target credentials across SSH with automatic rate-limit handling.
+    commands:
+      - cmd: netexec ssh {{TARGET}} -u '{{USERNAME|admin}}' -p '{{PASSWORD}}' --continue-on-success
+    expectedOutput:
+      - '[+] SSH {{TARGET}}:22 ({{USERNAME}}:{{PASSWORD}}) - Logged in successfully'
+    commonMistakes:
+      - Locking out accounts by spraying without verifying domain/local lockout policies.
+    why: SSH often lacks lockout, so spraying one password across users catches weak credentials with low risk of locking accounts.
+    detection: Many "Failed password" entries in auth.log/journald from one IP — fail2ban and SOC rules key on exactly this.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ssh
+    tags:
+      - ssh
+      - password-spray
+      - noisy
+  - id: ssh-key-login
+    title: SSH Private Key Login
+    phase: exploitation
+    purpose: Authenticate to the target using an extracted or cracked RSA/Ed25519 private key file.
+    commands:
+      - cmd: chmod 600 id_rsa && ssh -i id_rsa -o StrictHostKeyChecking=no {{USERNAME|root}}@{{TARGET}}
+    expectedOutput:
+      - Welcome to Ubuntu 22.04 LTS
+      - '{{USERNAME}}@hostname:~$'
+    commonMistakes:
+      - Forgetting `chmod 600 id_rsa`; OpenSSH will reject keys with broad permissions.
+    why: A recovered private key authenticates without a password; key-based auth is trusted and rarely alerted on.
+    detection: Accepted publickey logon — blends in unless the source IP or key fingerprint is unexpected for that account.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ssh
+    tags:
+      - ssh
+      - access
+      - keys
+  - id: ssh-crack-key
+    title: Encrypted SSH Private Key Passphrase Cracking
+    phase: exploitation
+    purpose: Extract the hash from an encrypted SSH private key and crack its passphrase using John the Ripper.
+    commands:
+      - cmd: ssh2john id_rsa > id_rsa.hash && john --wordlist=/usr/share/wordlists/rockyou.txt id_rsa.hash
+    expectedOutput:
+      - Loaded 1 password hash (SSH [RSA/DSA/EC/OPENSSH 32/64])
+      - passphrase123    (id_rsa)
+    commonMistakes:
+      - Using full wordlist before checking rockyou.txt or candidate passwords found in notes.
+    why: An encrypted private key is only as strong as its passphrase; ssh2john extracts a crackable hash so a weak passphrase is recovered offline, turning a looted key file into working access.
+    detection: Entirely offline — invisible to the target. The subsequent successful key login is the only server-side artifact.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ssh
+    tags:
+      - ssh
+      - cracking
+      - offline

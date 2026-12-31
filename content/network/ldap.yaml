@@ -1,0 +1,111 @@
+id: ldap
+title: LDAP & Active Directory Reconnaissance (Port 389 / 636)
+category: network
+description: Comprehensive methodology for Lightweight Directory Access Protocol (LDAP) on ports 389, 636, and 3268. Covers anonymous RootDSE, domain dumps, password in descriptions, LAPS, and BloodHound.
+triggers:
+  ports:
+    - 389
+    - 636
+    - 3268
+tags:
+  - ldap
+  - active-directory
+  - bloodhound
+  - laps
+  - recon
+techniques:
+  - id: ldap-root-dse
+    title: LDAP Anonymous RootDSE Query
+    phase: reconnaissance
+    purpose: Query the LDAP RootDSE unauthenticated to discover domain naming contexts, domain functional level, and Forest configuration.
+    commands:
+      - cmd: ldapsearch -H ldap://{{TARGET}} -x -s base namingcontexts
+    expectedOutput:
+      - 'namingContexts: DC=corp,DC=local'
+      - 'namingContexts: CN=Configuration,DC=corp,DC=local'
+    commonMistakes:
+      - Not specifying `-x` for simple anonymous authentication.
+    why: The RootDSE is readable anonymously by design and exposes naming contexts, domain/forest functional level, and DC hostnames.
+    detection: Anonymous LDAP bind (389) followed by a base-scope RootDSE query — low signal but logged on hardened DCs.
+    references:
+      - https://wadcoms.github.io/
+    tags:
+      - ldap
+      - ad-recon
+      - anonymous
+  - id: ldap-anon-dump
+    title: Anonymous LDAP Domain Object Dump
+    phase: enumeration
+    purpose: Dump all readable domain objects (users, computers, groups, GPOs) to HTML tables using ldapdomaindump.
+    commands:
+      - cmd: ldapdomaindump -u '' -p '' -o ./ldap_loot {{TARGET}}
+    expectedOutput:
+      - '[*] Dumping domain...'
+      - '[*] Found 25 users'
+      - '[*] Generated domain_users.html'
+    commonMistakes:
+      - Not inspecting `domain_users.html` for password notes written in user description fields.
+    why: Misconfigured directories permit anonymous subtree reads, dumping users, groups, and attributes that seed every later AD attack.
+    detection: Large anonymous LDAP search returning the full directory — an abnormal, high-volume query pattern.
+    references:
+      - https://wadcoms.github.io/
+    tags:
+      - ldap
+      - ad-recon
+      - anonymous
+  - id: ldap-user-descriptions
+    title: Search Passwords in LDAP User Descriptions
+    phase: enumeration
+    purpose: Search all Active Directory user accounts for descriptions containing plaintext passwords, API keys, or onboarding notes.
+    commands:
+      - cmd: netexec ldap {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' -M get-desc-users
+    expectedOutput:
+      - '[+] User: jdoe | Description: Password set to Summer2024! during onboarding'
+    commonMistakes:
+      - Skipping computer account descriptions; service account passwords are often stored there.
+    why: Admins historically stash passwords in the user "description"/"info" fields, which are readable by any authenticated user.
+    detection: Targeted LDAP queries filtering on description attributes — subtle, often missed without attribute-level auditing.
+    references:
+      - https://wadcoms.github.io/
+    tags:
+      - ldap
+      - credential-hunting
+      - ad
+  - id: ldap-laps-dump
+    title: Extract LAPS Local Administrator Passwords
+    phase: exploitation
+    purpose: Query Active Directory for Local Administrator Password Solution (`ms-Mcs-AdmPwd`) attributes to retrieve cleartext local admin passwords.
+    commands:
+      - cmd: netexec ldap {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' -M laps
+    expectedOutput:
+      - '[+] Computer: WORKSTATION01$ | LAPS Password: K8!mP9#qZ2'
+    commonMistakes:
+      - User must have Read permissions on LAPS attributes; usually Delegated Admins or HelpDesk.
+    why: LAPS stores each machine’s randomized local-admin password in the ms-Mcs-AdmPwd attribute; any principal granted read rights can pull cleartext local admin passwords straight from AD.
+    detection: LDAP reads of ms-Mcs-AdmPwd (4662 with the LAPS attribute GUID) by a non-admin principal — a precise over-permissioned-read indicator.
+    references:
+      - https://wadcoms.github.io/
+    tags:
+      - ldap
+      - ad
+      - laps
+      - credential-theft
+  - id: ldap-bloodhound-collect
+    title: BloodHound Active Directory Graph Ingestion
+    phase: enumeration
+    purpose: Collect the complete Active Directory database (users, groups, sessions, ACLs, GPOs, trusts) for visualization in BloodHound.
+    commands:
+      - cmd: bloodhound-python -u '{{USERNAME}}' -p '{{PASSWORD}}' -d {{DOMAIN|corp.local}} -dc {{TARGET}} -c All --zip
+    expectedOutput:
+      - '[*] Progress: 100%'
+      - '[*] Output file: 20240320_bloodhound.zip'
+    commonMistakes:
+      - Using an unresolvable domain name; ensure `{{DOMAIN}}` points to `{{TARGET}}` in `/etc/hosts`.
+    why: BloodHound ingests LDAP + session data to graph attack paths (ACLs, group nesting, delegation) that are invisible when viewed one object at a time.
+    detection: Mass LDAP enumeration plus SMB session/loggedon queries across many hosts — the SharpHound/collector signature.
+    references:
+      - https://wadcoms.github.io/
+    tags:
+      - ad
+      - graph
+      - attack-path

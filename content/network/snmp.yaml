@@ -1,0 +1,52 @@
+id: snmp
+title: SNMP Enumeration & Process Mining (Ports 161 / 162 UDP)
+category: network
+description: Methodology for Simple Network Management Protocol (SNMP) on UDP ports 161 and 162. Covers community string bruteforcing, full MIB tree walking, process/command line disclosure, and NET-SNMP-EXTEND RCE.
+triggers:
+  ports:
+    - 161
+    - 162
+tags:
+  - snmp
+  - udp
+  - recon
+  - enumeration
+  - rce
+techniques:
+  - id: snmp-brute-community
+    title: SNMP Community String Bruteforce (onesixtyone)
+    phase: reconnaissance
+    purpose: Bruteforce valid read-only and read-write community strings (public, private, manager).
+    commands:
+      - cmd: onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp-strings.txt {{TARGET}}
+    expectedOutput:
+      - '{{TARGET}} [public] Linux target 5.4.0-42-generic #46-Ubuntu...'
+    commonMistakes:
+      - SNMP is UDP; ensure UDP port 161 is reachable.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp
+  - id: snmp-snmpwalk-processes
+    title: SNMP Full Walk & Running Process Inspection
+    phase: enumeration
+    purpose: Walk the MIB tree to extract running processes, command lines (often containing passwords), network interfaces, and installed software.
+    commands:
+      - cmd: snmpwalk -v2c -c {{COMMUNITY|public}} {{TARGET}} hrSWRunPath && snmpwalk -v2c -c {{COMMUNITY|public}} {{TARGET}} hrSWRunParameters
+    expectedOutput:
+      - 'hrSWRunPath.120 = STRING: "/usr/bin/python3"'
+      - 'hrSWRunParameters.120 = STRING: "/opt/backup.py --password SuperSecretPass"'
+    commonMistakes:
+      - '`snmpwalk` output is massive; redirect to a file: `snmpwalk -v2c -c public {{TARGET}} > snmp.txt`.'
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp
+  - id: snmp-extend-rce
+    title: NET-SNMP-EXTEND Command Execution
+    phase: exploitation
+    purpose: If read-write community string is known, or custom NET-SNMP extensions are configured, query extensions for command output.
+    commands:
+      - cmd: snmpwalk -v2c -c {{COMMUNITY|public}} {{TARGET}} NET-SNMP-EXTEND-MIB::nsExtendObjects
+    expectedOutput:
+      - 'nsExtendOutputFull.6.115.104.101.108.108 = STRING: root'
+    commonMistakes:
+      - Requires NET-SNMP daemon configured with `extend` directives in `/etc/snmp/snmpd.conf`.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp

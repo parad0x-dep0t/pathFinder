@@ -1,0 +1,54 @@
+id: dns
+title: DNS Zone Transfers & Fuzzing (Port 53)
+category: network
+description: Methodology for Domain Name System (DNS) on port 53. Covers AXFR full zone transfers, subdomain brute-forcing, virtual host enumeration, and DNS record queries.
+triggers:
+  ports:
+    - 53
+tags:
+  - dns
+  - zone-transfer
+  - recon
+  - subdomains
+techniques:
+  - id: dns-zone-transfer
+    title: DNS AXFR Full Zone Transfer
+    phase: reconnaissance
+    purpose: Attempt an unauthenticated AXFR zone transfer to dump the entire internal DNS zone table (all subdomains, mail servers, and internal IPs).
+    commands:
+      - cmd: dig axfr @{{TARGET}} {{DOMAIN|corp.local}}
+    expectedOutput:
+      - ';; Query time: 10 msec'
+      - corp.local.    IN    SOA    ns1.corp.local.
+      - dev.corp.local.  IN    A      10.10.10.50
+      - mail.corp.local. IN    A      10.10.10.51
+    commonMistakes:
+      - Not testing all discovered domain variants (e.g. `box.htb`, `corp.local`).
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns
+  - id: dns-subdomain-fuzz
+    title: Virtual Host & Subdomain Fuzzing (ffuf)
+    phase: enumeration
+    purpose: Enumerate hidden subdomains and virtual hosts routed by internal DNS or reverse proxies.
+    commands:
+      - cmd: 'ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt -u {{TARGET_URL}} -H "Host: FUZZ.{{DOMAIN|corp.local}}" -mc 200,204,301,302,307,401,403 -fs 0'
+    expectedOutput:
+      - 'admin [Status: 200, Size: 4120, Words: 310]'
+      - 'dev   [Status: 302, Size: 240, Words: 18]'
+    commonMistakes:
+      - Forgetting `-fs` filter size flag; default response sizes will flood terminal with false positives.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns
+  - id: dns-records-query
+    title: Comprehensive DNS Record Queries (TXT, CNAME, SRV)
+    phase: enumeration
+    purpose: Query specialized DNS records (TXT, SRV, CNAME) which often disclose API tokens, SPF records, or Active Directory service locations.
+    commands:
+      - cmd: dig any @{{TARGET}} {{DOMAIN|corp.local}} +nocmd +noall +answer
+    expectedOutput:
+      - corp.local.    IN    TXT    "v=spf1 include:_spf.google.com ~all"
+      - _kerberos._tcp.corp.local. IN SRV 0 100 88 dc.corp.local.
+    commonMistakes:
+      - Skipping SRV records which identify Domain Controllers, Kerberos, and LDAP servers.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-dns

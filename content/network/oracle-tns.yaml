@@ -1,0 +1,37 @@
+id: oracle-tns
+title: Oracle TNS Database Exploitation (Port 1521)
+category: network
+description: Methodology for Oracle Database TNS listener on port 1521. Covers SID enumeration (ODAT), default credential attacks, and database code execution.
+triggers:
+  ports:
+    - 1521
+tags:
+  - oracle
+  - tns
+  - odat
+  - database
+techniques:
+  - id: oracle-sid-enum
+    title: Oracle SID Enumeration (ODAT)
+    phase: reconnaissance
+    purpose: Enumerate valid Oracle System Identifiers (SIDs e.g. XE, ORCL, PROD) required to authenticate to the database.
+    commands:
+      - cmd: odat sidguesser -s {{TARGET}} -p 1521
+    expectedOutput:
+      - '[+] Valid SIDs found: XE, ORCL'
+    commonMistakes:
+      - Without a valid SID, login attempts with sqlplus will fail.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener
+  - id: oracle-password-guess
+    title: Oracle Default Credential Guessing
+    phase: enumeration
+    purpose: Test default Oracle database accounts (scott/tiger, sys/change_on_install, system/manager) against discovered SIDs.
+    commands:
+      - cmd: odat passwordguesser -s {{TARGET}} -p 1521 -d {{ORACLE_SID|XE}}
+    expectedOutput:
+      - '[+] Valid credentials found on {{ORACLE_SID}}: scott/tiger (Normal), sys/change_on_install (SYSDBA)'
+    commonMistakes:
+      - Administrative logins often require the `as sysdba` flag.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener

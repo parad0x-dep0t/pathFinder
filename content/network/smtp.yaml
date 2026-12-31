@@ -1,0 +1,53 @@
+id: smtp
+title: SMTP Email Service Enumeration (Ports 25 / 465 / 587)
+category: network
+description: Methodology for Simple Mail Transfer Protocol (SMTP) on ports 25, 465, and 587. Covers banner grabbing, open relay checks, VRFY/EXPN user enumeration, and phishing tests.
+triggers:
+  ports:
+    - 25
+    - 465
+    - 587
+tags:
+  - smtp
+  - mail
+  - recon
+  - user-enumeration
+techniques:
+  - id: smtp-nmap-relay
+    title: SMTP Open Relay & Script Scan
+    phase: reconnaissance
+    purpose: Check if the SMTP server is configured as an open relay and discover supported commands (STARTTLS, AUTH, VRFY).
+    commands:
+      - cmd: nmap -p 25,465,587 --script smtp-open-relay,smtp-commands,smtp-enum-users -sV {{TARGET}}
+    expectedOutput:
+      - '| smtp-open-relay: Server is an open relay (MAIL FROM:<...>)'
+      - '| smtp-commands: 250-SIZE, 250-VRFY, 250-ETRN'
+    commonMistakes:
+      - Not testing on port 587 (Submission) which often has different authentication rules than port 25.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp
+  - id: smtp-user-enum
+    title: SMTP User Enumeration via VRFY / EXPN / RCPT
+    phase: enumeration
+    purpose: Verify valid system and domain accounts using SMTP `VRFY` and `RCPT TO` commands with smtp-user-enum.
+    commands:
+      - cmd: smtp-user-enum -M VRFY -U /usr/share/seclists/Usernames/top-usernames-shortlist.txt -t {{TARGET}}
+    expectedOutput:
+      - '[+] 10.10.10.10:25 - User "admin" exists'
+      - '[+] 10.10.10.10:25 - User "root" exists'
+    commonMistakes:
+      - If VRFY mode is disabled by server, switch to `-M RCPT` mode with `-D {{DOMAIN|corp.local}}`.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp
+  - id: smtp-send-email
+    title: Send Test Email / Internal Phish (swaks)
+    phase: exploitation
+    purpose: Send an email to an internal user with attachment or credential harvesting link using the Swiss Army Knife for SMTP (swaks).
+    commands:
+      - cmd: swaks --to {{USERNAME|admin}}@{{DOMAIN|corp.local}} --from it-support@{{DOMAIN|corp.local}} --server {{TARGET}} --body "Please review attachment" --attach /tmp/payload.pdf
+    expectedOutput:
+      - '=== 250 2.0.0 Ok: queued as 4T8vK74H7zZ2...'
+    commonMistakes:
+      - Ensure domain matches target company internal email domain.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp

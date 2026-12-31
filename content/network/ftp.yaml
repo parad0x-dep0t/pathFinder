@@ -1,0 +1,87 @@
+id: ftp
+title: FTP Enumeration & Exploitation (Port 21)
+category: network
+description: Complete methodology for File Transfer Protocol (FTP) on port 21. Covers anonymous login checks, recursive downloads, brute-forcing, and common server vulnerabilities (vsftpd, ProFTPD).
+triggers:
+  ports:
+    - 21
+tags:
+  - ftp
+  - recon
+  - enumeration
+  - bruteforce
+techniques:
+  - id: ftp-anon-netexec
+    title: FTP Anonymous Login Check (NetExec)
+    phase: reconnaissance
+    purpose: Verify if the FTP service allows unauthenticated (anonymous:anonymous) read/write access.
+    commands:
+      - cmd: netexec ftp {{TARGET}} -u 'anonymous' -p ''
+    expectedOutput:
+      - '[*] FTP {{TARGET}}:21 (name:FTP) (success:True) (anonymous:True)'
+    commonMistakes:
+      - Not testing with an email string like `anonymous@corp.local` as the password.
+    why: Anonymous FTP is a legacy default that can expose uploads, backups, and web roots without authentication.
+    detection: USER anonymous logins in FTP logs — low volume and easy to spot if anonymous access is supposed to be off.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ftp
+    tags:
+      - ftp
+      - anonymous
+      - enumeration
+  - id: ftp-nmap-scripts
+    title: FTP Nmap Vulnerability & Feature Scripts
+    phase: enumeration
+    purpose: Run NSE scripts to detect FTP anonymous access, bounce attacks, and known backdoor vulnerabilities (vsftpd 2.3.4, ProFTPD 1.3.5 mod_copy).
+    commands:
+      - cmd: nmap -p 21 --script ftp-anon,ftp-bounce,ftp-proftpd-backdoor,ftp-vsftpd-backdoor,ftp-syst -sV {{TARGET}}
+    expectedOutput:
+      - '| ftp-anon: Anonymous FTP login allowed (FTP code 230)'
+      - '|_ftp-vsftpd-backdoor: VULNERABLE: vsftpd 2.3.4 backdoor'
+    commonMistakes:
+      - Assuming passive mode is default; try active mode if data transfer hangs behind NAT.
+    why: NSE scripts fingerprint the exact daemon and probe for known backdoors (vsftpd 2.3.4, ProFTPD mod_copy) and bounce support, turning a banner into a concrete CVE path.
+    detection: Scripted probes and crafted commands beyond a normal login; IDS signatures exist for the classic backdoor trigger strings.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ftp
+    tags:
+      - ftp
+      - enumeration
+      - cve
+  - id: ftp-recursive-download
+    title: Recursive File & Configuration Download
+    phase: enumeration
+    purpose: Download all accessible directories, files, and hidden archives from the FTP server to your local machine for offline inspection.
+    commands:
+      - cmd: wget -m --no-passive ftp://anonymous:anonymous@{{TARGET}}
+    expectedOutput:
+      - FINISHED --2024-03-20 12:00:00--
+      - 'Downloaded: 12 files, 4.2M in 3s'
+    commonMistakes:
+      - Missing hidden dotfiles (e.g. `.backup`, `.env`, `.ssh/id_rsa`). Use `ls -la` inside interactive FTP.
+    why: Anonymous or weak-cred FTP roots frequently expose source, backups, and dotfiles (.env, id_rsa) that hold reusable secrets — mirroring them enables offline credential hunting.
+    detection: A single client pulling the entire tree in one burst — classic data-staging/exfil volume from one source.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ftp
+    tags:
+      - ftp
+      - loot
+      - credential-hunting
+  - id: ftp-bruteforce-hydra
+    title: FTP Credential Spraying & Bruteforcing
+    phase: exploitation
+    purpose: Test candidate usernames against common wordlists when default or anonymous credentials fail.
+    commands:
+      - cmd: hydra -L users.txt -P /usr/share/wordlists/rockyou.txt ftp://{{TARGET}} -s 21 -f -vV
+    expectedOutput:
+      - '[21][ftp] host: {{TARGET}}   login: admin   password: password123'
+    commonMistakes:
+      - Running too many threads (-t 16) causing server rate-limiting; stick to -t 4.
+    why: Plaintext FTP auth with no lockout lets a wordlist attack recover credentials quickly.
+    detection: Rapid repeated 530 login failures from one source — trivial to rate-limit and alert on.
+    references:
+      - https://book.hacktricks.xyz/network-services-pentesting/pentesting-ftp
+    tags:
+      - ftp
+      - bruteforce
+      - noisy
