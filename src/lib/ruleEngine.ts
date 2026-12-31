@@ -60,6 +60,38 @@ export function evaluateMethodology(
   const findingTypes = new Set(findingsList.map((f) => f.type.toLowerCase()));
   const completedMap = target?.methodologyProgress || {};
 
+  // --- Engagement-stage inference (deterministic) --------------------------
+  // Approximate which phase the operator is actively working in from the
+  // recorded target state, so actions for the current/next phase outrank ones
+  // already passed (e.g. initial-foothold techniques once a shell exists) or
+  // far ahead (objective/reporting). Stages map onto phase.number values.
+  const isPrivilegedShell =
+    shell.hasShell && (shell.privilegeLevel === 'root' || shell.privilegeLevel === 'system');
+  const hasFootholdEvidence =
+    shell.hasShell ||
+    findingTypes.has('shell-obtained') ||
+    findingTypes.has('web-rce') ||
+    findingTypes.has('webshell-uploaded');
+
+  // Stages are picked one phase *before* the goal they unlock, so both the
+  // current phase (delta 0) and the immediate next one (delta +1) are boosted.
+  let currentStage: number;
+  if (!target) {
+    currentStage = -1; // cheatsheet mode: no stage weighting
+  } else if (isPrivilegedShell) {
+    currentStage = 9; // post-exploitation / lateral movement
+  } else if (hasFootholdEvidence) {
+    currentStage = 7; // foothold triage + privilege escalation
+  } else if (domainCredentials.length > 0 && isAdEnvironment) {
+    currentStage = 5; // AD enumeration + credential attacks
+  } else if (credentials.length > 0) {
+    currentStage = 4; // credential management & validation
+  } else if (openPorts.length > 0) {
+    currentStage = 2; // per-host enumeration -> initial foothold
+  } else {
+    currentStage = 1; // host discovery
+  }
+
   for (const phase of phases) {
     for (const category of phase.categories) {
       for (const item of category.items) {
@@ -240,9 +272,42 @@ export function evaluateMethodology(
           satisfiedConditions.push(`Re-Run Trigger: ${reRunReason}`);
         }
 
-        // Calculate deterministic score: High=30, Medium=20, Low=10 + 5 per satisfied condition
+        // An action is "unlocked by a finding" when it gates on recorded
+        // evidence and that evidence is now present with no other gaps. These
+        // are the most actionable next steps, so they get a strong boost and
+        // are eligible for the immediate tier regardless of priority.
+        const usesFindingConditions =
+          (cond?.requiresFindings && cond.requiresFindings.length > 0) ||
+          (cond?.requiresAnyFindings && cond.requiresAnyFindings.length > 0);
+        const findingConditionsMet =
+          (cond?.requiresAnyFindings?.some((f) => findingTypes.has(f.toLowerCase())) ?? false) ||
+          ((cond?.requiresFindings?.length ?? 0) > 0 &&
+            (cond?.requiresFindings?.every((f) => findingTypes.has(f.toLowerCase())) ?? false));
+        const unlockedByFinding =
+          !!usesFindingConditions && findingConditionsMet && missingConditions.length === 0;
+
+        // Stage proximity: boost actions for the phase the operator is working
+        // in (or the immediate next one), demote ones already passed or far off.
+        let stageAdjustment = 0;
+        if (currentStage >= 0) {
+          const delta = phase.number - currentStage;
+          if (delta <= -3) stageAdjustment = -12; // well behind current stage
+          else if (delta < 0) stageAdjustment = -5; // just behind
+          else if (delta <= 1) stageAdjustment = 8; // current or immediate next phase
+          else if (delta <= 3) stageAdjustment = 2; // near-future
+          else stageAdjustment = -3; // far-future (objective / reporting)
+        }
+
+        // Deterministic score: High=30, Medium=20, Low=10, +5 per satisfied
+        // condition, -2 per missing, + engagement-stage proximity,
+        // + finding-unlock bonus.
         const priorityScore = item.priority === 'high' ? 30 : item.priority === 'medium' ? 20 : 10;
-        const score = priorityScore + satisfiedConditions.length * 5 - missingConditions.length * 2;
+        const score =
+          priorityScore +
+          satisfiedConditions.length * 5 -
+          missingConditions.length * 2 +
+          stageAdjustment +
+          (unlockedByFinding ? 12 : 0);
 
         const evaluatedAction: EvaluatedAction = {
           item,
@@ -268,7 +333,7 @@ export function evaluateMethodology(
           relevant.push(evaluatedAction);
         } else if (missingConditions.length === 0) {
           // All conditions met!
-          if (item.priority === 'high' || satisfiedConditions.length >= 2) {
+          if (item.priority === 'high' || satisfiedConditions.length >= 2 || unlockedByFinding) {
             evaluatedAction.tier = 'immediate';
             immediate.push(evaluatedAction);
           } else {
