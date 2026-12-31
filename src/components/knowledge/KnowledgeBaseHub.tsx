@@ -1,11 +1,8 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import {
-  KNOWLEDGE_NOTES,
-  KnowledgeNoteItem,
-  searchKnowledgeNotes,
-} from '@/lib/notesKnowledgeData';
+import { GUIDES, searchGuides } from '@/lib/guides.generated';
+import type { Guide } from '@/content/guide';
 import { Target, Credential } from '@/types';
 import { useTargetStore } from '@/store/useTargetStore';
 import { MarkdownRenderer } from '@/components/common/MarkdownRenderer';
@@ -43,7 +40,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedNoteId, setSelectedNoteId] = useState<string>(
-    KNOWLEDGE_NOTES[0]?.id || ''
+    GUIDES[0]?.id || ''
   );
   const [interpolateVars, setInterpolateVars] = useState(true);
   const [copiedCodeIndex, setCopiedCodeIndex] = useState<number | null>(null);
@@ -53,7 +50,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
   // Extract unique categories in order
   const categories = useMemo(() => {
     const set = new Set<string>();
-    KNOWLEDGE_NOTES.forEach((n) => {
+    GUIDES.forEach((n) => {
       if (n.category) set.add(n.category);
     });
     return Array.from(set);
@@ -61,14 +58,14 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
 
   // Filter notes based on category and search query
   const filteredNotes = useMemo(() => {
-    return searchKnowledgeNotes(searchQuery, selectedCategory);
+    return searchGuides(searchQuery, selectedCategory);
   }, [selectedCategory, searchQuery]);
 
   const currentNote = useMemo(() => {
     return (
       filteredNotes.find((n) => n.id === selectedNoteId) ||
       filteredNotes[0] ||
-      KNOWLEDGE_NOTES[0]
+      GUIDES[0]
     );
   }, [filteredNotes, selectedNoteId]);
 
@@ -142,7 +139,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
                     Field Manual & Knowledge Hub
                   </h2>
                   <span className="px-2 py-0.5 rounded text-[10px] bg-gold-950 text-gold-400 border border-gold-800 font-bold">
-                    {KNOWLEDGE_NOTES.length} Guides
+                    {GUIDES.length} Guides
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -195,7 +192,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
                   : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700'
               }`}
             >
-              All Guides ({KNOWLEDGE_NOTES.length})
+              All Guides ({GUIDES.length})
             </button>
             {categories.map((cat) => (
               <button

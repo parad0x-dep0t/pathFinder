@@ -1,3 +1,10 @@
+/**
+ * Compile reference Guides from markdown under content/guides/ into
+ * src/lib/guides.generated.ts (GUIDES: Guide[]).
+ *
+ * Replaces build-notes-knowledge.mjs; the markdown now lives under content/
+ * alongside the technique YAML, so all authored content has one home.
+ */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -5,9 +12,11 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const NOTES_DIR = path.join(__dirname, '..', 'notes_knowledge_base');
-const CPTS_DIR = path.join(__dirname, '..', 'notion_cpts_notes', 'CPTS Playbook');
-const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'lib', 'notesKnowledgeData.ts');
+const GUIDES_DIR = path.join(__dirname, '..', 'content', 'guides');
+const NOTES_DIR = path.join(GUIDES_DIR, 'notes_knowledge_base');
+const CPTS_ROOT = path.join(GUIDES_DIR, 'notion_cpts_notes');
+const CPTS_DIR = path.join(CPTS_ROOT, 'CPTS Playbook');
+const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'lib', 'guides.generated.ts');
 
 function cleanTitle(filename) {
   return filename
@@ -19,14 +28,10 @@ function cleanTitle(filename) {
 
 function extractHeadings(content) {
   const headings = [];
-  const lines = content.split('\n');
-  for (const line of lines) {
+  for (const line of content.split('\n')) {
     const match = line.match(/^(#{1,3})\s+(.+)$/);
     if (match) {
-      headings.push({
-        level: match[1].length,
-        text: match[2].replace(/[`*#]/g, '').trim(),
-      });
+      headings.push({ level: match[1].length, text: match[2].replace(/[`*#]/g, '').trim() });
     }
   }
   return headings;
@@ -40,10 +45,7 @@ function extractCommands(content) {
     const lang = match[1] || 'bash';
     const code = match[2].trim();
     if (code && !lang.includes('text') && !lang.includes('output')) {
-      commands.push({
-        language: lang,
-        code,
-      });
+      commands.push({ language: lang, code });
     }
   }
   return commands;
@@ -57,9 +59,8 @@ function extractTags(content, title) {
     'kerberoasting', 'asreproast', 'timeroasting', 'timeroast', 'ntp', 'silver ticket', 'golden ticket', 'pass-the-ticket',
     'pass-the-hash', 'linpeas', 'winpeas', 'gtfobins', 'lolbas', 'adcs', 'esc1',
     'ldap', 'smb', 'kerberos', 'graphql', 'jwt', 'idor', 'sqli', 'lfi', 'rce',
-    'xss', 'ssrf', 'xxe', 'privesc', 'persistence', 'lateral movement', 'sudo', 'suid'
+    'xss', 'ssrf', 'xxe', 'privesc', 'persistence', 'lateral movement', 'sudo', 'suid',
   ];
-
   return candidateTags.filter((t) => text.includes(t));
 }
 
@@ -87,9 +88,7 @@ function walkDirectory(dir, isCpts = false) {
   let results = [];
   if (!fs.existsSync(dir)) return results;
 
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-
-  for (const entry of entries) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
 
     if (entry.isDirectory()) {
@@ -97,17 +96,15 @@ function walkDirectory(dir, isCpts = false) {
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       const content = fs.readFileSync(fullPath, 'utf8');
       const stat = fs.statSync(fullPath);
-      const relPath = path.relative(isCpts ? path.join(__dirname, '..', 'notion_cpts_notes') : NOTES_DIR, fullPath);
-      
+      const relPath = path.relative(isCpts ? CPTS_ROOT : NOTES_DIR, fullPath);
+
       const rawTitle = cleanTitle(entry.name);
-      // If title is generic like "README" or first heading exists, refine
       const firstHeading = extractHeadings(content)[0]?.text;
       const title = firstHeading && (rawTitle === 'README' || rawTitle.length < 3) ? firstHeading : rawTitle;
 
       const category = isCpts ? 'CPTS Field Playbooks' : determineCategory(relPath);
       const subcategory = path.dirname(relPath) !== '.' ? path.dirname(relPath).replace(/\\/g, ' / ') : undefined;
-
-      const id = (relPath.replace(/\.md$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/^-|-$/g, '');
+      const id = relPath.replace(/\.md$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
       results.push({
         id,
@@ -124,24 +121,14 @@ function walkDirectory(dir, isCpts = false) {
       });
     }
   }
-
   return results;
 }
 
-console.log('⚡ Parsing and indexing all Markdown notes from /notes_knowledge_base...');
-const notesKnowledge = walkDirectory(NOTES_DIR, false);
-console.log(`✓ Indexed ${notesKnowledge.length} comprehensive guides from notes_knowledge_base.`);
+console.log('⚡ Compiling reference guides from content/guides...');
+const notes = walkDirectory(NOTES_DIR, false);
+const cpts = fs.existsSync(CPTS_DIR) ? walkDirectory(CPTS_DIR, true) : [];
+const allGuides = [...notes, ...cpts];
 
-let cptsNotes = [];
-if (fs.existsSync(CPTS_DIR)) {
-  console.log('⚡ Indexing Notion CPTS Field Playbooks...');
-  cptsNotes = walkDirectory(CPTS_DIR, true);
-  console.log(`✓ Indexed ${cptsNotes.length} Notion CPTS playbooks.`);
-}
-
-const allNotes = [...notesKnowledge, ...cptsNotes];
-
-// Sort notes by category and title
 const categoryOrder = {
   'Active Directory & Kerberos': 1,
   'Web Application Security': 2,
@@ -151,68 +138,42 @@ const categoryOrder = {
   'General Methodologies': 6,
 };
 
-allNotes.sort((a, b) => {
+allGuides.sort((a, b) => {
   const orderA = categoryOrder[a.category] || 99;
   const orderB = categoryOrder[b.category] || 99;
   if (orderA !== orderB) return orderA - orderB;
   return a.title.localeCompare(b.title);
 });
 
-const tsContent = `// Auto-generated Comprehensive Field Manual & Knowledge Base
-// Contains all markdown guides from All-Notes & CPTS Playbooks
+const tsContent = `// AUTO-GENERATED by scripts/compile-guides.mjs — do not edit by hand.
+// Source of truth: content/guides/**/*.md
+import type { Guide } from '@/content/guide';
 
-export interface NoteHeading {
-  level: number;
-  text: string;
+export const GUIDES: Guide[] = ${JSON.stringify(allGuides, null, 2)};
+
+export function getGuideById(id: string): Guide | undefined {
+  return GUIDES.find((g) => g.id === id);
 }
 
-export interface NoteCommand {
-  language: string;
-  code: string;
-  title?: string;
-}
-
-export interface KnowledgeNoteItem {
-  id: string;
-  title: string;
-  category: string;
-  subcategory?: string;
-  filePath: string;
-  content: string;
-  headings: NoteHeading[];
-  commands: NoteCommand[];
-  tags: string[];
-  size: number;
-  lineCount: number;
-}
-
-export const KNOWLEDGE_NOTES: KnowledgeNoteItem[] = ${JSON.stringify(allNotes, null, 2)};
-
-// Backward compatibility alias for legacy components
-export const NOTION_CPTS_NOTES = KNOWLEDGE_NOTES;
-
-export function getKnowledgeNoteById(id: string): KnowledgeNoteItem | undefined {
-  return KNOWLEDGE_NOTES.find((n) => n.id === id);
-}
-
-export function searchKnowledgeNotes(query: string, category?: string): KnowledgeNoteItem[] {
-  let list = KNOWLEDGE_NOTES;
+export function searchGuides(query: string, category?: string): Guide[] {
+  let list = GUIDES;
   if (category && category !== 'all') {
-    list = list.filter((n) => n.category === category);
+    list = list.filter((g) => g.category === category);
   }
   if (!query || !query.trim()) return list;
 
   const q = query.toLowerCase().trim();
   return list.filter(
-    (n) =>
-      n.title.toLowerCase().includes(q) ||
-      n.category.toLowerCase().includes(q) ||
-      (n.subcategory && n.subcategory.toLowerCase().includes(q)) ||
-      n.tags.some((t) => t.includes(q)) ||
-      n.content.toLowerCase().includes(q)
+    (g) =>
+      g.title.toLowerCase().includes(q) ||
+      g.category.toLowerCase().includes(q) ||
+      (g.subcategory && g.subcategory.toLowerCase().includes(q)) ||
+      g.tags.some((t) => t.includes(q)) ||
+      g.content.toLowerCase().includes(q)
   );
 }
 `;
 
+fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
 fs.writeFileSync(OUTPUT_FILE, tsContent, 'utf8');
-console.log(`✓ Successfully compiled ${allNotes.length} guides into ${OUTPUT_FILE}`);
+console.log(`✓ Compiled ${allGuides.length} guides → ${path.relative(path.join(__dirname, '..'), OUTPUT_FILE)}`);

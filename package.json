@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/compile-techniques.mjs && node scripts/build-notes-knowledge.mjs",
+    "predev": "node scripts/compile-techniques.mjs && node scripts/compile-guides.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/compile-techniques.mjs && node scripts/build-notes-knowledge.mjs",
+    "prebuild": "node scripts/compile-techniques.mjs && node scripts/compile-guides.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
