@@ -45,7 +45,7 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
         selected
           ? 'border-cyan-400 ring-2 ring-cyan-500/50 shadow-cyber-cyan'
           : host.hasShell
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/30'
+          ? 'border-gold-500/80 bg-[#14171d]'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
@@ -147,10 +147,10 @@ export const ServiceNode = memo(({ data, selected }: NodeProps<ServiceNodeType>)
         selected
           ? 'border-cyan-400 ring-2 ring-cyan-500/50 shadow-cyber-cyan'
           : isExpanded
-          ? 'border-cyan-500/70 bg-gradient-to-b from-[#0c0f14] to-cyan-950/30'
+          ? 'border-cyan-500/70 bg-[#101319]'
           : isDone
-          ? 'border-gold-600/60 bg-gradient-to-b from-[#0c0f14] to-gold-950/30'
-          : 'border-slate-800 hover:border-slate-700 bg-gradient-to-b from-[#0c0f14] to-slate-900/40'
+          ? 'border-gold-600/60 bg-[#101319]'
+          : 'border-slate-800 hover:border-slate-700 bg-[#101319]'
       }`}
     >
       <Handle
@@ -236,7 +236,7 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
         selected
           ? 'border-gold-400 ring-2 ring-gold-500/50 shadow-cyber-sm'
           : step.isCompleted
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/30'
+          ? 'border-gold-500/80 bg-[#14171d]'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
@@ -299,7 +299,7 @@ export const CredentialNode = memo(({ data, selected }: NodeProps<CredentialNode
       className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#14171d] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
         selected
           ? 'border-amber-400 ring-2 ring-amber-500/50'
-          : 'border-amber-900/40 bg-gradient-to-b from-[#14171d] to-amber-950/20 hover:border-amber-700/60'
+          : 'border-amber-900/40 bg-[#14171d] hover:border-amber-700/60'
       }`}
     >
       <Handle
@@ -353,8 +353,8 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
         selected
           ? 'border-gold-400 ring-2 ring-gold-500/50'
           : isRoot
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/40'
-          : 'border-cyan-800/60 bg-gradient-to-b from-[#14171d] to-cyan-950/20'
+          ? 'border-gold-500/80 bg-[#14171d]'
+          : 'border-cyan-800/60 bg-[#14171d]'
       }`}
     >
       <Handle
