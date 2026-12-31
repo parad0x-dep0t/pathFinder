@@ -1,0 +1,27 @@
+id: phase-12-rerun-ad
+title: Re-run AD Enumeration
+kind: methodology
+description: Re-execute BloodHound, ACL audits, and delegation analysis with newly acquired higher-privilege credentials or from newly accessed domain subnets.
+order: 12
+techniques:
+  - id: rerun-ad-bloodhound-session
+    title: BloodHound Session Collection with Privileged Account
+    phase: enumeration
+    triggers:
+      requiresDomainCreds: true
+    commands:
+      - title: Run BloodHound with Logged-On Session Collection
+        cmd: bloodhound-python -u '{{USERNAME}}' -p '{{PASSWORD}}' -d {{DOMAIN|corp.local}} -dc {{TARGET}} -c All,LoggedOn --zip
+        note: Collect complete graph including active logged-on sessions.
+    edges:
+      - type: leadsTo
+        target: post-exploit-dcsync
+        note: Extract domain credentials to conclude attack path
+    priority: high
+    prerequisites:
+      - New domain user or local administrator credentials obtained
+    purpose: Re-collect BloodHound graph data with a privileged user account to map active user sessions on workstations and domain controllers.
+    whatToLookFor:
+      - Domain Admin sessions on compromised workstations
+      - Unconstrained delegation servers holding Domain Admin tickets
+triggers: {}

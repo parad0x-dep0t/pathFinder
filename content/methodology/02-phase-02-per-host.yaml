@@ -1,0 +1,190 @@
+id: phase-02-per-host
+title: Per-Host Enumeration
+kind: methodology
+description: Deep protocol-specific enumeration across DNS, SMB, RPC, LDAP, HTTP/HTTPS, WinRM, MSSQL, and secondary network services.
+order: 2
+techniques:
+  - id: perhost-smb-enum
+    title: SMB Null Session & Share Enumeration
+    phase: enumeration
+    triggers:
+      ports:
+        - 445
+        - 139
+      services:
+        - smb
+        - microsoft-ds
+        - netbios-ssn
+    commands:
+      - title: NetExec SMB Null Session & Share Check
+        cmd: nxc smb {{TARGET}} -u '' -p '' --shares
+        note: Test anonymous credentials and list share access permissions.
+      - title: NetExec Guest Session Share Check
+        cmd: nxc smb {{TARGET}} -u 'guest' -p '' --shares
+        note: Test guest credentials which often have read access to non-default shares.
+      - title: smbclient Interactive Anonymous Connection
+        cmd: smbclient -N -L //{{TARGET}}/
+        note: List all public shares anonymously via smbclient.
+      - title: Check SMB Signing Policy
+        cmd: nxc smb {{TARGET}} --gen-relay-list smb_signing_disabled.txt
+        note: Verify if SMB signing is disabled or not required (enables NTLM relay attacks).
+    produces:
+      - type: smb-available
+        title: SMB Service Available
+      - type: writable-smb-share
+        title: Writable SMB Share Discovered
+      - type: smb-signing-disabled
+        title: SMB Signing Not Required
+    edges:
+      - type: enables
+        target: foothold-anon-access
+        note: Enables anonymous file downloads
+      - type: leadsTo
+        target: cred-attack-hunting
+        note: Inspect accessible files for passwords and scripts
+      - type: leadsTo
+        target: perhost-rpc-enum
+        note: Extract domain users and groups via MSRPC
+    priority: high
+    prerequisites:
+      - Port 445 or 139 open
+    purpose: Query SMB service for unauthenticated share access, guest permissions, password policies, and OS build information.
+    whatToLookFor:
+      - READ or WRITE permissions on non-default shares (e.g., Development, Public, Backups, IT, HR)
+      - 'SMB Signing: False (critical NTLM relay vector)'
+      - Windows OS version, domain name, and computer NetBIOS name
+  - id: perhost-rpc-enum
+    title: MSRPC Null Session & RID Cycling
+    phase: enumeration
+    triggers:
+      ports:
+        - 135
+        - 445
+    commands:
+      - title: NetExec RID Cycling (Anonymous)
+        cmd: nxc smb {{TARGET}} -u '' -p '' --rid-brute 500-2000
+        note: Brute-force Relative Identifiers (RIDs) to enumerate domain or local user accounts.
+      - title: rpcclient Null Session Query
+        cmd: rpcclient -U '' -N {{TARGET}} -c 'enumdomusers; enumdomgroups; querydominfo'
+        note: Connect via rpcclient to dump domain users, groups, and domain info.
+    produces:
+      - type: users-discovered
+        title: Valid Usernames Discovered
+    edges:
+      - type: leadsTo
+        target: foothold-asrep-roast
+        note: Check discovered users for Kerberos pre-auth disabled
+    priority: high
+    prerequisites:
+      - Port 135 or 445 open
+    purpose: Query SAMR and LSA RPC interfaces without credentials to extract valid usernames, group memberships, and domain SIDs.
+    whatToLookFor:
+      - List of active domain or local user accounts
+      - Disabled vs Active accounts
+      - Domain SID for silver/golden ticket forging or BloodHound analysis
+  - id: perhost-ldap-enum
+    title: LDAP RootDSE & Anonymous Bind
+    phase: enumeration
+    triggers:
+      ports:
+        - 389
+        - 636
+        - 3268
+    commands:
+      - title: Dump LDAP RootDSE Naming Contexts
+        cmd: ldapsearch -x -H ldap://{{TARGET}} -s base namingContexts
+        note: Extract the root domain DN (e.g. DC=corp,DC=local).
+      - title: Test Anonymous LDAP Bind
+        cmd: nxc ldap {{TARGET}} -u '' -p ''
+        note: Verify if LDAP allows anonymous directory browsing.
+    produces:
+      - type: ad-detected
+        title: Active Directory Domain Detected
+    edges:
+      - type: leadsTo
+        target: ad-enum-users
+        note: Perform comprehensive AD queries once domain credentials are secured
+    priority: high
+    prerequisites:
+      - Port 389 or 636 open
+    purpose: Extract domain naming context, domain controllers, supported SASL mechanisms, and anonymous directory data.
+    whatToLookFor:
+      - Fully Qualified Domain Name (FQDN) from namingContexts
+      - Forest functional level and domain controller computer names
+  - id: perhost-http-tech
+    title: Web Tech Stack & Content Discovery
+    phase: enumeration
+    triggers:
+      ports:
+        - 80
+        - 443
+        - 8080
+        - 8443
+    commands:
+      - title: WhatWeb Technology Fingerprint
+        cmd: whatweb -a 3 http://{{TARGET}}
+        note: Fingerprint CMS, server headers, cookies, and underlying framework versions.
+      - title: Directory & File Fuzzing with ffuf
+        cmd: ffuf -u http://{{TARGET}}/FUZZ -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt -mc 200,204,301,302,307,401,403 -fc 404
+        note: Discover administration portals, backup archives, configuration files, and API routes.
+      - title: Virtual Host (VHost) Fuzzing
+        cmd: 'ffuf -u http://{{TARGET}} -H ''Host: FUZZ.{{DOMAIN|corp.local}}'' -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs 0'
+        note: Identify hidden virtual hosts routed through same web server IP.
+    produces:
+      - type: web-admin-portal
+        title: Admin Login Portal Discovered
+    edges:
+      - type: leadsTo
+        target: foothold-default-creds
+        note: Try vendor default passwords on discovered portals
+    priority: high
+    prerequisites:
+      - HTTP (80/8080) or HTTPS (443/8443) open
+    purpose: Identify web server engines, frameworks (PHP, ASP.NET, Spring, Django), hidden directories, admin panels, and APIs.
+    whatToLookFor:
+      - Login portals, admin dashboards (e.g. /admin, /wp-admin, /manager/html)
+      - API documentation (/swagger, /api/v1, /graphql)
+      - Exposed git repositories (/.git/HEAD) or environment files (/.env)
+  - id: perhost-winrm-check
+    title: WinRM Remote Management Check (5985/5986)
+    phase: enumeration
+    triggers:
+      ports:
+        - 5985
+        - 5986
+    commands:
+      - title: NetExec WinRM Protocol Banner Check
+        cmd: nxc winrm {{TARGET}}
+        note: Interrogate WinRM service for Windows OS and computer name.
+    edges:
+      - type: leadsTo
+        target: cred-mgmt-winrm
+        note: Obtain PowerShell shell immediately if credentials are known
+    priority: high
+    prerequisites:
+      - Port 5985 or 5986 open
+    purpose: Check if PowerShell Remoting / Windows Remote Management endpoint is active and listening for credentials.
+    whatToLookFor:
+      - WinRM service responsive (allows instant interactive shell once credentials are obtained)
+  - id: perhost-mssql-check
+    title: MSSQL Instance Enumeration (Port 1433)
+    phase: enumeration
+    triggers:
+      ports:
+        - 1433
+    commands:
+      - title: NetExec MSSQL Instance Check
+        cmd: nxc mssql {{TARGET}}
+        note: Query MSSQL browser and instance metadata.
+    edges:
+      - type: leadsTo
+        target: cred-mgmt-mssql
+        note: Execute queries and enable xp_cmdshell if credentials work
+    priority: high
+    prerequisites:
+      - Port 1433 open
+    purpose: Query Microsoft SQL Server for instance names, authentication modes (SQL auth vs Windows integrated), and default accounts.
+    whatToLookFor:
+      - SQL Server version (2012, 2016, 2019, 2022)
+      - Named instances or non-default ports
+triggers: {}

@@ -1,5 +1,6 @@
 id: finger
 title: Finger User Information Service (Port 79)
+kind: service
 category: network
 description: Methodology for Finger service on port 79. Covers banner grabbing, user enumeration, and active user home directory inspection.
 triggers:

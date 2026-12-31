@@ -1,5 +1,6 @@
 id: ldap
 title: LDAP & Active Directory Reconnaissance (Port 389 / 636)
+kind: service
 category: network
 description: Comprehensive methodology for Lightweight Directory Access Protocol (LDAP) on ports 389, 636, and 3268. Covers anonymous RootDSE, domain dumps, password in descriptions, LAPS, and BloodHound.
 triggers:
@@ -16,7 +17,7 @@ tags:
 techniques:
   - id: ldap-root-dse
     title: LDAP Anonymous RootDSE Query
-    phase: reconnaissance
+    phase: recon
     purpose: Query the LDAP RootDSE unauthenticated to discover domain naming contexts, domain functional level, and Forest configuration.
     commands:
       - cmd: ldapsearch -H ldap://{{TARGET}} -x -s base namingcontexts
@@ -73,7 +74,7 @@ techniques:
       - ad
   - id: ldap-laps-dump
     title: Extract LAPS Local Administrator Passwords
-    phase: exploitation
+    phase: foothold
     purpose: Query Active Directory for Local Administrator Password Solution (`ms-Mcs-AdmPwd`) attributes to retrieve cleartext local admin passwords.
     commands:
       - cmd: netexec ldap {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' -M laps

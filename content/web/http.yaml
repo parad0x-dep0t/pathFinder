@@ -1,5 +1,6 @@
 id: http
 title: Web Application Reconnaissance (Port 80 / 443 / Custom Web)
+kind: service
 category: web
 description: Structured methodology for web services on ports 80, 443, 8080, 8978, and any custom web port. Covers technology fingerprinting, directory/file discovery, API endpoints, and parameter fuzzing.
 triggers:
@@ -19,7 +20,7 @@ tags:
 techniques:
   - id: http-whatweb
     title: Web Technology & CMS Fingerprinting (WhatWeb)
-    phase: reconnaissance
+    phase: recon
     purpose: Identify web server software, CMS (WordPress, Joomla, Drupal), frameworks (Django, Laravel, Spring), PHP version, and cookies.
     commands:
       - cmd: whatweb -a 3 {{TARGET_URL}}

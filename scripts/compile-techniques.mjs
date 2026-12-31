@@ -22,11 +22,14 @@ const CONTENT_DIR = path.join(__dirname, '..', 'content');
 const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'lib', 'techniques.generated.ts');
 
 const PhaseSchema = z.enum([
-  'reconnaissance',
+  'recon',
   'enumeration',
-  'exploitation',
+  'foothold',
+  'credentials',
   'privesc',
+  'lateral',
   'post-exploitation',
+  'reporting',
 ]);
 
 const CategorySchema = z.enum([
@@ -37,6 +40,9 @@ const CategorySchema = z.enum([
   'post-exploitation',
   'passwords',
 ]);
+
+const EnvSchema = z.enum(['windows', 'linux', 'ad', 'web', 'network', 'cloud', 'general']);
+const PrioritySchema = z.enum(['high', 'medium', 'low']);
 
 const TriggersSchema = z
   .object({
@@ -75,13 +81,18 @@ const TechniqueSchema = z
     id: z.string(),
     title: z.string(),
     phase: PhaseSchema,
+    category: CategorySchema.optional(),
     triggers: TriggersSchema.optional(),
     commands: z.array(CommandSchema).default([]),
     produces: z.array(FindingSchema).optional(),
     edges: z.array(EdgeSchema).optional(),
+    priority: PrioritySchema.optional(),
+    environments: z.array(EnvSchema).optional(),
+    prerequisites: z.array(z.string()).optional(),
     purpose: z.string().optional(),
     why: z.string().optional(),
     detection: z.string().optional(),
+    whatToLookFor: z.array(z.string()).optional(),
     expectedOutput: z.array(z.string()).optional(),
     commonMistakes: z.array(z.string()).optional(),
     references: z.array(z.string()).optional(),
@@ -93,12 +104,12 @@ const PlaybookSchema = z
   .object({
     id: z.string(),
     title: z.string(),
-    category: CategorySchema,
+    kind: z.enum(['service', 'methodology']).default('service'),
+    category: CategorySchema.optional(),
     description: z.string().optional(),
     triggers: TriggersSchema,
-    environments: z
-      .array(z.enum(['windows', 'linux', 'ad', 'web', 'network', 'cloud', 'general']))
-      .optional(),
+    environments: z.array(EnvSchema).optional(),
+    order: z.number().optional(),
     tags: z.array(z.string()).optional(),
     techniques: z.array(TechniqueSchema).min(1),
   })
@@ -160,7 +171,7 @@ for (const file of files.sort()) {
     seenTechniqueIds.add(t.id);
     return {
       ...t,
-      category: doc.category,
+      category: t.category ?? doc.category,
       playbookId: doc.id,
       triggers: mergeTriggers(doc.triggers, t.triggers),
     };

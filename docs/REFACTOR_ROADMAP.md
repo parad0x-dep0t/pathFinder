@@ -207,4 +207,44 @@ clean now" payoff. Phases 4–5 are the differentiators you demo to people.
 
 ---
 
-*Authored as a planning document; nothing here is implemented yet.*
+---
+
+## 8. Implementation status & refinements
+
+Work is happening on the local branch `refactor/consolidation`.
+
+**Refinements adopted while building (supersede §3 where they differ):**
+- **One shared 8-phase taxonomy** — `recon → enumeration → foothold →
+  credentials → privesc → lateral → post-exploitation → reporting` — that both
+  service playbooks and the 15-phase methodology map onto (`src/content/schema.ts`).
+- **Two content types, not one:** `Technique` (actionable) and `Guide`
+  (long-form reference prose). Forcing checklists into `Technique` would be
+  wrong; keeping them as Guides is cleaner.
+- **De-duplication is a curation step, not automated.** Service-playbook
+  techniques and methodology techniques that cover the same topic are kept as
+  separate techniques for now; merging them is a deliberate, human-reviewed
+  follow-up.
+
+**Done (Phase 1 — structured content):**
+- `src/content/schema.ts` — unified `Technique`/`Playbook` schema.
+- `scripts/compile-techniques.mjs` — compiler + authoritative zod validator →
+  `src/lib/techniques.generated.ts`.
+- `scripts/_migrate-playbooks.mjs` + `scripts/_migrate-methodology.mjs` —
+  one-time migrations.
+- `content/**/*.yaml` — **65 collections / 219 techniques** (50 service
+  playbooks + 15 methodology phases), with the `learningNotes` overlay folded
+  into each technique.
+- All additive: the live app still reads the old data; `tsc` + build pass.
+
+**Remaining in Phase 1:**
+- Fold the reference notes (`notes_knowledge_base/`, `notion_cpts_notes/`) into
+  the `Guide` type under `content/guides/`. Deferred to Phase 2 because it is
+  tied to rewiring the Manual view (doing it now would break the live view).
+
+**Then Phase 2+** retire `methodologyData.ts`, `generatedPlaybooks.json` /
+`playbooks.ts`, and `learningNotes.ts` once the views read the unified data.
+
+---
+
+*Planning document + live status. The target architecture (§3) is partially
+implemented on `refactor/consolidation`; see §8 for what has actually landed.*

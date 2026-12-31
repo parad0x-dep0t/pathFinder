@@ -1,5 +1,6 @@
 id: tftp
 title: TFTP Trivial File Transfer Protocol (Port 69 UDP)
+kind: service
 category: network
 description: Methodology for TFTP on UDP port 69. Covers unauthenticated file downloads, network configuration extraction, and blind file probing.
 triggers:

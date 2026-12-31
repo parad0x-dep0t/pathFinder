@@ -1,0 +1,96 @@
+id: phase-01-host-discovery
+title: Host Discovery
+kind: methodology
+description: Identify live systems, active IP addresses, open TCP/UDP transport ports, OS signatures, and preliminary service fingerprints.
+order: 1
+techniques:
+  - id: host-disc-syn-sweep
+    title: TCP SYN Ping / Sweep
+    phase: recon
+    commands:
+      - title: Nmap Fast SYN Discovery
+        cmd: sudo nmap -sn -PS21,22,80,443,445,3389 {{TARGET}} -oN hosts_alive.txt
+        note: Discover live hosts using common port SYN probes without port scanning.
+      - title: Nmap Top 1000 TCP Scan
+        cmd: sudo nmap -sS -sV -T4 --open -oN initial_tcp_{{TARGET}}.txt {{TARGET}}
+        note: Scan top 1000 ports with version detection and default timing.
+    produces:
+      - type: host-alive
+        title: Live Host Confirmed
+    edges:
+      - type: leadsTo
+        target: host-disc-all-tcp
+        note: Uncover non-standard high ports and administration consoles
+      - type: leadsTo
+        target: host-disc-service-enum
+        note: Fingerprint exact service software banners
+    priority: high
+    prerequisites:
+      - Network layer access
+    purpose: Quickly identify responsive hosts in target subnet without completing full 3-way handshakes.
+    whatToLookFor:
+      - Responsive host IPs
+      - Filtered vs Closed ports (firewall presence)
+      - 'Common core ports: 22 (SSH), 80/443 (Web), 445 (SMB), 3389 (RDP)'
+  - id: host-disc-all-tcp
+    title: Full TCP Range (1-65535)
+    phase: recon
+    commands:
+      - title: Nmap Full Port Range
+        cmd: sudo nmap -p- -sS --min-rate 1000 -T4 -oN all_ports_{{TARGET}}.txt {{TARGET}}
+        note: Fast full port scan to ensure no obscure services are missed.
+    edges:
+      - type: leadsTo
+        target: host-disc-udp
+        note: Check for UDP services like SNMP, DNS, TFTP
+    priority: medium
+    prerequisites:
+      - Host confirmed live
+    purpose: Detect hidden services, developer consoles, and backup ports hosted on non-standard high ports.
+    whatToLookFor:
+      - High HTTP ports (8000, 8080, 8443, 8888, 9000)
+      - Internal DB / cache ports (6379, 9200, 27017, 5000)
+  - id: host-disc-udp-top
+    title: Top UDP Services Sweep
+    phase: recon
+    commands:
+      - title: Nmap Top UDP Scan
+        cmd: sudo nmap -sU --top-ports 50 --open -sV -oN udp_top_{{TARGET}}.txt {{TARGET}}
+        note: Scan top 50 high-impact UDP ports.
+    produces:
+      - type: snmp-detected
+        title: SNMP Port 161 Detected
+      - type: ntp-detected
+        title: NTP/Time Port 123 Detected
+    edges:
+      - type: leadsTo
+        target: host-disc-os-detection
+        note: Determine OS kernel and TCP stack details
+    priority: medium
+    prerequisites:
+      - Host confirmed live
+    purpose: Discover critical UDP daemons such as SNMP (161), DNS (53), TFTP (69), NTP/Time (123), and IPMI (623).
+    whatToLookFor:
+      - UDP 161 (SNMP community string extraction)
+      - UDP 123 (W32Time Timeroasting vulnerability)
+      - UDP 623 (IPMI cipher 0 or hash extraction)
+  - id: host-disc-os-detection
+    title: OS Detection & TCP Fingerprint
+    phase: recon
+    commands:
+      - title: Nmap OS Detection & Safe Scripts
+        cmd: sudo nmap -O -sC -sV -p 22,80,135,139,445,3389 {{TARGET}} -oN os_detect_{{TARGET}}.txt
+        note: Perform active OS detection and safe NSE service scripts.
+    edges:
+      - type: leadsTo
+        target: perhost-smb-enum
+        note: Transition to deep service-specific discovery
+    priority: high
+    prerequisites:
+      - Open TCP/UDP ports detected
+    purpose: Ascertain whether the target runs Windows (Desktop / Server) or Linux distribution via TTL analysis and Nmap OS fingerprints.
+    whatToLookFor:
+      - TTL ~128 (Windows) vs TTL ~64 (Linux/UNIX)
+      - Specific Windows Server builds (e.g. 2016, 2019, 2022)
+      - Linux distribution (Ubuntu, Debian, RHEL, CentOS)
+triggers: {}

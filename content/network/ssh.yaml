@@ -1,5 +1,6 @@
 id: ssh
 title: SSH Enumeration & Access (Port 22)
+kind: service
 category: network
 description: Methodology for Secure Shell (SSH) on port 22. Covers version auditing, supported auth algorithms, credential spraying, private key logins, and passphrase cracking.
 triggers:
@@ -13,7 +14,7 @@ tags:
 techniques:
   - id: ssh-banner-auth
     title: SSH Banner & Supported Authentication Check
-    phase: reconnaissance
+    phase: recon
     purpose: Inspect OpenSSH banner, OS release, and query supported authentication mechanisms (password, publickey, keyboard-interactive).
     commands:
       - cmd: ssh -v -o PreferredAuthentications=none -o StrictHostKeyChecking=no root@{{TARGET}}
@@ -32,7 +33,7 @@ techniques:
       - recon
   - id: ssh-pass-spray
     title: SSH Password Spraying (NetExec)
-    phase: exploitation
+    phase: foothold
     purpose: Test discovered target credentials across SSH with automatic rate-limit handling.
     commands:
       - cmd: netexec ssh {{TARGET}} -u '{{USERNAME|admin}}' -p '{{PASSWORD}}' --continue-on-success
@@ -50,7 +51,7 @@ techniques:
       - noisy
   - id: ssh-key-login
     title: SSH Private Key Login
-    phase: exploitation
+    phase: foothold
     purpose: Authenticate to the target using an extracted or cracked RSA/Ed25519 private key file.
     commands:
       - cmd: chmod 600 id_rsa && ssh -i id_rsa -o StrictHostKeyChecking=no {{USERNAME|root}}@{{TARGET}}
@@ -69,7 +70,7 @@ techniques:
       - keys
   - id: ssh-crack-key
     title: Encrypted SSH Private Key Passphrase Cracking
-    phase: exploitation
+    phase: foothold
     purpose: Extract the hash from an encrypted SSH private key and crack its passphrase using John the Ripper.
     commands:
       - cmd: ssh2john id_rsa > id_rsa.hash && john --wordlist=/usr/share/wordlists/rockyou.txt id_rsa.hash

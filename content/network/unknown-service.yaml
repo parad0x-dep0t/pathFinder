@@ -1,5 +1,6 @@
 id: unknown-service
 title: Unknown Port & Custom Daemon Triage
+kind: service
 category: network
 description: Methodology for probing non-standard and unknown open ports on CTF machines. Covers banner grabbing, raw TCP socket testing, HTTP/HTTPS discovery, and aggressive Nmap fingerprinting.
 triggers: {}
@@ -11,7 +12,7 @@ tags:
 techniques:
   - id: unknown-raw-socket
     title: Raw Socket Connection & Banner Grab (Netcat)
-    phase: reconnaissance
+    phase: recon
     purpose: Connect directly to the unknown open port to capture any initial service banner, greeting message, or text prompts.
     commands:
       - cmd: nc -nv -w 5 {{TARGET}} {{PORT|8978}}
@@ -24,7 +25,7 @@ techniques:
       - https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network/
   - id: unknown-http-probe
     title: Plaintext HTTP Protocol Verification (curl)
-    phase: reconnaissance
+    phase: recon
     purpose: Send an HTTP GET request to see if the unknown port is hosting a web application, API endpoint, or REST service.
     commands:
       - cmd: curl -i -s -k "http://{{TARGET}}:{{PORT|8978}}/" -m 5
@@ -38,7 +39,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web
   - id: unknown-https-probe
     title: HTTPS / TLS Handshake & SSL Certificate Inspection
-    phase: reconnaissance
+    phase: recon
     purpose: Probe for SSL/TLS encrypted web services and inspect the TLS certificate for internal domain names and hostnames.
     commands:
       - cmd: curl -i -s -k "https://{{TARGET}}:{{PORT|8978}}/" -m 5

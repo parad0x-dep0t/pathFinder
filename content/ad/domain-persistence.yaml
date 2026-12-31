@@ -1,5 +1,6 @@
 id: domain-persistence
 title: Active Directory Domain Persistence
+kind: service
 category: ad
 description: High-impact Active Directory persistence mechanisms including Skeleton Key injection, DCShadow rogue DC replication, AdminSDHolder ACL backdoors, DSRM password sync, and SID History injection.
 triggers:

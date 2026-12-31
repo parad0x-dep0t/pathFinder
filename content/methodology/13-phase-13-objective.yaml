@@ -1,0 +1,28 @@
+id: phase-13-objective
+title: Objective
+kind: methodology
+description: Collect objective proof flags, capture sensitive database records, document proof of concept screenshots, and compile loot.
+order: 13
+techniques:
+  - id: obj-proof-flags
+    title: Capture Proof Flags & System Evidence
+    phase: post-exploitation
+    commands:
+      - title: Windows Comprehensive Proof Command
+        cmd: whoami & hostname & ipconfig & type C:\Users\Administrator\Desktop\proof.txt 2>nul || type C:\Users\Administrator\Desktop\root.txt
+        note: Execute unified proof command to record identity, host, IP, and flag.
+      - title: Linux Comprehensive Proof Command
+        cmd: id; hostname; ip a; cat /root/proof.txt 2>/dev/null || cat /root/root.txt
+        note: Record proof for Linux targets.
+    edges:
+      - type: leadsTo
+        target: report-attack-chain
+        note: Synthesize findings and evidence into final client report
+    priority: high
+    prerequisites:
+      - System or Root administrative access achieved
+    purpose: Record definitive proof of compromise including IP address, whoami, timestamp, and flag file contents.
+    whatToLookFor:
+      - Cryptographic proof hash / token contents
+      - Explicit whoami indicating root or nt authority\system
+triggers: {}

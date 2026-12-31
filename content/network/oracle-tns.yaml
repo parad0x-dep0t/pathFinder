@@ -1,5 +1,6 @@
 id: oracle-tns
 title: Oracle TNS Database Exploitation (Port 1521)
+kind: service
 category: network
 description: Methodology for Oracle Database TNS listener on port 1521. Covers SID enumeration (ODAT), default credential attacks, and database code execution.
 triggers:
@@ -13,7 +14,7 @@ tags:
 techniques:
   - id: oracle-sid-enum
     title: Oracle SID Enumeration (ODAT)
-    phase: reconnaissance
+    phase: recon
     purpose: Enumerate valid Oracle System Identifiers (SIDs e.g. XE, ORCL, PROD) required to authenticate to the database.
     commands:
       - cmd: odat sidguesser -s {{TARGET}} -p 1521

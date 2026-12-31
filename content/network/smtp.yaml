@@ -1,5 +1,6 @@
 id: smtp
 title: SMTP Email Service Enumeration (Ports 25 / 465 / 587)
+kind: service
 category: network
 description: Methodology for Simple Mail Transfer Protocol (SMTP) on ports 25, 465, and 587. Covers banner grabbing, open relay checks, VRFY/EXPN user enumeration, and phishing tests.
 triggers:
@@ -15,7 +16,7 @@ tags:
 techniques:
   - id: smtp-nmap-relay
     title: SMTP Open Relay & Script Scan
-    phase: reconnaissance
+    phase: recon
     purpose: Check if the SMTP server is configured as an open relay and discover supported commands (STARTTLS, AUTH, VRFY).
     commands:
       - cmd: nmap -p 25,465,587 --script smtp-open-relay,smtp-commands,smtp-enum-users -sV {{TARGET}}
@@ -41,7 +42,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp
   - id: smtp-send-email
     title: Send Test Email / Internal Phish (swaks)
-    phase: exploitation
+    phase: foothold
     purpose: Send an email to an internal user with attachment or credential harvesting link using the Swiss Army Knife for SMTP (swaks).
     commands:
       - cmd: swaks --to {{USERNAME|admin}}@{{DOMAIN|corp.local}} --from it-support@{{DOMAIN|corp.local}} --server {{TARGET}} --body "Please review attachment" --attach /tmp/payload.pdf

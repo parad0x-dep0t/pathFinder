@@ -1,0 +1,107 @@
+id: phase-05-ad-enum
+title: Active Directory Enumeration
+kind: methodology
+description: Enumerate Domain Users, Groups, Service Principal Names (SPNs), ACL permissions, GPOs, Trusts, Delegation, AD CS, and BloodHound graphs.
+order: 5
+techniques:
+  - id: ad-enum-users
+    title: Domain Users & Description Secrets
+    phase: enumeration
+    triggers:
+      requiresDomainCreds: true
+    commands:
+      - title: NetExec Dump All Domain Users & Passwords in Description
+        cmd: nxc ldap {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' --users
+        note: List domain users and flag passwords in descriptions.
+      - title: Enumerate Domain Admins and Enterprise Admins
+        cmd: nxc ldap {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}' --groups 'Domain Admins'
+        note: Identify all members of Tier-0 privileged groups.
+    edges:
+      - type: leadsTo
+        target: ad-enum-spns
+        note: Extract SPN tickets for offline cracking
+    priority: high
+    prerequisites:
+      - Valid domain credentials
+    purpose: Query LDAP for all active domain accounts, admin accounts, and passwords accidentally stored in User Description or Comment attributes.
+    whatToLookFor:
+      - 'Cleartext passwords in description attributes (e.g. "Password reset: Summer2023")'
+      - Domain Admins and Enterprise Admins group membership
+  - id: ad-enum-spns
+    title: SPN Enumeration & Kerberoasting Candidates
+    phase: enumeration
+    triggers:
+      ports:
+        - 88
+      requiresDomainCreds: true
+    commands:
+      - title: List All Kerberoastable Service Accounts
+        cmd: impacket-GetUserSPNs '{{DOMAIN|corp.local}}/{{USERNAME}}':'{{PASSWORD}}' -dc-ip {{TARGET}}
+        note: List user accounts with SPNs without requesting tickets yet.
+      - title: Request TGS Tickets (Kerberoasting)
+        cmd: impacket-GetUserSPNs '{{DOMAIN|corp.local}}/{{USERNAME}}':'{{PASSWORD}}' -dc-ip {{TARGET}} -request -outputfile kerberoast.hashes
+        note: Extract TGS hashes to file for offline Hashcat cracking.
+    produces:
+      - type: spn-discovered
+        title: SPN / Service Accounts Discovered
+    edges:
+      - type: leadsTo
+        target: cred-attack-kerberoast
+        note: Crack recovered TGS hashes using Hashcat
+    priority: high
+    prerequisites:
+      - Valid domain user credentials
+    purpose: Identify user accounts assigned Service Principal Names (SPNs) for services like MSSQL, HTTP, and CIFS.
+    whatToLookFor:
+      - Service accounts (e.g., sqlservice, svc_backup, iis_svc)
+      - Service accounts that belong to Domain Admins or high-privilege groups
+  - id: ad-enum-bloodhound
+    title: BloodHound Graph Ingestion
+    phase: enumeration
+    triggers:
+      requiresDomainCreds: true
+    commands:
+      - title: Collect BloodHound Data via Python Collector
+        cmd: bloodhound-python -u '{{USERNAME}}' -p '{{PASSWORD}}' -d {{DOMAIN|corp.local}} -dc {{TARGET}} -c All --zip
+        note: Dump all AD graph relationships into timestamped zip archive for BloodHound GUI.
+    produces:
+      - type: bloodhound-collected
+        title: BloodHound Data Collected
+      - type: abusable-acl-path
+        title: Abusable ACL Path Discovered
+    edges:
+      - type: leadsTo
+        target: ad-enum-adcs
+        note: Check for misconfigured certificate templates (ESC1-ESC8)
+    priority: high
+    prerequisites:
+      - Valid domain credentials
+    purpose: Collect all domain relationships, ACL permissions, group memberships, session data, and delegation properties for graph analysis.
+    whatToLookFor:
+      - Shortest Paths to Domain Admins
+      - GenericAll, GenericWrite, WriteDacl, WriteOwner on privileged groups or users
+      - Constrained and Unconstrained Delegation paths
+  - id: ad-enum-adcs
+    title: AD CS Vulnerability Audit (Certipy)
+    phase: enumeration
+    triggers:
+      requiresDomainCreds: true
+    commands:
+      - title: Certipy Find Vulnerable Certificate Templates
+        cmd: certipy find -u '{{USERNAME}}@{{DOMAIN|corp.local}}' -p '{{PASSWORD}}' -dc-ip {{TARGET}} -vulnerable -stdout
+        note: Check for ESC1, ESC2, ESC3, ESC4, ESC8 vulnerabilities.
+    produces:
+      - type: adcs-esc1
+        title: AD CS ESC1 Misconfiguration Discovered
+    edges:
+      - type: leadsTo
+        target: cred-attack-adcs-esc1
+        note: Impersonate Domain Administrator via vulnerable certificate template
+    priority: high
+    prerequisites:
+      - Valid domain user credentials
+    purpose: Scan Active Directory Certificate Services for vulnerable certificate templates permitting instant Domain Admin impersonation.
+    whatToLookFor:
+      - '[!] ESC1: Enrollee Supplies Subject & Client Authentication enabled'
+      - '[!] ESC8: NTLM Relay to AD CS HTTP Web Enrollment endpoints'
+triggers: {}

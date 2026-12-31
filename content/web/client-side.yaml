@@ -1,5 +1,6 @@
 id: client-side
 title: Client-Side Security (CORS, CSRF, Clickjacking & WebSockets)
+kind: service
 category: web
 description: Audit client-side web application security controls including Cross-Origin Resource Sharing (CORS) misconfigurations, Cross-Site Request Forgery (CSRF), Clickjacking (X-Frame-Options), and WebSocket security (CSWSH).
 triggers:
@@ -31,7 +32,7 @@ techniques:
       - https://portswigger.net/web-security/cors
   - id: client-csrf-poc-generation
     title: Cross-Site Request Forgery (CSRF) PoC
-    phase: exploitation
+    phase: foothold
     purpose: Verify if state-changing POST/PUT requests lack anti-CSRF tokens and lack SameSite=Strict/Lax cookie flags.
     commands:
       - cmd: |-
@@ -56,7 +57,7 @@ techniques:
       - https://portswigger.net/web-security/csrf
   - id: client-websocket-cswsh
     title: Cross-Site WebSocket Hijacking (CSWSH) & Injection
-    phase: exploitation
+    phase: foothold
     purpose: Test if WebSocket handshake relies solely on session cookies without verifying the Origin header, enabling cross-origin WebSocket message interception.
     commands:
       - cmd: 'wscat -c ws://{{TARGET}}:{{PORT|80}}/ws/chat --header ''Origin: https://evil.com'' --header ''Cookie: {{SESSION_COOKIE}}'''

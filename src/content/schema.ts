@@ -1,24 +1,61 @@
 /**
  * Unified content schema — the single source of truth for Pathfinder knowledge.
  *
- * A `Playbook` groups `Technique`s for one service/topic (e.g. "FTP", "Kerberos").
+ * A `Playbook` is a named collection of `Technique`s. There are two kinds:
+ *   - kind: 'service'      → organised by protocol/app (FTP, SMB, Kerberos…)
+ *   - kind: 'methodology'  → organised by kill-chain phase (Foothold, PrivEsc…)
+ *
  * A `Technique` is the atomic, actionable unit: one objective, its commands, why
  * it works, what the defender sees, what it produces, and how it links to other
  * techniques. Every view (Library, recommender, attack graph, Learn-mode) is a
  * projection over this data — nothing is duplicated across content files.
  *
- * Content is authored as YAML under `content/<category>/<id>.yaml` and compiled
- * to `src/lib/techniques.generated.ts` by `scripts/compile-techniques.mjs`
- * (the compiler holds the authoritative zod validator). These types are the
- * app-facing view of that compiled data.
+ * Long-form reference prose (checklists, field notes) is a separate `Guide`
+ * type — see src/content/guide.ts — because it is reference material, not an
+ * actionable unit.
+ *
+ * Content is authored as YAML under content/<category>/<id>.yaml and compiled to
+ * src/lib/techniques.generated.ts by scripts/compile-techniques.mjs (which holds
+ * the authoritative zod validator). These types are the app-facing view.
  */
 
+/**
+ * One shared phase taxonomy that both service playbooks and the methodology map
+ * onto, so techniques can be grouped by phase regardless of where they are
+ * authored.
+ */
 export type TechniquePhase =
-  | 'reconnaissance'
+  | 'recon'
   | 'enumeration'
-  | 'exploitation'
+  | 'foothold'
+  | 'credentials'
   | 'privesc'
-  | 'post-exploitation';
+  | 'lateral'
+  | 'post-exploitation'
+  | 'reporting';
+
+/** Canonical ordering for phase-grouped views. */
+export const PHASE_ORDER: TechniquePhase[] = [
+  'recon',
+  'enumeration',
+  'foothold',
+  'credentials',
+  'privesc',
+  'lateral',
+  'post-exploitation',
+  'reporting',
+];
+
+export const PHASE_LABELS: Record<TechniquePhase, string> = {
+  recon: 'Reconnaissance',
+  enumeration: 'Enumeration',
+  foothold: 'Initial Foothold',
+  credentials: 'Credential Access',
+  privesc: 'Privilege Escalation',
+  lateral: 'Lateral Movement',
+  'post-exploitation': 'Post-Exploitation',
+  reporting: 'Reporting',
+};
 
 export type TechniqueCategory =
   | 'network'
@@ -37,12 +74,16 @@ export type TechniqueEnvironment =
   | 'cloud'
   | 'general';
 
+export type PlaybookKind = 'service' | 'methodology';
+
+export type TechniquePriority = 'high' | 'medium' | 'low';
+
 /** When is a technique relevant? Consumed by the recommender. */
 export interface TechniqueTriggers {
   ports?: number[];
   services?: string[];
-  requiresFindings?: string[];      // all must be present
-  requiresAnyFindings?: string[];   // at least one must be present
+  requiresFindings?: string[]; // all must be present
+  requiresAnyFindings?: string[]; // at least one must be present
   requiresCreds?: boolean;
   requiresDomainCreds?: boolean;
   requiresShell?: boolean;
@@ -73,8 +114,8 @@ export interface Technique {
   id: string;
   title: string;
   phase: TechniquePhase;
-  /** Resolved at compile time from the parent playbook. */
-  category: TechniqueCategory;
+  /** Resolved at compile time (service playbooks) or set per item (methodology). */
+  category?: TechniqueCategory;
   /** Id of the parent playbook, resolved at compile time. */
   playbookId: string;
 
@@ -85,10 +126,15 @@ export interface Technique {
   produces?: TechniqueFinding[];
   edges?: TechniqueEdge[];
 
-  // Teaching layer (Learn-mode renders these inline).
+  priority?: TechniquePriority;
+  environments?: TechniqueEnvironment[];
+  prerequisites?: string[];
+
+  // Teaching / operational layer.
   purpose?: string;
   why?: string;
   detection?: string;
+  whatToLookFor?: string[];
 
   expectedOutput?: string[];
   commonMistakes?: string[];
@@ -96,14 +142,17 @@ export interface Technique {
   tags?: string[];
 }
 
-/** A grouping of techniques for one service/topic. */
+/** A collection of techniques for one service/topic or kill-chain phase. */
 export interface Playbook {
   id: string;
   title: string;
-  category: TechniqueCategory;
+  kind: PlaybookKind;
+  category?: TechniqueCategory; // service playbooks
   description?: string;
   triggers: TechniqueTriggers;
   environments?: TechniqueEnvironment[];
+  /** Display order (methodology phases). */
+  order?: number;
   tags?: string[];
   techniques: Technique[];
 }

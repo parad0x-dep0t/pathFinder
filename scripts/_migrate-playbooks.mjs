@@ -32,6 +32,15 @@ const clean = (obj) => {
   return out;
 };
 
+// Map the legacy 5-value StepPhase onto the unified phase taxonomy.
+const PHASE_MAP = {
+  reconnaissance: 'recon',
+  enumeration: 'enumeration',
+  exploitation: 'foothold',
+  privesc: 'privesc',
+  'post-exploitation': 'post-exploitation',
+};
+
 let fileCount = 0;
 let techCount = 0;
 
@@ -43,7 +52,7 @@ for (const pb of playbooks) {
     return clean({
       id: s.id,
       title: s.title,
-      phase: s.phase,
+      phase: PHASE_MAP[s.phase] || 'enumeration',
       purpose: s.purpose,
       commands: s.command ? [clean({ cmd: s.command })] : [],
       expectedOutput: s.expected_output,
@@ -60,6 +69,7 @@ for (const pb of playbooks) {
   const doc = clean({
     id: pb.id,
     title: pb.name,
+    kind: 'service',
     category: pb.category,
     description: pb.description,
     triggers: clean({ ports: pb.port_triggers, services: pb.service_triggers }),

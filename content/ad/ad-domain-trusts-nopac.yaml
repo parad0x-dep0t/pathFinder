@@ -1,5 +1,6 @@
 id: ad-domain-trusts-nopac
 title: Advanced Active Directory (NoPac, PetitPotam, Trusts)
+kind: service
 category: ad
 description: 'Methodology for critical domain privilege escalation: NoPac sAMAccountName Spoofing (CVE-2021-42278/42287), PetitPotam AD CS Certificate Relay, Responder LLMNR Poisoning, and Cross-Forest Domain Trusts.'
 triggers:
@@ -17,7 +18,7 @@ tags:
 techniques:
   - id: ad-responder-llmnr
     title: LLMNR / NBT-NS Poisoning (Responder)
-    phase: reconnaissance
+    phase: recon
     purpose: Poison broadcast LLMNR/NBT-NS queries on the local subnet to capture NetNTLMv2 hashes or relay authentication.
     commands:
       - cmd: sudo responder -I tun0 -dwv -F

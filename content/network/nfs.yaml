@@ -1,5 +1,6 @@
 id: nfs
 title: NFS Network File System (Ports 111 / 2049)
+kind: service
 category: network
 description: Methodology for Network File System (NFS) on ports 111 and 2049. Covers showmount share discovery, mounting exports, no_root_squash privilege escalation, and SUID file drops.
 triggers:
@@ -14,7 +15,7 @@ tags:
 techniques:
   - id: nfs-showmount
     title: Discover Available NFS Exports (showmount)
-    phase: reconnaissance
+    phase: recon
     purpose: Query the NFS rpcbind daemon to discover all exported directory paths and client access permissions.
     commands:
       - cmd: showmount -e {{TARGET}}

@@ -1,5 +1,6 @@
 id: ftp
 title: FTP Enumeration & Exploitation (Port 21)
+kind: service
 category: network
 description: Complete methodology for File Transfer Protocol (FTP) on port 21. Covers anonymous login checks, recursive downloads, brute-forcing, and common server vulnerabilities (vsftpd, ProFTPD).
 triggers:
@@ -13,7 +14,7 @@ tags:
 techniques:
   - id: ftp-anon-netexec
     title: FTP Anonymous Login Check (NetExec)
-    phase: reconnaissance
+    phase: recon
     purpose: Verify if the FTP service allows unauthenticated (anonymous:anonymous) read/write access.
     commands:
       - cmd: netexec ftp {{TARGET}} -u 'anonymous' -p ''
@@ -69,7 +70,7 @@ techniques:
       - credential-hunting
   - id: ftp-bruteforce-hydra
     title: FTP Credential Spraying & Bruteforcing
-    phase: exploitation
+    phase: foothold
     purpose: Test candidate usernames against common wordlists when default or anonymous credentials fail.
     commands:
       - cmd: hydra -L users.txt -P /usr/share/wordlists/rockyou.txt ftp://{{TARGET}} -s 21 -f -vV

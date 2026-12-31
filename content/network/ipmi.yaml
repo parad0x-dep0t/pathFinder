@@ -1,5 +1,6 @@
 id: ipmi
 title: IPMI Baseboard Management Controller (Port 623 UDP)
+kind: service
 category: network
 description: Methodology for Intelligent Platform Management Interface (IPMI / iDRAC / iLO) on UDP port 623. Covers RAKP 2.0 flaw hash dumping and Hashcat mode 7300 cracking.
 triggers:
@@ -14,7 +15,7 @@ tags:
 techniques:
   - id: ipmi-version-scan
     title: IPMI Version & BMC Detection
-    phase: reconnaissance
+    phase: recon
     purpose: Query the BMC (Baseboard Management Controller) to determine IPMI version (1.5 / 2.0) and vendor (Dell iDRAC / HP iLO / Supermicro).
     commands:
       - cmd: nmap -sU --script ipmi-version -p 623 {{TARGET}}
@@ -26,7 +27,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/623-udp-ipmi
   - id: ipmi-dump-hashes
     title: Dump RAKP User Hashes (Metasploit)
-    phase: exploitation
+    phase: foothold
     purpose: Exploit the IPMI 2.0 RAKP protocol flaw to request password verification hashes for any username without authentication.
     commands:
       - cmd: msfconsole -q -x "use auxiliary/scanner/ipmi/ipmi_dumphashes; set RHOSTS {{TARGET}}; run; exit"

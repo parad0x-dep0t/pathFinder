@@ -1,5 +1,6 @@
 id: mail-pop3-imap
 title: POP3 & IMAP Mail Service Exploitation (Ports 110 / 143 / 993 / 995)
+kind: service
 category: network
 description: Methodology for POP3 and IMAP mailboxes on ports 110, 995, 143, and 993. Covers NTLM domain info leak, interactive mailbox reading, and downloading credentials.
 triggers:
@@ -17,7 +18,7 @@ tags:
 techniques:
   - id: mail-ntlm-info
     title: POP3 / IMAP NTLM Domain Information Leak
-    phase: reconnaissance
+    phase: recon
     purpose: Query the POP3/IMAP NTLM authentication banner to extract the internal Domain name, Computer NetBIOS name, and DNS forest hierarchy.
     commands:
       - cmd: nmap -p 110,143,993,995 --script pop3-ntlm-info,imap-ntlm-info -sV {{TARGET}}

@@ -1,5 +1,6 @@
 id: lateral-movement
 title: Active Directory Lateral Movement & Execution
+kind: service
 category: ad
 description: Methods and tools for moving laterally across Windows domain workstations and servers using PsExec, WMI, WinRM, Pass-the-Hash, Overpass-the-Hash, DCOM, and Scheduled Tasks.
 triggers:
@@ -19,7 +20,7 @@ tags:
 techniques:
   - id: lateral-pass-the-hash-smb
     title: Pass-the-Hash (PTH) SMB & WMI Execution
-    phase: exploitation
+    phase: foothold
     purpose: Execute commands or interactive shells remotely using an extracted NTLM hash without knowing the plaintext password.
     commands:
       - cmd: netexec smb {{TARGET}} -u '{{USERNAME}}' -H '{{HASH}}' -d '{{DOMAIN|corp.local}}' -x 'whoami /priv'
@@ -38,7 +39,7 @@ techniques:
       - pth
   - id: lateral-wmiexec-interactive
     title: WMI Execution via Impacket (Stealthy, No Service Created)
-    phase: exploitation
+    phase: foothold
     purpose: Execute commands stealthily over WMI (Port 135 & high RPC ports) without dropping binary services like PsExec.
     commands:
       - cmd: wmiexec.py '{{DOMAIN|corp.local}}/{{USERNAME}}:{{PASSWORD}}@{{TARGET}}'
@@ -59,7 +60,7 @@ techniques:
       - stealth
   - id: lateral-dcom-exec
     title: DCOM Remote Execution (MMC20.Application / ShellWindows)
-    phase: exploitation
+    phase: foothold
     purpose: Execute code via Distributed Component Object Model (DCOM) objects to bypass endpoint detection monitoring PsExec/Service creation.
     commands:
       - cmd: dcomexec.py '{{DOMAIN|corp.local}}/{{USERNAME}}:{{PASSWORD}}@{{TARGET}}' -object MMC20
@@ -80,7 +81,7 @@ techniques:
       - stealth
   - id: lateral-scheduled-tasks
     title: Remote Scheduled Task Execution (Schtasks / Atexec)
-    phase: exploitation
+    phase: foothold
     purpose: Create and execute a one-time remote scheduled task to run an attacker payload or beacon with SYSTEM privileges.
     commands:
       - cmd: atexec.py '{{DOMAIN|corp.local}}/{{USERNAME}}:{{PASSWORD}}@{{TARGET}}' 'whoami'

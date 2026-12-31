@@ -1,5 +1,6 @@
 id: winrm
 title: Windows Remote Management (WinRM - Port 5985 / 5986)
+kind: service
 category: network
 description: Methodology for WinRM management on ports 5985 (HTTP) and 5986 (HTTPS). Covers authentication probes, Evil-WinRM interactive shells, Pass-the-Hash, and PowerShell script loading.
 triggers:
@@ -14,7 +15,7 @@ tags:
 techniques:
   - id: winrm-auth-check
     title: WinRM Authentication & Access Check (NetExec)
-    phase: reconnaissance
+    phase: recon
     purpose: Validate WinRM credentials and verify if the user belongs to Remote Management Users or Local Administrators.
     commands:
       - cmd: netexec winrm {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}'
@@ -26,7 +27,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/5985-5986-pentesting-winrm
   - id: winrm-evil-shell
     title: Interactive PowerShell Shell (Evil-WinRM)
-    phase: exploitation
+    phase: foothold
     purpose: Spawn a high-performance interactive PowerShell terminal with built-in script loading, file transfers, and in-memory execution.
     commands:
       - cmd: evil-winrm -i {{TARGET}} -u '{{USERNAME}}' -p '{{PASSWORD}}'
@@ -38,7 +39,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/5985-5986-pentesting-winrm
   - id: winrm-pth-shell
     title: Pass-the-Hash WinRM Login
-    phase: exploitation
+    phase: foothold
     purpose: Authenticate over WinRM using an extracted 32-character NTLM password hash without cracking it.
     commands:
       - cmd: evil-winrm -i {{TARGET}} -u '{{USERNAME|Administrator}}' -H '{{HASH}}'

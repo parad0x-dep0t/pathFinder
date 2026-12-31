@@ -1,5 +1,6 @@
 id: dns
 title: DNS Zone Transfers & Fuzzing (Port 53)
+kind: service
 category: network
 description: Methodology for Domain Name System (DNS) on port 53. Covers AXFR full zone transfers, subdomain brute-forcing, virtual host enumeration, and DNS record queries.
 triggers:
@@ -13,7 +14,7 @@ tags:
 techniques:
   - id: dns-zone-transfer
     title: DNS AXFR Full Zone Transfer
-    phase: reconnaissance
+    phase: recon
     purpose: Attempt an unauthenticated AXFR zone transfer to dump the entire internal DNS zone table (all subdomains, mail servers, and internal IPs).
     commands:
       - cmd: dig axfr @{{TARGET}} {{DOMAIN|corp.local}}

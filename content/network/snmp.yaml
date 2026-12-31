@@ -1,5 +1,6 @@
 id: snmp
 title: SNMP Enumeration & Process Mining (Ports 161 / 162 UDP)
+kind: service
 category: network
 description: Methodology for Simple Network Management Protocol (SNMP) on UDP ports 161 and 162. Covers community string bruteforcing, full MIB tree walking, process/command line disclosure, and NET-SNMP-EXTEND RCE.
 triggers:
@@ -15,7 +16,7 @@ tags:
 techniques:
   - id: snmp-brute-community
     title: SNMP Community String Bruteforce (onesixtyone)
-    phase: reconnaissance
+    phase: recon
     purpose: Bruteforce valid read-only and read-write community strings (public, private, manager).
     commands:
       - cmd: onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp-strings.txt {{TARGET}}
@@ -40,7 +41,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-snmp
   - id: snmp-extend-rce
     title: NET-SNMP-EXTEND Command Execution
-    phase: exploitation
+    phase: foothold
     purpose: If read-write community string is known, or custom NET-SNMP extensions are configured, query extensions for command output.
     commands:
       - cmd: snmpwalk -v2c -c {{COMMUNITY|public}} {{TARGET}} NET-SNMP-EXTEND-MIB::nsExtendObjects

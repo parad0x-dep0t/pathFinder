@@ -1,5 +1,6 @@
 id: api-security
 title: API Security Testing (REST, GraphQL & JWT)
+kind: service
 category: web
 description: Comprehensive testing methodology for modern APIs including REST endpoints, GraphQL schema introspection, Broken Object Level Auth (BOLA/IDOR), Mass Assignment, JWT token tampering, and API fuzzing.
 triggers:
@@ -22,7 +23,7 @@ tags:
 techniques:
   - id: api-kiterunner-fuzzing
     title: API Route Discovery via Kiterunner & FFUF
-    phase: reconnaissance
+    phase: recon
     purpose: Discover hidden REST API routes, API version prefixes (/v1, /v2, /api/v3), Swagger documentation, and OpenAPI schemas.
     commands:
       - cmd: kr scan http://{{TARGET}}:{{PORT|80}}/ -w /usr/share/kiterunner/routes-large.kite --max-connection-per-host 20; ffuf -u http://{{TARGET}}:{{PORT|80}}/FUZZ -w /usr/share/seclists/Discovery/Web-Content/api-endpoints.txt -mc 200,204,301,302,401,403
@@ -48,7 +49,7 @@ techniques:
       - https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/graphql
   - id: api-jwt-tampering-none-alg
     title: JWT Algorithm None & Secret Key Cracking
-    phase: exploitation
+    phase: foothold
     purpose: Test JSON Web Tokens for alg none signature bypasses, weak HMAC secrets, and privilege claim tampering (role admin).
     commands:
       - cmd: jwt_tool {{JWT_TOKEN}} -X a; hashcat -m 16500 -a 0 '{{JWT_TOKEN}}' /usr/share/wordlists/rockyou.txt
@@ -62,7 +63,7 @@ techniques:
       - https://portswigger.net/web-security/jwt
   - id: api-bola-idor-testing
     title: Broken Object Level Authorization (BOLA / IDOR)
-    phase: exploitation
+    phase: foothold
     purpose: Test API resource identifiers (/api/v1/users/{id}, /api/v1/orders/{orderId}) with horizontal and vertical privilege escalation IDs.
     commands:
       - cmd: 'curl -s -H ''Authorization: Bearer {{AUTH_TOKEN}}'' http://{{TARGET}}:{{PORT|80}}/api/v1/users/1; curl -s -H ''Authorization: Bearer {{AUTH_TOKEN}}'' http://{{TARGET}}:{{PORT|80}}/api/v1/users/2'

@@ -1,0 +1,65 @@
+id: phase-00-prep
+title: Preparation
+kind: methodology
+description: Engagement scoping, network range validation, tool setup, note initialization, and credential database provisioning.
+order: 0
+techniques:
+  - id: prep-scope-verification
+    title: Verify Scope Boundaries
+    phase: recon
+    commands:
+      - title: Record In-Scope Target IP Range
+        cmd: echo "{{TARGET}}" >> in_scope_targets.txt
+        note: Save authorized targets to project tracking file.
+    edges:
+      - type: leadsTo
+        target: prep-ip-ranges
+        note: Verify route reachability after scope confirmation
+    priority: high
+    prerequisites:
+      - Written authorization and Rules of Engagement (RoE) document
+    purpose: Ensure testing activities strictly adhere to agreed IP ranges, domains, and exclusions to prevent unauthorized system disruption.
+    whatToLookFor:
+      - Explicit CIDR ranges and domain names
+      - Excluded critical production infrastructure (OT, domain root DCs, medical devices)
+      - Permitted test times and emergency stop contacts
+  - id: prep-ip-ranges
+    title: IP Ranges & Network Routing
+    phase: recon
+    commands:
+      - title: Check Route to Target Segment
+        cmd: ip route get {{TARGET}}
+        note: Confirm default gateway or dedicated VPN tunnel interface routes to target.
+      - title: Single Probe Ping
+        cmd: ping -c 2 -W 1 {{TARGET}}
+        note: 'ICMP echo check (note: ICMP may be filtered by firewalls).'
+    edges:
+      - type: leadsTo
+        target: prep-cred-db
+        note: Prepare database for storing recovered hashes and tokens
+    priority: high
+    prerequisites:
+      - Active VPN connection or direct local segment access
+    purpose: Validate connectivity to assigned target ranges through VPN or local interface.
+    whatToLookFor:
+      - Correct tun0 or eth0 interface routing
+      - Subnet mask and broadcast boundaries
+  - id: prep-cred-db
+    title: Credential Database & Storage
+    phase: recon
+    commands:
+      - title: Initialize NetExec Workspace
+        cmd: nxc smb --init-db
+        note: Initialize or verify local NetExec SQLite backend.
+    edges:
+      - type: leadsTo
+        target: host-disc-tcp
+        note: Proceed to network discovery once workspace is initialized
+    priority: medium
+    prerequisites:
+      - Local workstation readiness
+    purpose: Establish secure local storage for discovered usernames, plaintext passwords, hashes, Kerberos tickets, and private keys.
+    whatToLookFor:
+      - Encrypted storage for high-value client credentials
+      - Consistent credential normalization (DOMAIN\Username vs Username@domain)
+triggers: {}

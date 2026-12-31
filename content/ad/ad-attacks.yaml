@@ -1,5 +1,6 @@
 id: ad-attacks
 title: Active Directory Lateral Movement & Dominance
+kind: service
 category: ad
 description: Methodology for Active Directory post-foothold attacks. Covers DCSync NTDS password dumping, Pass-the-Hash, AD CS certificate template abuse, and Golden Tickets.
 triggers:
