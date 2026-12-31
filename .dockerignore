@@ -1,0 +1,29 @@
+# Build artifacts & deps (reinstalled/rebuilt inside the image)
+node_modules
+.next
+out
+build
+dist
+*.tsbuildinfo
+
+# VCS & CI
+.git
+.github
+.gitignore
+.gitattributes
+
+# Docs, mockups, and source notes not needed to build the app
+docs
+design-mockups
+notion_pentester_path
+
+# Docker & env
+Dockerfile
+.dockerignore
+docker-compose.yml
+.env*
+.vercel
+
+# Misc
+.DS_Store
+npm-debug.log*
