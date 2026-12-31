@@ -53,7 +53,7 @@ export const LootLocker: React.FC<LootLockerProps> = ({ target }) => {
       </div>
 
       {/* Flags */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 space-y-3">
+      <section className="rounded-2xl border border-slate-800 bg-[#14171d] p-4 space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
           <Flag className="w-4 h-4 text-gold-400" />
           <span>CAPTURED FLAGS</span>
@@ -99,7 +99,7 @@ export const LootLocker: React.FC<LootLockerProps> = ({ target }) => {
       </section>
 
       {/* Credentials & hashes */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 space-y-3">
+      <section className="rounded-2xl border border-slate-800 bg-[#14171d] p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
             <Key className="w-4 h-4 text-gold-400" />
@@ -151,7 +151,7 @@ export const LootLocker: React.FC<LootLockerProps> = ({ target }) => {
       </section>
 
       {/* Findings */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 space-y-3">
+      <section className="rounded-2xl border border-slate-800 bg-[#14171d] p-4 space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
           <ShieldAlert className="w-4 h-4 text-gold-400" />
           <span>CONFIRMED FINDINGS ({findings.length})</span>

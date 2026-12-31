@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
     totalSteps > 0 ? Math.min(100, Math.round((completedStepsCount / totalSteps) * 100)) : 0;
 
   return (
-    <header className="border-b border-slate-800 bg-[#080d1a]/80 backdrop-blur sticky top-0 z-30 px-4 py-3 flex flex-wrap items-center justify-between gap-4 font-mono">
+    <header className="border-b border-[#242a33] bg-[#0c0f14]/85 backdrop-blur sticky top-0 z-30 px-5 py-3 flex flex-wrap items-center justify-between gap-4">
       {/* Left Target Info & Sidebar Toggle */}
       <div className="flex items-center gap-3">
         {!isSidebarOpen && activeView !== 'methodology' && (
@@ -113,21 +113,21 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         )}
 
-        <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-gold-400 shadow-cyber-sm">
+        <div className="p-2 rounded-lg bg-[#191d24] border border-[#242a33] text-[#9aa3af]">
           <Server className="w-5 h-5" />
         </div>
 
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-bold text-sm text-slate-100 font-mono tracking-wide">
+            <h1 className="font-semibold text-sm text-[#e7e9ee] tracking-tight">
               {target.name}
             </h1>
-            <span className="text-xs text-gold-400 font-mono">
-              ({target.ipOrHostname})
+            <span className="text-xs text-[#9aa3af] mono">
+              {target.ipOrHostname}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-400">
+          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6b7280]">
             {target.domain && (
               <span className="flex items-center gap-1">
                 <Globe className="w-3 h-3" />
@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
 
             {/* OS */}
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-900 text-slate-400 border border-slate-800 uppercase">
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#191d24] text-[#9aa3af] border border-[#242a33] uppercase tracking-wide">
               {target.os}
             </span>
           </div>
@@ -144,95 +144,53 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Quick View Switcher Navigation */}
-      <div className="bg-slate-950/90 border border-slate-800 p-0.5 rounded-xl flex items-center shadow-inner text-xs font-mono">
-        <button
-          type="button"
-          onClick={() => setActiveView('roadmap')}
-          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-            activeView === 'roadmap'
-              ? 'bg-gold-950 text-gold-300 border border-gold-700 font-bold shadow-cyber-sm'
-              : 'text-slate-400 hover:text-slate-200'
-          }`}
-          title="Switch to Target Roadmap view"
-        >
-          <Compass className="w-3.5 h-3.5 text-gold-400" />
-          <span>Roadmap</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveView('methodology')}
-          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-            activeView === 'methodology'
-              ? 'bg-cyan-950 text-cyan-300 border border-cyan-700 font-bold shadow-cyber-sm'
-              : 'text-slate-400 hover:text-slate-200'
-          }`}
-          title="Switch to 15-Phase Field Methodology Cheatsheet"
-        >
-          <FileSpreadsheet className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Methodology Cheatsheet</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveView('playbook')}
-          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-            activeView === 'playbook'
-              ? 'bg-blue-950 text-blue-300 border border-blue-700 font-bold shadow-cyber-sm'
-              : 'text-slate-400 hover:text-slate-200'
-          }`}
-          title="Switch to Service & Exploit Playbooks"
-        >
-          <Layers className="w-3.5 h-3.5 text-blue-400" />
-          <span>Playbooks</span>
-        </button>
+      <div className="bg-[#14171d] border border-[#242a33] p-1 rounded-lg flex items-center text-xs">
+        {[
+          { view: 'roadmap' as ActiveView, icon: Compass, label: 'Roadmap', title: 'Switch to Target Roadmap view' },
+          { view: 'methodology' as ActiveView, icon: FileSpreadsheet, label: 'Methodology', title: 'Switch to 15-Phase Field Methodology Cheatsheet' },
+          { view: 'playbook' as ActiveView, icon: Layers, label: 'Playbooks', title: 'Switch to Service & Exploit Playbooks' },
+        ].map(({ view, icon: Icon, label, title }) => (
+          <button
+            key={view}
+            type="button"
+            onClick={() => setActiveView(view)}
+            className={`px-3 py-1.5 rounded-md transition-colors flex items-center gap-1.5 font-medium ${
+              activeView === view
+                ? 'bg-[#1f242c] text-[#e7e9ee] shadow-sm'
+                : 'text-[#9aa3af] hover:text-[#e7e9ee]'
+            }`}
+            title={title}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            <span>{label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Center & Right Controls */}
       <div className="flex items-center gap-3 flex-wrap">
         {/* DETAIL / EXPERIENCE LEVEL SELECTOR */}
-        <div className="bg-slate-950/90 border border-slate-800 p-0.5 rounded-xl flex items-center shadow-inner text-[11px] font-mono">
-          <button
-            type="button"
-            onClick={() => setExperienceLevel('beginner')}
-            className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 ${
-              experienceLevel === 'beginner'
-                ? 'bg-gold-950 text-gold-300 border border-gold-700 shadow-cyber-sm font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-            title="Beginner Mode: Full explanations, if-success/if-failure guidance, expected output, and pitfalls"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
-            <span>Beginner</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setExperienceLevel('intermediate')}
-            className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 ${
-              experienceLevel === 'intermediate'
-                ? 'bg-amber-950 text-amber-300 border border-amber-700 shadow-sm font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-            title="Intermediate Mode: Commands, purpose, and common pitfalls (Hides repetitive if-success/if-failure boxes)"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-            <span>Intermediate</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setExperienceLevel('advanced')}
-            className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 ${
-              experienceLevel === 'advanced'
-                ? 'bg-rose-950 text-rose-300 border border-rose-700 shadow-sm font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-            title="Pro / Fast Mode: High-density commands only with 1-click copy"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-            <span>Pro</span>
-          </button>
+        <div className="bg-[#14171d] border border-[#242a33] p-1 rounded-lg flex items-center text-[11px]">
+          {[
+            { level: 'beginner' as const, label: 'Beginner', dot: 'bg-[#3fb950]', title: 'Beginner Mode: Full explanations, if-success/if-failure guidance, expected output, and pitfalls' },
+            { level: 'intermediate' as const, label: 'Intermediate', dot: 'bg-[#d29922]', title: 'Intermediate Mode: Commands, purpose, and common pitfalls (Hides repetitive if-success/if-failure boxes)' },
+            { level: 'advanced' as const, label: 'Pro', dot: 'bg-[#f85149]', title: 'Pro / Fast Mode: High-density commands only with 1-click copy' },
+          ].map(({ level, label, dot, title }) => (
+            <button
+              key={level}
+              type="button"
+              onClick={() => setExperienceLevel(level)}
+              className={`px-2.5 py-1.5 rounded-md transition-colors flex items-center gap-1.5 font-medium ${
+                experienceLevel === level
+                  ? 'bg-[#1f242c] text-[#e7e9ee] shadow-sm'
+                  : 'text-[#9aa3af] hover:text-[#e7e9ee]'
+              }`}
+              title={title}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Right: Shell Status, Active Cred, Streamer Mode, Progress, Actions */}
@@ -241,10 +199,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={toggleLearnMode}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               learnMode
-                ? 'bg-gold-500/15 text-gold-300 border-gold-500/50 font-bold'
-                : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#1f242c] text-[#e0c67e] border-[#30373f]'
+                : 'bg-transparent text-[#9aa3af] border-[#242a33] hover:text-[#e7e9ee] hover:bg-[#191d24]'
             }`}
             title={learnMode ? 'Learn mode ON: showing why each step works and what defenders see' : 'Learn mode OFF: click to show teaching notes on steps'}
           >
@@ -256,20 +214,20 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={toggleStreamerMode}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               isStreamerMode
-                ? 'bg-purple-950/80 text-purple-300 border-purple-700 shadow-sm font-bold'
-                : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#1f242c] text-[#c4b5fd] border-[#30373f]'
+                : 'bg-transparent text-[#9aa3af] border-[#242a33] hover:text-[#e7e9ee] hover:bg-[#191d24]'
             }`}
             title={isStreamerMode ? 'Streamer Mode ON: Sensitive credentials are masked (Click to show)' : 'Streamer Mode OFF: Click to mask sensitive secrets'}
           >
-            {isStreamerMode ? <EyeOff className="w-3.5 h-3.5 text-purple-400" /> : <Eye className="w-3.5 h-3.5" />}
+            {isStreamerMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{isStreamerMode ? 'Censor ON' : 'Censor'}</span>
           </button>
 
           {/* Shell Status Pill */}
           <div
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border font-semibold ${shellMeta.color}`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#242a33] bg-[#14171d] text-[#9aa3af]"
           >
             <span className={`w-2 h-2 rounded-full ${shellMeta.dot}`} />
             <span>{shellMeta.label}</span>
@@ -278,19 +236,19 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Active Credential Pill */}
           {activeCredential && (
             <div
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-900 text-amber-300 border border-slate-800"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#14171d] text-[#e0c67e] border border-[#242a33]"
               title="Active credential used for command interpolation"
             >
-              <Key className="w-3 h-3 text-amber-400" />
-              <span>{activeCredential.username}</span>
+              <Key className="w-3 h-3" />
+              <span className="mono">{activeCredential.username}</span>
             </div>
           )}
 
           {/* Target Progress Pill */}
-          <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-lg text-xs font-mono">
-            <span className="text-slate-400">Progress:</span>
-            <span className="text-gold-400 font-bold">
-              {completedStepsCount}/{totalSteps} ({progressPercentage}%)
+          <div className="flex items-center gap-2 bg-[#14171d] border border-[#242a33] px-3 py-1.5 rounded-lg text-xs">
+            <span className="text-[#6b7280]">Progress</span>
+            <span className="text-[#e7e9ee] font-semibold mono">
+              {completedStepsCount}/{totalSteps} · {progressPercentage}%
             </span>
           </div>
 
@@ -299,16 +257,16 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenNmapModal}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-cyan-800/60 font-semibold transition-all hover:border-cyan-500"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#9aa3af] bg-transparent hover:bg-[#191d24] hover:text-[#e7e9ee] border border-[#242a33] font-medium transition-colors"
               title="Import Nmap scan results to update open ports"
             >
-              <span className="text-cyan-400">⚡</span>
+              <Server className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Import Nmap</span>
             </button>
             <button
               type="button"
               onClick={onOpenNewTargetModal}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono text-slate-950 bg-gold-400 hover:bg-gold-300 font-bold transition-all shadow-cyber-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#141008] bg-[#d4a94e] hover:bg-[#e0c67e] font-semibold transition-colors"
               title="Create new target engagement"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -317,7 +275,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenResetModal}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-slate-400 hover:text-rose-300 bg-slate-900 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-800/80 transition-all font-medium"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#9aa3af] hover:text-[#f85149] bg-transparent hover:bg-[#191d24] border border-[#242a33] transition-colors font-medium"
               title="Start fresh and clear out old engagement data"
             >
               <RotateCcw className="w-3.5 h-3.5" />

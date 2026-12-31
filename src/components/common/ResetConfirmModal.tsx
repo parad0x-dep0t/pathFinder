@@ -18,7 +18,7 @@ export const ResetConfirmModal: React.FC<ResetConfirmModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#0b1120] border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-cyber-md space-y-0">
+      <div className="bg-[#14171d] border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-cyber-md space-y-0">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-slate-800/80 bg-slate-950/40">
           <div className="flex items-center gap-2.5">

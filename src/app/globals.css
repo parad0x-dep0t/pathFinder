@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================================
+   Modern clean dashboard — design tokens
+   A calmer, whitespace-forward language. Sans-serif UI text, mono reserved
+   for commands/code. Flat surfaces, soft neutral shadows (no neon glow).
+   ========================================================================= */
+:root {
+  --bg: #0a0c10;          /* app background */
+  --surface: #14171d;     /* card / panel */
+  --surface-2: #191d24;   /* raised / hover */
+  --surface-3: #1f242c;   /* inset (code, inputs) */
+  --border: #242a33;      /* default hairline */
+  --border-strong: #30373f;
+  --text: #e7e9ee;        /* primary */
+  --text-muted: #9aa3af;  /* secondary */
+  --text-dim: #6b7280;    /* labels / tertiary */
+  --accent: #d4a94e;      /* single calm accent (gold) */
+  --accent-hover: #e0c67e;
+  --accent-ink: #141008;  /* text on accent */
+  --success: #3fb950;
+  --warn: #d29922;
+  --danger: #f85149;
+  --info: #58a6ff;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
 @layer base {
   :root {
     --background: 222.2 84% 4.9%;
@@ -9,63 +35,128 @@
   }
 
   body {
-    background-color: #050811;
-    color: #e2e8f0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
+
+  h1, h2, h3, h4 { letter-spacing: -0.01em; }
 }
 
-/* Custom Cyberpunk / Terminal Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* =========================================================================
+   Reusable component classes (modern clean dashboard)
+   ========================================================================= */
+@layer components {
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .card-interactive {
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .card-interactive:hover {
+    background-color: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover { background-color: var(--accent-hover); }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background-color: var(--surface-2);
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .input {
+    background-color: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8125rem;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* Monospace only where it belongs: commands, IPs, code */
+  .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, monospace; }
 }
 
-::-webkit-scrollbar-track {
-  background: #0b1120;
-}
+/* =========================================================================
+   Scrollbar — slim, neutral
+   ========================================================================= */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a313b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a424e; }
 
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #b4893a;
-}
-
-/* Cyber Glow Utilities */
-.glow-emerald {
-  box-shadow: 0 0 14px -4px rgba(212, 169, 78, 0.22);
-}
-
-.glow-gold {
-  box-shadow: 0 0 14px -4px rgba(212, 169, 78, 0.22);
-}
-
-.glow-cyan {
-  box-shadow: 0 0 15px -3px rgba(6, 182, 212, 0.3);
-}
-
-.glow-rose {
-  box-shadow: 0 0 15px -3px rgba(244, 63, 94, 0.3);
+/* =========================================================================
+   Backward-compat: neutralize the old cyber glow/glass utilities so views
+   not yet restyled still read flat and clean.
+   ========================================================================= */
+.glow-emerald, .glow-gold, .glow-cyan, .glow-rose {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .glass-panel {
-  background: rgba(11, 17, 32, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(30, 41, 59, 0.7);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
-
 .glass-panel-hover:hover {
-  border-color: rgba(51, 65, 85, 0.9);
-  background: rgba(15, 23, 42, 0.85);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 
 .radar-grid {
-  background-size: 30px 30px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
 }

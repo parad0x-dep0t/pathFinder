@@ -50,23 +50,22 @@ interface RailButtonProps {
 }
 
 const RailButton: React.FC<RailButtonProps> = ({ icon, label, active, onClick, accent = 'gold' }) => {
-  const activeCls =
-    accent === 'cyan'
-      ? 'text-cyan-300 bg-cyan-500/8 border-cyan-400'
-      : accent === 'rose'
-      ? 'text-rose-300 bg-rose-500/8 border-rose-400'
-      : 'text-gold-300 bg-gold-500/8 border-gold-400';
+  const activeText =
+    accent === 'rose' ? 'text-rose-300' : accent === 'cyan' ? 'text-[#e7e9ee]' : 'text-[#e7e9ee]';
   return (
     <button
       type="button"
       onClick={onClick}
       title={label}
-      className={`w-full flex flex-col items-center gap-1 py-2 border-l-2 transition-colors ${
-        active ? activeCls : 'text-slate-500 border-transparent hover:text-slate-200 hover:bg-slate-800/40'
+      className={`mx-1.5 rounded-lg flex flex-col items-center gap-1 py-2 transition-colors ${
+        active
+          ? `${activeText} bg-[#1f242c]`
+          : 'text-[#6b7280] hover:text-[#e7e9ee] hover:bg-[#191d24]'
       }`}
     >
       <span className="w-5 h-5 grid place-items-center">{icon}</span>
-      <span className="text-[9px] font-mono leading-none">{label}</span>
+      <span className="text-[10px] font-medium leading-none tracking-tight">{label}</span>
+      {active && <span className="h-0.5 w-5 rounded-full bg-[#d4a94e]" />}
     </button>
   );
 };
@@ -125,9 +124,9 @@ export const IconRail: React.FC<IconRailProps> = ({
   })();
 
   return (
-    <div className="flex shrink-0 border-r border-slate-800">
+    <div className="flex shrink-0 border-r border-[#242a33]">
       {/* Icon Rail */}
-      <nav className="w-16 bg-[#080d1a] flex flex-col items-stretch py-2 h-auto lg:h-screen">
+      <nav className="w-16 bg-[#0c0f14] flex flex-col items-stretch py-2 h-auto lg:h-screen gap-0.5">
         {/* Brand */}
         <button
           type="button"
@@ -161,7 +160,7 @@ export const IconRail: React.FC<IconRailProps> = ({
 
       {/* Contextual Drawer */}
       {drawer && (
-        <aside className="w-64 bg-[#0a0f1c] border-l border-slate-800 flex flex-col h-auto lg:h-screen">
+        <aside className="w-64 bg-[#101319] border-l border-slate-800 flex flex-col h-auto lg:h-screen">
           {/* Drawer header + target selector */}
           <div className="p-3 border-b border-slate-800 space-y-2">
             <div className="flex items-center justify-between">

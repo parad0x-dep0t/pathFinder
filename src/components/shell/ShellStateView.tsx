@@ -69,7 +69,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm space-y-1">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 shadow-sm space-y-1">
         <div className="flex items-center gap-2">
           <Terminal className="w-5 h-5 text-gold-400" />
           <h2 className="text-xl font-bold text-slate-100">Shell & Foothold State</h2>
@@ -82,7 +82,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
       {/* Main Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Foothold & OS card */}
-        <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-5">
+        <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 space-y-5">
           <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider font-mono flex items-center gap-2">
             <Server className="w-4 h-4 text-cyan-400" />
             <span>Target OS & Access Switch</span>
@@ -153,7 +153,7 @@ export const ShellStateView: React.FC<ShellStateViewProps> = ({ target }) => {
         </div>
 
         {/* Privilege Level & Groups */}
-        <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-5">
+        <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 space-y-5">
           <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider font-mono flex items-center gap-2">
             <Shield className="w-4 h-4 text-gold-400" />
             <span>Privileges & Groups</span>

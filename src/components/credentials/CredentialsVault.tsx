@@ -75,7 +75,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <Key className="w-5 h-5 text-gold-400" />
@@ -116,7 +116,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
           </button>
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden">
+        <div className="rounded-xl border border-slate-800 bg-[#14171d] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
@@ -253,7 +253,7 @@ export const CredentialsVault: React.FC<CredentialsVaultProps> = ({ target }) =>
       {/* Add Credential Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0b1120] border border-slate-800 rounded-xl max-w-md w-full p-5 shadow-cyber-md space-y-4">
+          <div className="bg-[#14171d] border border-slate-800 rounded-xl max-w-md w-full p-5 shadow-cyber-md space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Key className="w-5 h-5 text-gold-400" />

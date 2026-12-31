@@ -103,7 +103,7 @@ export const StepCard: React.FC<StepCardProps> = ({
       case 'skipped':
         return 'border-slate-700 bg-slate-900/40 opacity-70';
       default:
-        return 'border-slate-800 bg-[#0b1120]/90';
+        return 'border-slate-800 bg-[#14171d]/90';
     }
   };
 

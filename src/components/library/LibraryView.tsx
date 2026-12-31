@@ -81,7 +81,7 @@ function TechniqueCard({ tech }: { tech: Technique }) {
   const [open, setOpen] = useState(false);
   const collectionTitle = COLLECTION_TITLES[tech.playbookId];
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden">
+    <div className="rounded-xl border border-slate-800 bg-[#14171d] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -264,7 +264,7 @@ export const LibraryView: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search techniques, commands, tags…"
-          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 text-sm font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-gold-700"
+          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#14171d] border border-slate-800 text-sm font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-gold-700"
         />
       </div>
 

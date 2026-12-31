@@ -50,7 +50,7 @@ export default function Home() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#050811] flex items-center justify-center text-slate-400 font-mono text-xs">
+      <div className="min-h-screen bg-[#0a0c10] flex items-center justify-center text-slate-400 font-mono text-xs">
         <div className="flex items-center gap-2">
           <Compass className="w-5 h-5 text-gold-400 animate-spin" />
           <span>Initializing Pathfinder Environment...</span>
@@ -72,7 +72,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen bg-[#050811] text-slate-200">
+    <div className="flex flex-col lg:flex-row min-h-screen bg-[#0a0c10] text-slate-200">
       {/* Slim icon rail nav (with contextual Services / Playbooks drawer) */}
       <IconRail
         target={activeTarget}
@@ -142,7 +142,7 @@ export default function Home() {
                     activeCredential={activeCredential}
                   />
                 ) : (
-                  <div className="p-8 rounded-xl border border-slate-800 bg-[#0b1120] text-center space-y-3 font-mono">
+                  <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-3 font-mono">
                     <BookOpen className="w-8 h-8 text-slate-500 mx-auto" />
                     <p className="text-sm text-slate-300 font-bold">No Playbook Selected</p>
                     <p className="text-xs text-slate-500">
@@ -192,7 +192,7 @@ export default function Home() {
           </main>
         ) : (
           <div className="flex-1 flex items-center justify-center p-6 text-center">
-            <div className="max-w-xl w-full space-y-6 rounded-2xl border border-slate-800 bg-[#0b1120] p-8 shadow-cyber-md relative overflow-hidden">
+            <div className="max-w-xl w-full space-y-6 rounded-2xl border border-slate-800 bg-[#14171d] p-8 shadow-cyber-md relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 

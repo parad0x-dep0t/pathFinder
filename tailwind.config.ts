@@ -60,10 +60,11 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        "cyber-sm": "0 0 10px -3px rgba(212, 169, 78, 0.12)",
-        "cyber-md": "0 0 18px -4px rgba(212, 169, 78, 0.18)",
-        "cyber-cyan": "0 0 20px -3px rgba(6, 182, 212, 0.25)",
-        "cyber-rose": "0 0 20px -3px rgba(244, 63, 94, 0.25)",
+        // Modern clean dashboard: soft neutral shadows, no neon glow.
+        "cyber-sm": "0 1px 2px rgba(0, 0, 0, 0.25)",
+        "cyber-md": "0 4px 12px rgba(0, 0, 0, 0.22)",
+        "cyber-cyan": "0 1px 2px rgba(0, 0, 0, 0.25)",
+        "cyber-rose": "0 1px 2px rgba(0, 0, 0, 0.25)",
       },
       animation: {
         "pulse-subtle": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",

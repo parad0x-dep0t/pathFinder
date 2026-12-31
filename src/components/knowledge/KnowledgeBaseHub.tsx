@@ -126,7 +126,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
   return (
     <div className="space-y-6 font-mono">
       {/* Hub Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm space-y-4">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -215,7 +215,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
       {/* Main Two-Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Side: Notes Index List */}
-        <div className="lg:col-span-4 rounded-xl border border-slate-800 bg-[#0b1120] p-3 space-y-1.5 max-h-[75vh] overflow-y-auto text-xs">
+        <div className="lg:col-span-4 rounded-xl border border-slate-800 bg-[#14171d] p-3 space-y-1.5 max-h-[75vh] overflow-y-auto text-xs">
           <div className="px-2 py-1 text-[11px] text-slate-500 font-bold uppercase tracking-wider flex items-center justify-between">
             <span>Documents ({filteredNotes.length})</span>
             {selectedCategory !== 'all' && (
@@ -265,7 +265,7 @@ export const KnowledgeBaseHub: React.FC<KnowledgeBaseHubProps> = ({
         </div>
 
         {/* Right Side: Active Guide Document Viewer */}
-        <div className="lg:col-span-8 rounded-xl border border-slate-800 bg-[#0b1120] p-6 shadow-cyber-md space-y-6 max-h-[85vh] overflow-y-auto">
+        <div className="lg:col-span-8 rounded-xl border border-slate-800 bg-[#14171d] p-6 shadow-cyber-md space-y-6 max-h-[85vh] overflow-y-auto">
           {currentNote ? (
             <div className="space-y-6">
               {/* Document Header */}

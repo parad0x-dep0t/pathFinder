@@ -41,11 +41,11 @@ export const HostNode = memo(({ data, selected }: NodeProps<HostNodeType>) => {
 
   return (
     <div
-      className={`min-w-[240px] max-w-[280px] rounded-2xl border bg-[#0b1120] p-4 shadow-cyber-md transition-all cursor-pointer ${
+      className={`min-w-[240px] max-w-[280px] rounded-2xl border bg-[#14171d] p-4 shadow-cyber-md transition-all cursor-pointer ${
         selected
           ? 'border-cyan-400 ring-2 ring-cyan-500/50 shadow-cyber-cyan'
           : host.hasShell
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/30'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/30'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
@@ -232,11 +232,11 @@ export const TechniqueNode = memo(({ data, selected }: NodeProps<TechniqueNodeTy
 
   return (
     <div
-      className={`min-w-[210px] max-w-[250px] rounded-2xl border bg-[#0b1120] p-3 shadow-cyber-sm transition-all cursor-pointer ${
+      className={`min-w-[210px] max-w-[250px] rounded-2xl border bg-[#14171d] p-3 shadow-cyber-sm transition-all cursor-pointer ${
         selected
           ? 'border-gold-400 ring-2 ring-gold-500/50 shadow-cyber-sm'
           : step.isCompleted
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/30'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/30'
           : 'border-slate-800 hover:border-slate-700'
       }`}
     >
@@ -296,10 +296,10 @@ export const CredentialNode = memo(({ data, selected }: NodeProps<CredentialNode
 
   return (
     <div
-      className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#0b1120] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
+      className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#14171d] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
         selected
           ? 'border-amber-400 ring-2 ring-amber-500/50'
-          : 'border-amber-900/40 bg-gradient-to-b from-[#0b1120] to-amber-950/20 hover:border-amber-700/60'
+          : 'border-amber-900/40 bg-gradient-to-b from-[#14171d] to-amber-950/20 hover:border-amber-700/60'
       }`}
     >
       <Handle
@@ -349,12 +349,12 @@ export const SessionNode = memo(({ data, selected }: NodeProps<SessionNodeType>)
 
   return (
     <div
-      className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#0b1120] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
+      className={`min-w-[190px] max-w-[230px] rounded-2xl border bg-[#14171d] p-3.5 shadow-cyber-sm transition-all cursor-pointer ${
         selected
           ? 'border-gold-400 ring-2 ring-gold-500/50'
           : isRoot
-          ? 'border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/40'
-          : 'border-cyan-800/60 bg-gradient-to-b from-[#0b1120] to-cyan-950/20'
+          ? 'border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/40'
+          : 'border-cyan-800/60 bg-gradient-to-b from-[#14171d] to-cyan-950/20'
       }`}
     >
       <Handle

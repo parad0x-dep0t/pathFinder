@@ -66,43 +66,43 @@ export const CtfHud: React.FC<CtfHudProps> = ({ target }) => {
   const rootCaptured = ctf.rootFlag?.captured;
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0b1120]/70 px-4 py-3 flex items-center gap-4 flex-wrap font-mono">
+    <div className="rounded-xl border border-[#242a33] bg-[#14171d] px-5 py-4 flex items-center gap-5 flex-wrap">
       {/* Box identity */}
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 grid place-items-center text-gold-300">
+        <div className="w-9 h-9 rounded-lg bg-[#191d24] border border-[#242a33] grid place-items-center text-[#9aa3af]">
           <Box className="w-4 h-4" />
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-bold text-slate-100">{target.name}</span>
-            <span className="text-xs text-gold-300/90">{target.ipOrHostname}</span>
+            <span className="text-sm font-semibold text-[#e7e9ee]">{target.name}</span>
+            <span className="text-xs text-[#9aa3af] mono">{target.ipOrHostname}</span>
             {diff && (
-              <span className={`px-1.5 py-0.5 rounded text-[10px] border ${diff.cls}`}>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium border ${diff.cls}`}>
                 {diff.label}
               </span>
             )}
             {ctf.platform && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] bg-slate-900 text-slate-400 border border-slate-800">
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#191d24] text-[#9aa3af] border border-[#242a33]">
                 {ctf.platform}
               </span>
             )}
           </div>
           {target.domain && (
-            <div className="text-[11px] text-slate-500 mt-0.5">{target.domain}</div>
+            <div className="text-[11px] text-[#6b7280] mt-0.5">{target.domain}</div>
           )}
         </div>
       </div>
 
       {/* Timer */}
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800">
-        <Timer className="w-3.5 h-3.5 text-slate-500" />
-        <span className="text-slate-500 text-[11px] hidden sm:inline">ENGAGEMENT</span>
-        <span className="text-gold-300 font-bold text-sm tabular-nums">{formatDuration(elapsed)}</span>
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#101319] border border-[#242a33]">
+        <Timer className="w-3.5 h-3.5 text-[#6b7280]" />
+        <span className="label hidden sm:inline">Engagement</span>
+        <span className="text-[#e7e9ee] font-semibold text-sm tabular-nums mono">{formatDuration(elapsed)}</span>
         <button
           type="button"
           onClick={toggleTimer}
           title={timer.running ? 'Pause timer' : 'Start timer'}
-          className="ml-1 w-6 h-6 grid place-items-center rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-gold-300 hover:border-gold-500/40 transition-colors"
+          className="ml-1 w-6 h-6 grid place-items-center rounded-md bg-[#191d24] border border-[#242a33] text-[#9aa3af] hover:text-[#e7e9ee] hover:border-[#30373f] transition-colors"
         >
           {timer.running ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
         </button>
@@ -110,7 +110,7 @@ export const CtfHud: React.FC<CtfHudProps> = ({ target }) => {
           type="button"
           onClick={resetTimer}
           title="Reset timer"
-          className="w-6 h-6 grid place-items-center rounded-lg bg-slate-900 border border-slate-800 text-slate-500 hover:text-rose-300 transition-colors"
+          className="w-6 h-6 grid place-items-center rounded-md bg-[#191d24] border border-[#242a33] text-[#6b7280] hover:text-[#f85149] transition-colors"
         >
           <RotateCcw className="w-3 h-3" />
         </button>
@@ -122,29 +122,29 @@ export const CtfHud: React.FC<CtfHudProps> = ({ target }) => {
           type="button"
           onClick={() => setFlag('user', !userCaptured)}
           title={userCaptured ? 'User flag captured — click to clear' : 'Mark user flag captured'}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-colors ${
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
             userCaptured
-              ? 'bg-green-500/10 text-green-300/90 border-green-600/30'
-              : 'bg-slate-900 text-slate-400 border-dashed border-slate-700 hover:border-gold-500/50 hover:text-gold-300'
+              ? 'bg-[#3fb950]/10 text-[#3fb950] border-[#3fb950]/30'
+              : 'bg-[#101319] text-[#9aa3af] border-dashed border-[#30373f] hover:border-[#d4a94e]/50 hover:text-[#e0c67e]'
           }`}
         >
           <Flag className="w-3.5 h-3.5" />
           <span>USER</span>
-          <span className="font-normal">{userCaptured ? '✓ captured' : '+ capture'}</span>
+          <span className="opacity-70">{userCaptured ? '✓ captured' : '+ capture'}</span>
         </button>
         <button
           type="button"
           onClick={() => setFlag('root', !rootCaptured)}
           title={rootCaptured ? 'Root flag captured — click to clear' : 'Mark root flag captured'}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-colors ${
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
             rootCaptured
-              ? 'bg-green-500/10 text-green-300/90 border-green-600/30'
-              : 'bg-slate-900 text-slate-400 border-dashed border-slate-700 hover:border-gold-500/50 hover:text-gold-300'
+              ? 'bg-[#3fb950]/10 text-[#3fb950] border-[#3fb950]/30'
+              : 'bg-[#101319] text-[#9aa3af] border-dashed border-[#30373f] hover:border-[#d4a94e]/50 hover:text-[#e0c67e]'
           }`}
         >
           <Flag className="w-3.5 h-3.5" />
           <span>ROOT</span>
-          <span className="font-normal">{rootCaptured ? '✓ captured' : '+ capture'}</span>
+          <span className="opacity-70">{rootCaptured ? '✓ captured' : '+ capture'}</span>
         </button>
       </div>
 
@@ -152,13 +152,13 @@ export const CtfHud: React.FC<CtfHudProps> = ({ target }) => {
       <div className="ml-auto flex items-center gap-3">
         <div
           className="relative w-11 h-11 rounded-full grid place-items-center"
-          style={{ background: `conic-gradient(#d4a94e 0 ${pct}%, #262a38 ${pct}% 100%)` }}
+          style={{ background: `conic-gradient(#d4a94e 0 ${pct}%, #242a33 ${pct}% 100%)` }}
         >
-          <div className="w-8 h-8 rounded-full bg-[#0b1120] grid place-items-center text-[11px] font-bold text-gold-300">
+          <div className="w-8 h-8 rounded-full bg-[#14171d] grid place-items-center text-[11px] font-semibold text-[#e7e9ee] mono">
             {pct}%
           </div>
         </div>
-        <div className="text-[11px] text-slate-500 leading-tight">
+        <div className="text-[11px] text-[#6b7280] leading-tight">
           {completedCount}/{totalSteps} steps
           <br />
           {applicablePlaybooks.length} playbooks

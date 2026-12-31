@@ -171,7 +171,7 @@ export const TargetModal: React.FC<TargetModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl max-w-lg w-full p-5 shadow-cyber-md space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#14171d] border border-slate-800 rounded-xl max-w-lg w-full p-5 shadow-cyber-md space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
             <Crosshair className="w-5 h-5 text-gold-400" />

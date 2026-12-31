@@ -126,7 +126,7 @@ Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows_server_2019`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-      <div className="bg-[#0b1120] border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-cyber-md space-y-5 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#14171d] border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-cyber-md space-y-5 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">

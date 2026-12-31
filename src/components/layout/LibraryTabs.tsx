@@ -22,7 +22,7 @@ export const LibraryTabs: React.FC = () => {
   const { activeView, setActiveView } = useTargetStore();
 
   return (
-    <div className="flex items-center gap-1 flex-wrap rounded-xl border border-slate-800 bg-[#0b1120] p-1">
+    <div className="inline-flex items-center gap-1 flex-wrap rounded-lg border border-[#242a33] bg-[#14171d] p-1">
       {TABS.map((t) => {
         const active = activeView === t.view;
         return (
@@ -30,8 +30,8 @@ export const LibraryTabs: React.FC = () => {
             key={t.view}
             type="button"
             onClick={() => setActiveView(t.view)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
-              active ? 'text-slate-950 bg-cyan-400' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              active ? 'text-[#e7e9ee] bg-[#1f242c] shadow-sm' : 'text-[#9aa3af] hover:text-[#e7e9ee]'
             }`}
           >
             {t.icon}

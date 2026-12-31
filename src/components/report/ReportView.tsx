@@ -152,7 +152,7 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
 
   if (!target) {
     return (
-      <div className="p-8 rounded-xl border border-slate-800 bg-[#0b1120] text-center space-y-2 font-mono">
+      <div className="p-8 rounded-xl border border-slate-800 bg-[#14171d] text-center space-y-2 font-mono">
         <FileText className="w-8 h-8 text-slate-500 mx-auto" />
         <p className="text-sm text-slate-300 font-bold">No active target</p>
         <p className="text-xs text-slate-500">Select or create a target to generate an engagement report.</p>
@@ -225,7 +225,7 @@ export const ReportView: React.FC<{ target: Target | null }> = ({ target }) => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5">
         <MarkdownRenderer content={markdown} />
       </div>
     </div>

@@ -227,7 +227,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
             strokeWidth: isExpanded ? 2 : 1.5,
           },
           labelStyle: { fill: isExpanded ? '#67e8f9' : '#94a3b8', fontSize: 10, fontFamily: 'monospace' },
-          labelBgStyle: { fill: '#0b1120', fillOpacity: 0.9 },
+          labelBgStyle: { fill: '#14171d', fillOpacity: 0.9 },
           markerEnd: { type: MarkerType.ArrowClosed, color: isExpanded ? '#06b6d4' : '#475569' },
         });
 
@@ -299,7 +299,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
           label: `${t.shellState.privilegeLevel === 'root' || t.shellState.privilegeLevel === 'system' ? 'Root/SYSTEM' : 'Foothold'} Shell`,
           style: { stroke: '#10b981', strokeWidth: 2 },
           labelStyle: { fill: '#6ee7b7', fontSize: 10, fontFamily: 'monospace' },
-          labelBgStyle: { fill: '#0b1120', fillOpacity: 0.9 },
+          labelBgStyle: { fill: '#14171d', fillOpacity: 0.9 },
           markerEnd: { type: MarkerType.ArrowClosed, color: '#10b981' },
         });
       }
@@ -330,7 +330,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
           label: 'Harvested Cred',
           style: { stroke: '#f59e0b', strokeWidth: 1.8 },
           labelStyle: { fill: '#fcd34d', fontSize: 10, fontFamily: 'monospace' },
-          labelBgStyle: { fill: '#0b1120', fillOpacity: 0.9 },
+          labelBgStyle: { fill: '#14171d', fillOpacity: 0.9 },
           markerEnd: { type: MarkerType.ArrowClosed, color: '#f59e0b' },
         });
       });
@@ -420,7 +420,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
   }, [selectedNode, activeTarget, isStreamerMode]);
 
   return (
-    <div className="flex flex-col h-full bg-[#050811] text-slate-200 relative overflow-hidden font-mono">
+    <div className="flex flex-col h-full bg-[#0a0c10] text-slate-200 relative overflow-hidden font-mono">
       {/* Top Toolbar */}
       <div className="border-b border-slate-800/80 bg-[#080d1a]/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-10 shrink-0">
         <div className="flex items-center gap-3">
@@ -549,7 +549,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
             }}
           >
             <Background color="#1e293b" gap={24} size={1.2} variant={BackgroundVariant.Dots} />
-            <Controls className="!bg-[#0b1120] !border-slate-800 !text-slate-300" />
+            <Controls className="!bg-[#14171d] !border-slate-800 !text-slate-300" />
             <MiniMap
               nodeColor={(n) => {
                 if (n.type === 'host') return '#06b6d4';
@@ -571,7 +571,7 @@ export const AttackGraphView: React.FC<AttackGraphViewProps> = ({
         {isInspectorOpen && selectedNode && (
           <aside className="w-full sm:w-96 lg:w-[440px] bg-[#080d1a] border-l border-slate-800 flex flex-col h-full z-20 shadow-2xl animate-in slide-in-from-right duration-200">
             {/* Inspector Header */}
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-[#0b1120]">
+            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-[#14171d]">
               <div className="flex items-center gap-2 overflow-hidden">
                 <div className="p-1.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                   {selectedNode.type === 'host' && <Server className="w-4 h-4" />}

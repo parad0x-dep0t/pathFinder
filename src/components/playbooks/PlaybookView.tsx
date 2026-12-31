@@ -94,7 +94,7 @@ export const PlaybookView: React.FC<PlaybookViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Playbook Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 shadow-sm space-y-4">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-5 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="space-y-1.5 flex-1">
             <div className="flex items-center gap-2 flex-wrap">

@@ -77,7 +77,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               onSelectMode('roadmap');
               onClose();
             }}
-            className="group relative rounded-2xl border border-slate-800 hover:border-gold-500/80 bg-gradient-to-b from-[#0b1120] to-gold-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
+            className="group relative rounded-2xl border border-slate-800 hover:border-gold-500/80 bg-gradient-to-b from-[#14171d] to-gold-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-md hover:-translate-y-1"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -127,7 +127,7 @@ export const WelcomeModeModal: React.FC<WelcomeModeModalProps> = ({
               onSelectMode('graph');
               onClose();
             }}
-            className="group relative rounded-2xl border border-slate-800 hover:border-cyan-500/80 bg-gradient-to-b from-[#0b1120] to-cyan-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-cyan hover:-translate-y-1"
+            className="group relative rounded-2xl border border-slate-800 hover:border-cyan-500/80 bg-gradient-to-b from-[#14171d] to-cyan-950/20 p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-cyber-cyan hover:-translate-y-1"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">

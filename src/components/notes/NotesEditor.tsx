@@ -78,7 +78,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-xl border border-slate-800 bg-[#14171d] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-gold-400" />
@@ -211,7 +211,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ target }) => {
         {/* Rich GFM Live Preview */}
         {(mode === 'preview' || mode === 'split') && (
           <div
-            className={`rounded-xl border border-slate-800 bg-[#0b1120] p-5 overflow-y-auto max-h-[500px] ${
+            className={`rounded-xl border border-slate-800 bg-[#14171d] p-5 overflow-y-auto max-h-[500px] ${
               mode === 'preview' ? 'md:col-span-2' : ''
             }`}
           >
