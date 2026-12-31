@@ -273,8 +273,25 @@ no duplication:
 | Guide | `content/guides/**/*.md` | `guides.generated.ts` |
 | Methodology | `src/data/methodologyData.ts` | — (drives the recommender) |
 
-**Remaining (UI-level, not content):**
-- Collapse the 9 nav views toward the 3 core surfaces (§3).
+**Done (Phase 4 — view collapse onto the 3 surfaces):**
+- Icon rail reduced from 10 content tabs to 5: **Engage · Services · Plays ·
+  Library · Report**, mapping to the three core surfaces (§3.2).
+- **Engagement** surface: Board + Credentials + Loot + Shell + Notes folded into
+  one cockpit with an in-surface sub-tab bar (`EngagementTabs`). Services/Plays
+  remain as rail drawers feeding it.
+- **Library** surface: unified Technique Library + Methodology browser + Manual
+  behind one sub-tab bar (`LibraryTabs`: Techniques / Methodology / Manual).
+- **Report** surface (new): `ReportView` generates a shareable markdown writeup
+  from target state (overview, flags, services, credentials, findings, completed
+  methodology steps, notes) with a secrets-hidden toggle, copy, and `.md`
+  download.
+- All sub-tabs drive the existing store `activeView` values, so deep links (e.g.
+  the recommender's "Open in Methodology") still resolve. No view component was
+  rewritten; `methodologyData.ts` + `ruleEngine.ts` remain untouched.
+
+**Remaining (optional polish):**
+- Consider folding Services/Plays into the Engagement surface (currently rail
+  drawers) for a strict 3-entry rail.
 - Optional: human-curated de-duplication of overlapping service/methodology
   techniques.
 
