@@ -255,9 +255,26 @@ Work is happening on the local branch `refactor/consolidation`.
 - **Recommender untouched:** `methodologyData.ts` + `ruleEngine.ts` are
   byte-identical, so recommendation behaviour is unchanged.
 
-**Remaining:**
-- Fold the reference notes (`notes_knowledge_base/`, `notion_cpts_notes/`) into
-  the `Guide` type and rewire the Manual view.
+**Done (Phase 3 — Guides):**
+- `src/content/guide.ts` defines the `Guide` reference type.
+- Markdown moved under `content/guides/`; all authored content now lives under
+  `content/` (techniques + guides). Methodology stays code-level (it drives the
+  engine).
+- `scripts/compile-guides.mjs` → `src/lib/guides.generated.ts` (67 guides,
+  verified identical to the old data). Manual view reads the `Guide` module.
+- Removed dead code: `notesKnowledgeData.ts`, `build-notes-knowledge.mjs`, and
+  the orphaned `NotionKnowledgeHub.tsx` / `notionNotesData.ts`.
+
+**Content consolidation is complete.** Three content types, each single-sourced,
+no duplication:
+| Type | Source | Compiled to |
+| --- | --- | --- |
+| Technique | `content/<service>/*.yaml` | `techniques.generated.ts` |
+| Guide | `content/guides/**/*.md` | `guides.generated.ts` |
+| Methodology | `src/data/methodologyData.ts` | — (drives the recommender) |
+
+**Remaining (UI-level, not content):**
+- Collapse the 9 nav views toward the 3 core surfaces (§3).
 - Optional: human-curated de-duplication of overlapping service/methodology
   techniques.
 
