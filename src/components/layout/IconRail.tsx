@@ -44,28 +44,38 @@ type Drawer = 'services' | 'playbooks' | null;
 interface RailButtonProps {
   icon: React.ReactNode;
   label: string;
-  active: boolean;
+  /** The current primary surface — gets the accent bar + gold icon. */
+  active?: boolean;
+  /** A contextual drawer is open — lighter treatment, no accent bar. */
+  open?: boolean;
+  /** Destructive action — hints danger on hover. */
+  danger?: boolean;
   onClick: () => void;
-  accent?: 'gold' | 'cyan' | 'rose';
 }
 
-const RailButton: React.FC<RailButtonProps> = ({ icon, label, active, onClick, accent = 'gold' }) => {
-  const activeText =
-    accent === 'rose' ? 'text-rose-300' : accent === 'cyan' ? 'text-[#e7e9ee]' : 'text-[#e7e9ee]';
+const RailButton: React.FC<RailButtonProps> = ({ icon, label, active, open, danger, onClick }) => {
+  const state = active
+    ? 'text-[#e7e9ee] bg-[#1b2027]'
+    : open
+    ? 'text-[#cdd2da] bg-[#141820]'
+    : danger
+    ? 'text-[#6b7280] hover:text-[#f85149] hover:bg-[#191d24]'
+    : 'text-[#6b7280] hover:text-[#e7e9ee] hover:bg-[#191d24]';
   return (
     <button
       type="button"
       onClick={onClick}
       title={label}
-      className={`mx-1.5 rounded-lg flex flex-col items-center gap-1 py-2 transition-colors ${
-        active
-          ? `${activeText} bg-[#1f242c]`
-          : 'text-[#6b7280] hover:text-[#e7e9ee] hover:bg-[#191d24]'
-      }`}
+      aria-current={active ? 'page' : undefined}
+      className={`relative mx-1.5 rounded-lg flex flex-col items-center gap-1 py-2 transition-colors ${state}`}
     >
-      <span className="w-5 h-5 grid place-items-center">{icon}</span>
+      {active && (
+        <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-[#d4a94e]" />
+      )}
+      <span className={`w-5 h-5 grid place-items-center transition-colors ${active ? 'text-[#d4a94e]' : ''}`}>
+        {icon}
+      </span>
       <span className="text-[10px] font-medium leading-none tracking-tight">{label}</span>
-      {active && <span className="h-0.5 w-5 rounded-full bg-[#d4a94e]" />}
     </button>
   );
 };
@@ -132,35 +142,35 @@ export const IconRail: React.FC<IconRailProps> = ({
           type="button"
           onClick={() => go('roadmap')}
           title="Pathfinder"
-          className="mx-auto mb-2 w-9 h-9 rounded-xl bg-slate-900 border border-gold-500/40 grid place-items-center text-gold-300"
+          className="mx-auto mb-2 w-9 h-9 grid place-items-center text-[#d4a94e] hover:text-[#e0c67e] transition-colors"
         >
-          <Compass className="w-5 h-5" />
+          <Compass className="w-6 h-6" />
         </button>
 
         <div className="flex-1 overflow-y-auto">
           {/* ENGAGEMENT surface (Board + Creds/Loot/Shell/Notes live inside it) */}
           <RailButton icon={<Crosshair className="w-5 h-5" />} label="Engage" active={['roadmap', 'graph', 'credentials', 'loot', 'shell', 'notes'].includes(activeView)} onClick={() => go('roadmap')} />
-          <RailButton icon={<Network className="w-5 h-5" />} label="Services" active={drawer === 'services'} onClick={() => toggleDrawer('services')} accent="cyan" />
-          <RailButton icon={<Layers className="w-5 h-5" />} label="Plays" active={drawer === 'playbooks' || activeView === 'playbook'} onClick={() => toggleDrawer('playbooks')} />
+          <RailButton icon={<Network className="w-5 h-5" />} label="Services" open={drawer === 'services'} onClick={() => toggleDrawer('services')} />
+          <RailButton icon={<Layers className="w-5 h-5" />} label="Plays" active={activeView === 'playbook'} open={drawer === 'playbooks'} onClick={() => toggleDrawer('playbooks')} />
           {/* LIBRARY surface (Techniques / Methodology / Manual live inside it) */}
-          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={['library', 'methodology', 'knowledge'].includes(activeView)} onClick={() => go('library')} accent="cyan" />
+          <RailButton icon={<Library className="w-5 h-5" />} label="Library" active={['library', 'methodology', 'knowledge'].includes(activeView)} onClick={() => go('library')} />
           {/* REPORT surface (output) */}
           <RailButton icon={<FileText className="w-5 h-5" />} label="Report" active={activeView === 'report'} onClick={() => go('report')} />
         </div>
 
         {/* Bottom actions */}
-        <div className="border-t border-slate-800 pt-1">
-          <RailButton icon={<Plus className="w-5 h-5" />} label="New" active={false} onClick={() => onOpenTargetModal()} />
-          <RailButton icon={<Zap className="w-5 h-5" />} label="Nmap" active={false} onClick={onOpenNmapModal} accent="cyan" />
+        <div className="border-t border-[#242a33] pt-1">
+          <RailButton icon={<Plus className="w-5 h-5" />} label="New" onClick={() => onOpenTargetModal()} />
+          <RailButton icon={<Zap className="w-5 h-5" />} label="Nmap" onClick={onOpenNmapModal} />
           {onOpenResetModal && (
-            <RailButton icon={<RotateCcw className="w-5 h-5" />} label="Reset" active={false} onClick={onOpenResetModal} accent="rose" />
+            <RailButton icon={<RotateCcw className="w-5 h-5" />} label="Reset" danger onClick={onOpenResetModal} />
           )}
         </div>
       </nav>
 
       {/* Contextual Drawer */}
       {drawer && (
-        <aside className="w-64 bg-[#101319] border-l border-slate-800 flex flex-col h-auto lg:h-[100svh]">
+        <aside className="w-64 bg-[#101319] border-l border-[#242a33] flex flex-col h-auto lg:h-[100svh]">
           {/* Drawer header + target selector */}
           <div className="p-3 border-b border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
@@ -305,7 +315,7 @@ export const IconRail: React.FC<IconRailProps> = ({
             )}
           </div>
 
-          <div className="p-2.5 border-t border-slate-800 text-[10px]  text-slate-500 flex items-center justify-between bg-[#060a14]">
+          <div className="p-2.5 border-t border-slate-800 text-[10px]  text-slate-500 flex items-center justify-between bg-[#0a0c10]">
             <span>Offline Guide</span>
             <span className="text-gold-500/80">LocalStorage</span>
           </div>
